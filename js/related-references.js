@@ -7,6 +7,20 @@
 (function () {
   'use strict';
 
+  // Crossref's polite pool serves requests that name a contact address. A
+  // script can give one only in a query parameter, since browsers refuse to
+  // let it set the User-Agent header. The address comes from the site's
+  // crossref_mailto parameter, through the script tag; without it, requests
+  // carry none.
+  var crossrefContact = (function () {
+    var script = document.currentScript;
+    var address = script && script.getAttribute('data-crossref-mailto');
+    return address ? 'mailto=' + encodeURIComponent(address) : '';
+  })();
+  function crossrefApi(url) {
+    return crossrefContact ? url + (url.indexOf('?') < 0 ? '?' : '&') + crossrefContact : url;
+  }
+
   // Shared CrossRef cache (session-scoped)
   var crossrefCache = {};
   try {
@@ -2388,11 +2402,7 @@
       oaXhr.send();
     }
 
-    // The request is not identified to CrossRef: a browser refuses to let a
-    // script set the User-Agent header. CrossRef's polite pool takes a contact
-    // address in a mailto query parameter instead
-    // ('?mailto=' + encodeURIComponent(address)), should one be wanted.
-    var url = 'https://api.crossref.org/works/' + encodeURIComponent(doi);
+    var url = crossrefApi('https://api.crossref.org/works/' + encodeURIComponent(doi));
     var xhr = new XMLHttpRequest();
     xhr.open('GET', url, true);
     xhr.setRequestHeader('Accept', 'application/json');
@@ -2429,7 +2439,7 @@
    *  then data.crossref.org content negotiation, then builds BibTeX from
    *  CrossRef JSON metadata as a last resort. */
   function fetchBibTeX(doi, callback) {
-    var crossrefUrl = 'https://api.crossref.org/works/' + encodeURIComponent(doi) + '/transform/application/x-bibtex';
+    var crossrefUrl = crossrefApi('https://api.crossref.org/works/' + encodeURIComponent(doi) + '/transform/application/x-bibtex');
     var xhr = new XMLHttpRequest();
     xhr.open('GET', crossrefUrl, true);
     xhr.timeout = 15000;
@@ -2467,7 +2477,7 @@
   /** Build a BibTeX entry from CrossRef JSON metadata.
    *  This handles DOIs where neither transform endpoint returns BibTeX. */
   function buildBibTeXFromJSON(doi, callback) {
-    var url = 'https://api.crossref.org/works/' + encodeURIComponent(doi);
+    var url = crossrefApi('https://api.crossref.org/works/' + encodeURIComponent(doi));
     var xhr = new XMLHttpRequest();
     xhr.open('GET', url, true);
     xhr.setRequestHeader('Accept', 'application/json');
