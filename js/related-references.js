@@ -2388,12 +2388,14 @@
       oaXhr.send();
     }
 
+    // The request is not identified to CrossRef: a browser refuses to let a
+    // script set the User-Agent header. CrossRef's polite pool takes a contact
+    // address in a mailto query parameter instead
+    // ('?mailto=' + encodeURIComponent(address)), should one be wanted.
     var url = 'https://api.crossref.org/works/' + encodeURIComponent(doi);
     var xhr = new XMLHttpRequest();
     xhr.open('GET', url, true);
     xhr.setRequestHeader('Accept', 'application/json');
-    // Polite pool: identified requests get higher rate limits from CrossRef
-    xhr.setRequestHeader('User-Agent', 'RelatedRefs/1.0 (mailto:p.bernabeu@lancaster.ac.uk)');
     xhr.timeout = 20000;
 
     xhr.onload = function () {

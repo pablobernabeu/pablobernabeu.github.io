@@ -31,6 +31,10 @@
         };
       })
       .filter(tag => {
+        // A hidden tag (such as "s", which only selects the posts listed on the
+        // blog) has an empty box at the viewport's origin. The distance test below
+        // excluded it only while the page was scrolled far from the cloud.
+        if (tag.rect.width === 0 && tag.rect.height === 0) return false;
         // Filter out tags that are positioned far from the tag cloud container
         // This prevents errant connections to hidden or mispositioned elements
         const verticalDistance = Math.abs(tag.rect.top - tagCloudRect.top);
@@ -786,9 +790,11 @@
     // Click line to navigate between tags
     hitPath.addEventListener('click', (e) => {
       e.preventDefault();
-      conn.source.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // Without the glide for a visitor who has asked for reduced motion.
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      conn.source.element.scrollIntoView({ behavior: behavior, block: 'center' });
       setTimeout(() => {
-        conn.target.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        conn.target.element.scrollIntoView({ behavior: behavior, block: 'center' });
       }, 800);
     });
   }
@@ -994,17 +1000,39 @@
   let lastIsDarkTheme = document.body.classList.contains('dark');
   const themeObserver = new MutationObserver(() => {
     const isDarkTheme = document.body.classList.contains('dark');
-    if (isDarkTheme === lastIsDarkTheme || tags.length === 0) return;
+    if (isDarkTheme === lastIsDarkTheme) return;
+    // Recorded even before the network is drawn, which now waits until the
+    // visitor nears the tag cloud, so that a later switch is not mistaken for
+    // no change.
     lastIsDarkTheme = isDarkTheme;
+    if (tags.length === 0) return;
     tags.forEach(tag => { tag.cachedColor = getCategoryColor(tag.category); });
     applyThematicColors(tags);
   });
   themeObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
-  // Initialize when page is fully loaded (CSS applied, layout stable)
+  // The network reads the search index (over 200 KB) and the tag cloud sits at
+  // the foot of the home page, so it is drawn only once a visitor comes within
+  // about a screen of it, and not at all on a visit that never gets that far.
+  // Waiting for "load" as well keeps the layout stable when the tags are measured.
+  function initWhenNear() {
+    const section = document.getElementById('tags');
+    if (!section || !('IntersectionObserver' in window)) {
+      initTagNetwork();
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        initTagNetwork();
+      }
+    }, { rootMargin: '1000px 0px' });
+    observer.observe(section);
+  }
+
   if (document.readyState === 'complete') {
-    initTagNetwork();
+    initWhenNear();
   } else {
-    window.addEventListener('load', initTagNetwork);
+    window.addEventListener('load', initWhenNear);
   }
 })();

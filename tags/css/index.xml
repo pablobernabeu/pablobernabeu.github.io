@@ -624,7 +624,7 @@ contentType = 'image/png')
 downloadButton('downloadPlot.1', 'Download HD plot')
 &lt;/code>&lt;/pre>
 &lt;h2 id="rising-to-the-challenge">Rising to the Challenge&lt;/h2>
-&lt;p>In my first days with Shiny, I spent an eternity stuck on a single letter, &amp;ldquo;μ&amp;rdquo;, which appeared in the labels of my plots (a micro-souvenir from hell, as I came to know it). The app ran perfectly on my laptop but could not be deployed online. Eventually, I read about UTF-8 encoding in a forum, and all I had to do was write &amp;ldquo;Âμ&amp;rdquo; instead of &amp;ldquo;μ&amp;rdquo;. A better option I found later was &lt;code>expression(&amp;quot;\u03bc&amp;quot;)&lt;/code>.&lt;/p>
+&lt;p>In my first days with Shiny, I spent an eternity stuck on a single letter, &amp;lsquo;μ&amp;rsquo;, which appeared in the labels of my plots (a micro-souvenir from hell, as I came to know it). The app ran perfectly on my laptop but could not be deployed online. Eventually, I read about UTF-8 encoding in a forum, and all I had to do was write &amp;lsquo;Âμ&amp;rsquo; instead of &amp;lsquo;μ&amp;rsquo;. A better option I found later was &lt;code>expression(&amp;quot;\u03bc&amp;quot;)&lt;/code>.&lt;/p>
 &lt;p>Embedding images was also tricky, as I could not get the usual &lt;code>www&lt;/code> folder to work. Instead, I uploaded the images to a website and entered their URLs in &lt;code>img(src)&lt;/code>, which avoided folder paths altogether.&lt;/p>
 &lt;pre>&lt;code>img(src=&amp;quot;https://preview.ibb.co/n7qiYR/EEG_montage.png&amp;quot;, height=500, width=1000)
 &lt;/code>&lt;/pre>

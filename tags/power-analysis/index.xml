@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>power analysis | Pablo Bernabeu</title><link>https://pablobernabeu.github.io/tags/power-analysis/</link><atom:link href="https://pablobernabeu.github.io/tags/power-analysis/index.xml" rel="self" type="application/rss+xml"/><description>power analysis</description><generator>Source Themes Academic (https://sourcethemes.com/academic/)</generator><language>en-GB</language><copyright>Pablo Bernabeu, 2015–2026. Licence: CC BY 4.0. Email: pcbernabeu@gmail.com. Third-party content may use cookies.</copyright><lastBuildDate>Tue, 01 Sep 2026 00:00:00 +0000</lastBuildDate><image><url>https://pablobernabeu.github.io/img/default_preview_image.jpg</url><title>power analysis</title><link>https://pablobernabeu.github.io/tags/power-analysis/</link></image><item><title>pilotr: Pilot the study before running it</title><link>https://pablobernabeu.github.io/2026/pilotr-pilot-the-study-before-running-it/</link><pubDate>Tue, 01 Sep 2026 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/2026/pilotr-pilot-the-study-before-running-it/</guid><description>
 &lt;link href="https://pablobernabeu.github.io/2026/pilotr-pilot-the-study-before-running-it/index.en_files/xaringanExtra-clipboard/xaringanExtra-clipboard.css" rel="stylesheet" />
-&lt;p>Power calculations can feel reassuringly final. Choose an effect, enter a sample size and read off a percentage. That simplicity disappears in experiments where participants respond to many items. Participants and items both vary, their responses are crossed, and the model usually needs random slopes as well as random intercepts. The design has become too structured for a single formula.&lt;/p>
+&lt;p>Power calculations can feel reassuringly final. Choose an effect, enter a sample size and read off a percentage. That simplicity disappears in experiments where participants respond to many items. Participants and items both vary and their responses are crossed, so the model usually needs random slopes as well as random intercepts. A single power formula cannot capture that structure.&lt;/p>
 &lt;p>I built &lt;a href="https://pablobernabeu.github.io/software/pilotr/">pilotr&lt;/a> (Bernabeu, 2026) to make the assumptions behind such a design visible before data collection. It stores a proposed study as a portable specification, simulates the observations that the specification implies and fits the planned analysis to them repeatedly. The R and Python packages read the same specification and generate the same data from the same seed. Below, I apply it to a semantic-priming study with 30 participants and 24 items to show what a design analysis has to weigh besides power.&lt;/p>
 &lt;div id="development" class="section level2">
 &lt;h2>Development&lt;/h2>
@@ -57,7 +57,7 @@
 Figure 1: Simulated Reaction Times After Related and Unrelated Primes.
 &lt;/p>
 &lt;/div>
-&lt;p>The average priming effect is only part of the picture. The specification gives participants and items their own priming slopes, and trial-level noise adds to that variation, so some show a much larger difference than others. Figure 2 gives each unit its own row, and in about a third of each set the difference runs the other way.&lt;/p>
+&lt;p>The average priming effect is only part of the picture. The specification gives participants and items their own priming slopes, and trial-level noise adds to that variation, so some units show a much larger difference than others. Figure 2 gives each unit its own row, and in about a third of each set the difference runs the other way.&lt;/p>
 &lt;div class="figure" style="text-align: center">&lt;span style="display:block;" id="fig:unit-effects">&lt;/span>
 &lt;img src="https://pablobernabeu.github.io/2026/pilotr-pilot-the-study-before-running-it/index.en_files/figure-html/unit-effects-1.png" alt="Dot plots of simulated priming effects for each item and participant, sorted within two panels, with most effects above zero and about a third below it" width="100%" />
 &lt;p class="caption">
@@ -67,7 +67,7 @@ Figure 2: Simulated Priming Effects for Each Item and Each Participant.
 &lt;/div>
 &lt;div id="detection-is-not-estimation" class="section level3">
 &lt;h3>Detection Is Not Estimation&lt;/h3>
-&lt;p>The first design analysis simulates the study repeatedly, fits the mixed model to each simulated data set, and records conventional power and the number of singular fits. It also reports Type S error, the chance that a significant estimate has the wrong sign, and Type M error, the factor by which significant estimates exaggerate the true effect (Gelman &amp;amp; Carlin, 2014).&lt;/p>
+&lt;p>The first design analysis simulates the study repeatedly, fits the mixed model to each simulated data set and records conventional power and the number of singular fits. It also reports Type S error, the chance that a significant estimate has the wrong sign, and Type M error, the factor by which significant estimates exaggerate the true effect (Gelman &amp;amp; Carlin, 2014).&lt;/p>
 &lt;pre class="r">&lt;code>power_at_plan &amp;lt;- power_mixed(spec, n_sims = n_sims, workers = workers)
 power_at_plan&lt;/code>&lt;/pre>
 &lt;pre>&lt;code>#&amp;gt; Simulation-based power over 12 replicates (alpha = 0.05)
@@ -85,7 +85,7 @@ power_at_plan&lt;/code>&lt;/pre>
 Figure 3: Detection Probability for the Priming Effect Across Participant Counts. Each design uses 12 replicates. All simulated designs contain 24 items.
 &lt;/p>
 &lt;/div>
-&lt;p>Power asks whether an effect would clear a threshold. I also want to know whether its interval would exclude effects too small to matter. With a region of practical equivalence (ROPE; Kruschke, 2018) of plus or minus 0.02 on the log scale, about 8 ms here, precision becomes a separate design criterion. Across samples of 16 to 200 participants, the left panel of Figure 4 shows how often the 95% confidence interval excludes the ROPE, and the right panel shows the interval’s mean width. The dashed line in the right panel marks a width of 0.06, below which an interval centred on the true effect of 0.05 would exclude the ROPE.&lt;/p>
+&lt;p>Power asks whether an effect would clear a threshold, but I also want to know whether its interval would exclude effects too small to matter. With a region of practical equivalence (ROPE; Kruschke, 2018) of plus or minus 0.02 on the log scale, about 8 ms here, precision becomes a separate design criterion. Across samples of 16 to 200 participants, the left panel of Figure 4 shows how often the 95% confidence interval excludes the ROPE, and the right panel shows the interval’s mean width. The dashed line in the right panel marks a width of 0.06, below which an interval centred on the true effect of 0.05 would exclude the ROPE.&lt;/p>
 &lt;div class="figure" style="text-align: center">&lt;span style="display:block;" id="fig:precision-curve">&lt;/span>
 &lt;img src="https://pablobernabeu.github.io/2026/pilotr-pilot-the-study-before-running-it/index.en_files/figure-html/precision-curve-1.png" alt="Two panels of illustrative estimates showing the probability that an interval excludes negligible effects and its mean width as the number of participants increases" width="100%" />
 &lt;p class="caption">
@@ -95,7 +95,7 @@ Figure 4: Precision, as the Probability That an Interval Excludes a Negligible E
 &lt;/div>
 &lt;div id="the-significant-estimates-are-the-misleading-ones" class="section level3">
 &lt;h3>The Significant Estimates Are the Misleading Ones&lt;/h3>
-&lt;p>A low-powered study misses real effects, and it also distorts the ones it finds. When power is low, only unusually large estimates pass the significance threshold, so significance selects for exaggeration. To see that selection directly, I varied the true effect with 30 participants and set the result, in Figure 5, beside the sample-size curve from above, in which the effect stays at 0.05.&lt;/p>
+&lt;p>A low-powered study misses real effects, and it also distorts the ones it finds. When power is low, only unusually large estimates pass the significance threshold, so significance selects for exaggeration. To see that selection directly, I varied the true effect with 30 participants and plotted the result in Figure 5 beside the sample-size series from Figure 3, in which the effect stays at 0.05.&lt;/p>
 &lt;div class="figure" style="text-align: center">&lt;span style="display:block;" id="fig:type-m-plot">&lt;/span>
 &lt;img src="https://pablobernabeu.github.io/2026/pilotr-pilot-the-study-before-running-it/index.en_files/figure-html/type-m-plot-1.png" alt="Type M error falls from about 1.4 and 1.2 at low power to about 1 at high power in both an effect-size sweep and a sample-size curve, crossing slightly below the no-exaggeration line" width="100%" />
 &lt;p class="caption">
@@ -103,13 +103,13 @@ Figure 5: Magnitude Exaggeration Among the Statistically Significant Estimates, 
 &lt;/p>
 &lt;/div>
 &lt;p>Type M error falls as power rises in both series, from about 1.4 (effect size) and 1.2 (sample size) at the lowest power to roughly 1 at the highest. With 12 replicates, it also wanders below 1, which a planning run with several hundred replicates would not.&lt;/p>
-&lt;p>Together, these diagnostics cover what a planning run has to examine: detection, precision, magnitude error and singular fits. The frequent singular fits in this example call for a second look at the random-effects structure before anyone is recruited. Keeping that structure maximal protects the Type I error rate (Barr et al., 2013), and trimming it when the data cannot support it protects power (Matuschek et al., 2017). A planning run lets me weigh that trade-off while the design can still change.&lt;/p>
+&lt;p>Together, these diagnostics cover what a design analysis has to examine: detection, precision, magnitude error and singular fits. The frequent singular fits in this example call for a second look at the random-effects structure before anyone is recruited. Keeping that structure maximal protects the Type I error rate (Barr et al., 2013), and trimming it when the data cannot support it protects power (Matuschek et al., 2017). Simulation lets me weigh that trade-off while the design can still change.&lt;/p>
 &lt;/div>
 &lt;/div>
 &lt;div id="discussion" class="section level2">
 &lt;h2>Discussion&lt;/h2>
 &lt;p>The plots should be read as a sensitivity analysis over assumptions that the real data may not bear out. Their practical purpose is to reveal which design feature limits the study: too few participants, too much unit-level variation, an interval that remains too wide or a model that frequently becomes singular. A defensible decision records those trade-offs and tests plausible alternatives, because the first design to cross an 80% power line may still estimate the effect imprecisely or exaggerate it.&lt;/p>
-&lt;p>The R package is available from the Comprehensive R Archive Network (CRAN) and the Python package from the Python Package Index (PyPI). The &lt;a href="https://pablobernabeu.github.io/pilotr/r/">R documentation&lt;/a> and &lt;a href="https://pablobernabeu.github.io/pilotr/python/">Python documentation&lt;/a> describe the complete specification format, response families and mixed-model options. For planning without code, the &lt;a href="https://pablobernabeu.github.io/pilotr/app/">browser app&lt;/a> builds and simulates a design and estimates power for a simple two-group comparison, while the mixed-effects and precision analyses shown here run in the installed R package.&lt;/p>
+&lt;p>The R package is available from the Comprehensive R Archive Network (CRAN) and the Python package from the Python Package Index (PyPI). The &lt;a href="https://pablobernabeu.github.io/pilotr/r/">R documentation&lt;/a> and &lt;a href="https://pablobernabeu.github.io/pilotr/python/">Python documentation&lt;/a> describe the complete specification format, response families and mixed-model options. For planning without code, the &lt;a href="https://pablobernabeu.github.io/pilotr/app/">browser app&lt;/a> builds and simulates a design and estimates power for a simple two-group comparison. The mixed-effects and precision analyses shown here run in the installed R package.&lt;/p>
 &lt;/div>
 &lt;div id="references" class="section level2">
 &lt;h2>References&lt;/h2>
@@ -192,6 +192,10 @@ C --> F["Higher-vocabulary readers&lt;br/>show a task-relevance&lt;br/>advantage
 C --> G["Power: 300 participants&lt;br/>for language effects;&lt;br/>over 1,000 for&lt;br/>vision effects"]
 &lt;/div>
 &lt;/div>
+&lt;div id="reference" class="section level3">
+&lt;h3>Reference&lt;/h3>
+&lt;p>Bernabeu, P., Lynott, D., &amp;amp; Connell, L. (2022). &lt;em>Language and vision in conceptual processing: Multilevel analysis and statistical power&lt;/em>. OSF. &lt;a href="https://osf.io/dnskh" class="uri">https://osf.io/dnskh&lt;/a>&lt;/p>
+&lt;/div>
 &lt;div id="related-podcasts" class="section level3">
 &lt;h3>Related podcasts&lt;/h3>
 &lt;p>&lt;i class="fa-solid fa-wand-magic-sparkles" style='color:darkgrey;'>&lt;/i> &lt;span style="color:darkgrey; font-style:italic; font-size:85%;">Created using NotebookLM, with all the benefits and blind spots of human editing.&lt;/span>&lt;/p>
@@ -201,10 +205,6 @@ C --> G["Power: 300 participants&lt;br/>for language effects;&lt;br/>over 1,000 
 &lt;/iframe>
 &lt;div style="margin-top:4%;">
 &lt;/div>
-&lt;/div>
-&lt;div id="reference" class="section level3">
-&lt;h3>Reference&lt;/h3>
-&lt;p>Bernabeu, P., Lynott, D., &amp;amp; Connell, L. (2022). &lt;em>Language and vision in conceptual processing: Multilevel analysis and statistical power&lt;/em>. OSF. &lt;a href="https://osf.io/dnskh" class="uri">https://osf.io/dnskh&lt;/a>&lt;/p>
 &lt;/div></description></item><item><title>Language and sensorimotor simulation in conceptual processing: Multilevel analysis and statistical power</title><link>https://pablobernabeu.github.io/publication/pablo-bernabeu-2022-phd-thesis/</link><pubDate>Fri, 14 Oct 2022 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/publication/pablo-bernabeu-2022-phd-thesis/</guid><description>&lt;a href='https://pablobernabeu.github.io/thesis'>
 &lt;button style = "background-color: white; color: black; border: 2px solid #DF2E2E; border-radius: 12px;">
 &lt;h3 style = "margin-top: 6px !important; margin-bottom: 6px !important; margin-left: 8px !important; margin-right: 8px !important;">
@@ -222,12 +222,12 @@ C --> F["Language-based&lt;br/>information more&lt;br/>important than&lt;br/>vis
 C --> G["Task-relevance advantage&lt;br/>in higher-vocabulary&lt;br/>participants"]
 D --> H["300 participants for&lt;br/>language effects; over&lt;br/>1,000 for vision effects"]
 &lt;/div>
-&lt;h3 id="podcasts">Podcasts&lt;/h3>
+&lt;h3 id="reference">Reference&lt;/h3>
+&lt;p>Bernabeu, P. (2022). &lt;em>Language and sensorimotor simulation in conceptual processing: Multilevel analysis and statistical power&lt;/em> [Doctoral dissertation, Lancaster University]. Lancaster University. &lt;a href="https://doi.org/10.17635/lancaster/thesis/1795">https://doi.org/10.17635/lancaster/thesis/1795&lt;/a>&lt;/p>
+&lt;h3 id="related-podcasts">Related podcasts&lt;/h3>
 &lt;p>&lt;i class="fa-solid fa-wand-magic-sparkles" style='color:darkgrey;'>&lt;/i> &lt;span style='color:darkgrey; font-style:italic; font-size:85%;'>Created using NotebookLM, with all the benefits and blind spots of human editing.&lt;/span>&lt;/p>
 &lt;iframe title="Podcast episode: The architecture of meaning: Inside the words we use" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="175" style="width:100%;max-width:720px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.podcasts.apple.com/us/podcast/the-architecture-of-meaning-inside-the-words-we-use/id1837010092?i=1000724443996">&lt;/iframe>
-&lt;iframe title="Podcast episode: Behind the curtains: Methods used to investigate conceptual processing" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="175" style="width:100%;max-width:720px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.podcasts.apple.com/us/podcast/behind-the-curtains-methods-used-to-investigate/id1837010092?i=1000725594999">&lt;/iframe>
-&lt;h3 id="reference">Reference&lt;/h3>
-&lt;p>Bernabeu, P. (2022). &lt;em>Language and sensorimotor simulation in conceptual processing: Multilevel analysis and statistical power&lt;/em> [Doctoral dissertation, Lancaster University]. Lancaster University. &lt;a href="https://doi.org/10.17635/lancaster/thesis/1795">https://doi.org/10.17635/lancaster/thesis/1795&lt;/a>&lt;/p></description></item><item><title>Parallelizing simr::powercurve() in R</title><link>https://pablobernabeu.github.io/2021/parallelizing-simr-powercurve/</link><pubDate>Fri, 23 Jul 2021 16:46:54 +0100</pubDate><guid>https://pablobernabeu.github.io/2021/parallelizing-simr-powercurve/</guid><description>
+&lt;iframe title="Podcast episode: Behind the curtains: Methods used to investigate conceptual processing" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="175" style="width:100%;max-width:720px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.podcasts.apple.com/us/podcast/behind-the-curtains-methods-used-to-investigate/id1837010092?i=1000725594999">&lt;/iframe></description></item><item><title>Parallelizing simr::powercurve() in R</title><link>https://pablobernabeu.github.io/2021/parallelizing-simr-powercurve/</link><pubDate>Fri, 23 Jul 2021 16:46:54 +0100</pubDate><guid>https://pablobernabeu.github.io/2021/parallelizing-simr-powercurve/</guid><description>
 &lt;p>The &lt;code>powercurve&lt;/code> function from the R package &lt;a href="https://cran.r-project.org/web/packages/simr/simr.pdf">‘simr’&lt;/a> (Green &amp;amp; MacLeod, 2016) can incur very long running times when the method used for the calculation of &lt;em>p&lt;/em> values is Kenward-Roger or Satterthwaite (see Luke, 2017). Here I suggest three ways for cutting down this time.&lt;/p>
 &lt;ol style="list-style-type: decimal">
 &lt;li>&lt;p>Where possible, use a high-performance (or high-end) computing cluster. This removes the need to use personal computers for these long jobs.&lt;/p>&lt;/li>
