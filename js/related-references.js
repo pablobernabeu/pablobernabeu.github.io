@@ -7,11 +7,9 @@
 (function () {
   'use strict';
 
-  // Crossref's polite pool serves requests that name a contact address. A
-  // script can give one only in a query parameter, since browsers refuse to
-  // let it set the User-Agent header. The address comes from the site's
-  // crossref_mailto parameter, through the script tag; without it, requests
-  // carry none.
+  // Crossref's polite pool asks for a contact address, which a browser script
+  // can send only as a mailto parameter. It comes from the site parameter
+  // crossref_mailto, through the script tag.
   var crossrefContact = (function () {
     var script = document.currentScript;
     var address = script && script.getAttribute('data-crossref-mailto');
