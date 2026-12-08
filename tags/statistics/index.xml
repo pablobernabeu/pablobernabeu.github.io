@@ -599,8 +599,7 @@ rownames(semanticpriming_summary_weaklyinformativepriors_exgaussian$fixed) ==
 &lt;/div>
 &lt;div id="bayesian_model_table" class="section level3">
 &lt;h3>&lt;code>bayesian_model_table()&lt;/code>&lt;/h3>
-&lt;p>In Bernabeu (2022), the following custom function was used.&lt;/p>
-&lt;p>The above function was used to render a PDF output. In the current scenario, however, we have an HTML output. In the above function, the code used for the &lt;span class="math inline">\(\widehat{R}\)&lt;/span> tailored to the HTML output (&lt;code>&amp;amp;Rcirc;&lt;/code>) does not render properly.&lt;/p>
+&lt;p>In Bernabeu (2022), a custom function, &lt;a href="https://github.com/pablobernabeu/language-sensorimotor-simulation-PhD-thesis/blob/main/R_functions/bayesian_model_table.R">&lt;code>bayesian_model_table()&lt;/code>&lt;/a>, was used to render a PDF output. In the current scenario, however, we have an HTML output. In that function, the code used for the &lt;span class="math inline">\(\widehat{R}\)&lt;/span> tailored to the HTML output (&lt;code>&amp;amp;Rcirc;&lt;/code>) does not render properly.&lt;/p>
 &lt;p>Instead, the LaTeX code &lt;code>$\\widehat{R}$&lt;/code> must be used. Therefore, we’ll correct this error and load the function below.&lt;/p>
 &lt;pre class="r">&lt;code># Function used in the manuscript to present summaries from &amp;#39;brms&amp;#39; models
 # in APA-formatted tables. The only obligatory argument to be supplied is
