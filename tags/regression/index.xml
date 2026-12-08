@@ -28,10 +28,7 @@ H["Also presented, as a separate&lt;br/>topic: web application&lt;br/>for data s
 &lt;p>Meteyard, L., &amp;amp; Davies, R. A. (2020). Best practice guidance for linear mixed-effects models in psychological science. &lt;em>Journal of Memory and Language, 112&lt;/em>, 104092. &lt;a href="https://doi.org/10.1016/j.jml.2020.104092" class="uri">https://doi.org/10.1016/j.jml.2020.104092&lt;/a>&lt;/p>
 &lt;p>Schielzeth, H., Dingemanse, N. J., Nakagawa, S., Westneat, D. F., Allegue, H, Teplitsky, C., Reale, D., Dochtermann, N. A., Garamszegi, L. Z., &amp;amp; Araya-Ajoy, Y. G. (2020). Robustness of linear mixed-effects models to violations of distributional assumptions. &lt;em>Methods in Ecology and Evolution, 00&lt;/em>, 1– 12. &lt;a href="https://doi.org/10.1111/2041-210X.13434" class="uri">https://doi.org/10.1111/2041-210X.13434&lt;/a>&lt;/p>
 &lt;p>Singmann, H., &amp;amp; Kellen, D. (2019). An Introduction to Mixed Models for Experimental Psychology. In D. H. Spieler &amp;amp; E. Schumacher (Eds.), &lt;em>New Methods in Cognitive Psychology&lt;/em> (pp. 4–31). Hove, UK: Psychology Press. &lt;a href="http://singmann.org/download/publications/singmann_kellen-introduction-mixed-models.pdf" class="uri">http://singmann.org/download/publications/singmann_kellen-introduction-mixed-models.pdf&lt;/a>&lt;/p>
-&lt;/div></description></item><item><title>Dutch modality exclusivity norms</title><link>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</link><pubDate>Mon, 01 Jan 2018 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</guid><description>&lt;div class="btn-links">&lt;a class="btn btn-outline-primary my-1 mr-1" href="https://pablobernabeu.shinyapps.io/Dutch-modality-exclusivity-norms">Complete web application &lt;small class="ml-1">&lt;em>Flexdashboard-Shiny&lt;/em>&lt;/small>&lt;/a> &lt;a class="btn btn-outline-primary my-1 mr-1" href="https://pablobernabeu.github.io/dashboards/Dutch-modality-exclusivity-norms">Reduced dashboard &lt;small class="ml-1">&lt;em>Flexdashboard&lt;/em>&lt;/small>&lt;/a>&lt;/div>
-&lt;br>
-&lt;br>
-&lt;p>This web application (Bernabeu, 2018) presents linguistic data over several tabs. The code combines a Flexdashboard front-end, based on R Markdown and offering an excellent user interface, with a Shiny back-end that lets users download the data they select as CSV files and the plots as PNG images. The data, the analysis code and the application code are archived on Zenodo (Bernabeu, 2024).&lt;/p>
+&lt;/div></description></item><item><title>Dutch modality exclusivity norms</title><link>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</link><pubDate>Mon, 01 Jan 2018 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</guid><description>&lt;p>The complete app (Bernabeu, 2018) runs on Flexdashboard with Shiny, and the reduced dashboard on Flexdashboard alone. The data, the analysis code and the application code are archived on Zenodo (Bernabeu, 2024).&lt;/p>
 &lt;h2 id="how-it-works">How It Works&lt;/h2>
 &lt;p>The diagram below shows how the data pass from the Flexdashboard front-end through the Shiny back-end to each tab, and how the static version branches off from the front-end.&lt;/p>
 &lt;div class="mermaid">
@@ -47,7 +44,7 @@ B --> G["Static Flexdashboard-only version&lt;br/>on RPubs (Shiny removed)"]
 &lt;ul>
 &lt;li>
 &lt;p>A nice find was the reactable package, which uses JavaScript to add colours, bar charts and other features to tables.&lt;/p>
-&lt;pre>&lt;code>Auditory = colDef(header = with_tooltip('Auditory Rating',
+&lt;pre>&lt;code class="language-r">Auditory = colDef(header = with_tooltip('Auditory Rating',
 'Mean rating of each word on the auditory modality across participants.'),
 cell = function(value) {
 width &amp;lt;- paste0(value / max(table_data$Auditory) * 100, &amp;quot;%&amp;quot;)
@@ -65,7 +62,7 @@ Inputs {.sidebar style='position:fixed; padding-top: 65px; padding-bottom:30px;'
 -----------------------------------------------------------------------
 &lt;/code>&lt;/pre>
 &lt;p>and the settings of reactable.&lt;/p>
-&lt;pre>&lt;code>renderReactable({
+&lt;pre>&lt;code class="language-r">renderReactable({
 reactable(selected_words(),
 defaultSorted = list(cat = 'desc', word = 'asc'),
 defaultColDef = colDef(footerStyle = list(fontWeight = &amp;quot;bold&amp;quot;)),
@@ -74,7 +71,7 @@ height = 840, striped = TRUE, pagination = FALSE, highlight = TRUE,
 &lt;/li>
 &lt;li>
 &lt;p>Flexdashboard is well suited to using different formats across tabs. The Info tab presents long text styled with HTML and CSS, along with the output of R Markdown code. The other tabs rely more on JavaScript features from R packages, with shiny and shinyWidgets providing modal dialogues (pop-ups), and reactable and plotly displaying information on hover (tooltips).&lt;/p>
-&lt;pre>&lt;code>```{r}
+&lt;pre>&lt;code class="language-markdown">```{r}
 # reactive for the word bar
 highlighted_properties = reactive(input$highlighted_properties)
 renderPlotly({
@@ -147,7 +144,7 @@ legend.title = element_blank(), legend.text = element_text(size = 15))
 ```
 &lt;/code>&lt;/pre>
 &lt;p>The only JavaScript I wrote myself, outside the R packages, enabled tooltips in places the packages could not reach, such as the sidebar. This function is defined in the head area at the top of the script.&lt;/p>
-&lt;pre>&lt;code>&amp;lt;!-- Javascript function to enable a hovering tooltip --&amp;gt;
+&lt;pre>&lt;code class="language-html">&amp;lt;!-- Javascript function to enable a hovering tooltip --&amp;gt;
 &amp;lt;script&amp;gt;
 $(document).ready(function(){
 $('[data-toggle=&amp;quot;tooltip1&amp;quot;]').tooltip();
@@ -157,7 +154,7 @@ $('[data-toggle=&amp;quot;tooltip1&amp;quot;]').tooltip();
 &lt;/li>
 &lt;li>
 &lt;p>In the sidebar, I added a reactive mean for each variable to accompany the range selector.&lt;/p>
-&lt;pre>&lt;code>reactive(cat(paste0('Mean = ',
+&lt;pre>&lt;code class="language-r">reactive(cat(paste0('Mean = ',
 sprintf(&amp;quot;%.2f&amp;quot;, round(mean(selected_words()$Exclusivity),2)))))
 &lt;/code>&lt;/pre>
 &lt;/li>
@@ -167,7 +164,7 @@ sprintf(&amp;quot;%.2f&amp;quot;, round(mean(selected_words()$Exclusivity),2))))
 &lt;a href="https://rpubs.com/pcbernabeu/Dutch-modality-exclusivity-norms">&lt;em>static&lt;/em> version&lt;/a> makes the content more widely available. Without some of the reactive features, the dashboard can be published as a standard website (e.g., on a personal website or on
 &lt;a href="https://rpubs.com/">RPubs&lt;/a>) with no need for a Shiny server. Although this type of website is called &amp;lsquo;static&amp;rsquo;, it can keep many interactive features through JavaScript-based R packages such as leaflet for maps, DT for tables and plotly for plots.&lt;/p>
 &lt;p>To create the Flexdashboard-only version from the Flexdashboard-Shiny version, I deleted &lt;code>runtime: shiny&lt;/code> from the YAML header and disabled the Shiny reactive inputs and objects, as shown below.&lt;/p>
-&lt;pre>&lt;code>```{r}
+&lt;pre>&lt;code class="language-markdown">```{r}
 # Number of words selected on sidebar
 # reactive(cat(paste0('Words selected below: ', nrow(selected_props()))))
 ```

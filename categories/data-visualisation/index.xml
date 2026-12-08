@@ -212,11 +212,8 @@ Figure 3: The Corrected Figure, in Which Colour and Line Type Both Separate the 
 &lt;p>Bernabeu, P. (2022). &lt;em>Language and sensorimotor simulation in conceptual processing: Multilevel analysis and statistical power&lt;/em>. Lancaster University. &lt;a href="https://doi.org/10.17635/lancaster/thesis/1795" class="uri">https://doi.org/10.17635/lancaster/thesis/1795&lt;/a>&lt;/p>
 &lt;p>Kuznetsova, A., Brockhoff, P. B., &amp;amp; Christensen, R. H. B. (2022). &lt;em>Package ‘lmerTest’&lt;/em>. Comprehensive R Archive Network (CRAN). &lt;a href="https://cran.r-project.org/web/packages/lmerTest/lmerTest.pdf" class="uri">https://cran.r-project.org/web/packages/lmerTest/lmerTest.pdf&lt;/a>&lt;/p>
 &lt;p>Lüdecke, D. (2022). &lt;em>Package ‘sjPlot’&lt;/em>. Comprehensive R Archive Network (CRAN). &lt;a href="https://cran.r-project.org/web/packages/sjPlot/sjPlot.pdf" class="uri">https://cran.r-project.org/web/packages/sjPlot/sjPlot.pdf&lt;/a>&lt;/p>
-&lt;/div></description><category>R</category><category>visualisation</category><category>plotting</category><category>deciles</category><category>sextiles</category><category>sjPlot</category><category>linear mixed-effects models</category><category>Individual differences</category><category>statistics</category><category>s</category><category>R</category><category>data visualisation</category></item><item><title>Data dashboard: Butterfly species richness in Los Angeles</title><link>https://pablobernabeu.github.io/software/butterfly-species-richness-in-la/</link><pubDate>Wed, 01 Jan 2020 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/butterfly-species-richness-in-la/</guid><description>&lt;div class="btn-links">&lt;a class="btn btn-outline-primary" href="https://pablobernabeu.github.io/dashboards/Butterfly-species-richness-in-LA">Dashboard&lt;/a>&lt;/div>
-&lt;br>
-&lt;br>
-&lt;p>This dashboard presents open data (&lt;a href='https://github.com/jcoliver/bioscan/blob/master/data/iNaturalist-clean-reduced.csv'>iNaturalist&lt;/a> and &lt;a href='https://github.com/jcoliver/bioscan/blob/master/data/BioScanDataComplete.csv'>BioSCAN&lt;/a>) from
-&lt;a href="https://doi.org/10.3390/insects9040186">Prudic et al. (2018)&lt;/a>. The authors compared three ways of recording butterfly species richness in Los Angeles: Pollard walks by trained volunteers, Malaise traps with expert identification (both recorded in the BioSCAN data) and crowd-sourced iNaturalist observations.&lt;/p>
+&lt;/div></description><category>R</category><category>visualisation</category><category>plotting</category><category>deciles</category><category>sextiles</category><category>sjPlot</category><category>linear mixed-effects models</category><category>Individual differences</category><category>statistics</category><category>s</category><category>R</category><category>data visualisation</category></item><item><title>Data dashboard: Butterfly species richness in Los Angeles</title><link>https://pablobernabeu.github.io/software/butterfly-species-richness-in-la/</link><pubDate>Wed, 01 Jan 2020 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/butterfly-species-richness-in-la/</guid><description>&lt;p>The &lt;a href='https://github.com/jcoliver/bioscan/blob/master/data/iNaturalist-clean-reduced.csv'>iNaturalist&lt;/a> and &lt;a href='https://github.com/jcoliver/bioscan/blob/master/data/BioScanDataComplete.csv'>BioSCAN&lt;/a> data are those of
+&lt;a href="https://doi.org/10.3390/insects9040186">Prudic et al. (2018)&lt;/a>, with the Pollard walks and Malaise traps both recorded in the BioSCAN data.&lt;/p>
 &lt;p>I developed this dashboard after reproducing the
 &lt;a href="https://github.com/jcoliver/bioscan">analyses of the original study&lt;/a> in a
 &lt;a href="https://www.reprohack.org/">ReproHack session&lt;/a>.&lt;/p>
@@ -233,7 +230,7 @@ W --> D
 D --> E["Dashboard: butterfly species&lt;br/>richness in Los Angeles"]
 &lt;/div>
 &lt;p>My coding tasks included transforming the data to a long format,&lt;/p>
-&lt;pre>&lt;code># There are pseudovariables, that is, observations entered as variables.
+&lt;pre>&lt;code class="language-r"># There are pseudovariables, that is, observations entered as variables.
 # Since most R processes need the tidy format, convert below
 # (see https://r4ds.had.co.nz/tidy-data.html). The specific numbers
 # found through Pollard walks and Malaise traps are preserved.
@@ -248,7 +245,7 @@ values_to = &amp;quot;Number&amp;quot;, values_drop_na = TRUE
 # into rows, interacting with 32 previous rows, i.e., 29 * 32 = 928.
 &lt;/code>&lt;/pre>
 &lt;p>merging three data sets,&lt;/p>
-&lt;pre>&lt;code># The iNaturalist data set presents a challenge that differs from the
+&lt;pre>&lt;code class="language-r"># The iNaturalist data set presents a challenge that differs from the
 # pseudovariables found above. The number of animals of each species
 # must be computed from repeated entries, per site.
 iNaturalist = merge(iNaturalist,
@@ -256,7 +253,7 @@ iNaturalist %&amp;gt;%
 count(species, site, name = 'Number'))
 &lt;/code>&lt;/pre>
 &lt;p>and, as ever, wrangling with the layout of the dashboard pages to preserve the format of a table.&lt;/p>
-&lt;pre>&lt;code>Species details {style=&amp;quot;background-color: #FCFCFC;&amp;quot;}
+&lt;pre>&lt;code class="language-markdown">Species details {style=&amp;quot;background-color: #FCFCFC;&amp;quot;}
 =======================================================================
 Column {style=&amp;quot;data-width:100%; position:static; height:1000px;&amp;quot;}
 -----------------------------------------------------------------------

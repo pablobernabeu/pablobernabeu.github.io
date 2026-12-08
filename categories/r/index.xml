@@ -9491,10 +9491,7 @@ select(Name, Type, Acreage) %&amp;gt;%
 head(20) %&amp;gt;%
 kable(caption = &amp;#39;The twenty largest parks in Madison.&amp;#39;)&lt;/code>&lt;/pre>
 &lt;/div></description><category>s</category><category>R</category><category>R Markdown</category><category>CarpentryCon</category><category>workshop</category><category>RStudio</category><category>bookdown</category><category>cross-references</category><category>programming</category><category>R</category></item><item><title>Web application for the simulation of experimental data</title><link>https://pablobernabeu.github.io/software/experimental-data-simulation/</link><pubDate>Mon, 01 Jun 2020 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/experimental-data-simulation/</guid><description>
-&lt;div style="font-size: 25px; color: #614064; padding-top: 15px; padding-bottom: 10px;">
-&lt;i class="fas fa-chalkboard-teacher fa-xs" aria-hidden="true">&lt;/i> &lt;i class="fas fa-university fa-xs" aria-hidden="true">&lt;/i> Purposes
-&lt;/div>
-&lt;p>This open-source, R-based web application is suitable for teaching and research in the experimental and quantitative sciences. It creates varied data sets with specified structures, such as between-group and within-participant variables that can be categorical or continuous. The parameters are set in the tabs (sections) of the top menu, and the data set can be downloaded from the last tab. The application saves time and offers flexible control over the parameters.&lt;/p>
+&lt;p>The application saves time and offers flexible control over the parameters.&lt;/p>
 &lt;div id="how-it-works" class="section level2">
 &lt;h2>How It Works&lt;/h2>
 &lt;p>The diagram below outlines the path from setting the parameters to downloading the simulated data set.&lt;/p>
@@ -9530,43 +9527,13 @@ Figure 1: The &lt;em>Dependent&lt;/em> Tab in Version 0.2 of the App. A &lt;a hr
 &lt;/figcaption>
 &lt;/figure>
 &lt;/div>
-&lt;div id="how-to-cite" class="section level2">
-&lt;h2>How to Cite&lt;/h2>
-&lt;p>To cite this application, please use the Bernabeu and Lynott (2024) entry in the &lt;a href="#references">References&lt;/a> list below.&lt;/p>
-&lt;/div>
 &lt;div id="code" class="section level2">
 &lt;h2>Code&lt;/h2>
 &lt;p>This web application was developed in &lt;a href="https://www.r-project.org/about.html">R&lt;/a> (R Core Team, 2020). The code is &lt;a href="https://github.com/pablobernabeu/Experimental-data-simulation/blob/master/index.Rmd">available on GitHub&lt;/a>, where contributions are welcome. A copy is archived on Zenodo (Bernabeu &amp;amp; Lynott, 2024). The initial code drew on Section 5.7 (&lt;a href="https://www.crumplab.com/programmingforpsych/simulating-and-analyzing-data-in-r.html#simulating-data-for-multi-factor-designs" target="_blank">‘Simulating Data for Multi-Factor Designs’&lt;/a>) of Crump (2017). The R packages used include dplyr (Wickham et al., 2020), DT (Xie et al., 2020), flexdashboard (Iannone et al., 2020), shiny (Chang et al., 2020) and stringr (Wickham, 2019).&lt;/p>
 &lt;/div>
 &lt;div id="options-for-development-and-local-use-of-the-app" class="section level2">
 &lt;h2>Options for Development and Local Use of the App&lt;/h2>
-&lt;p>The app can be developed or run locally in two ways.&lt;/p>
-&lt;div id="option-a-using-local-rrstudio-or-posit-cloud-project-or-binder-rstudio-environment" class="section level3">
-&lt;h3>Option A) Using Local R/RStudio or &lt;a href="https://posit.cloud/project/1739958">Posit Cloud Project&lt;/a> or &lt;a href="https://mybinder.org/v2/gh/pablobernabeu/Experimental-data-simulation/master?urlpath=rstudio">Binder RStudio Environment&lt;/a>&lt;/h3>
-&lt;p>This option involves four steps.&lt;/p>
-&lt;ol style="list-style-type: decimal">
-&lt;li>&lt;p>[Only needed in local R/RStudio] Install the package versions used in the &lt;a href="https://github.com/pablobernabeu/Experimental-data-simulation/releases">latest release of this application&lt;/a> by running:&lt;/p>
-&lt;pre>&lt;code>install.packages(&amp;#39;devtools&amp;#39;)
-library(devtools)
-install_version(&amp;#39;dplyr&amp;#39;, &amp;#39;1.0.2&amp;#39;, &amp;#39;https://cloud.r-project.org&amp;#39;)
-install_version(&amp;#39;DT&amp;#39;, &amp;#39;0.15&amp;#39;, &amp;#39;https://cloud.r-project.org&amp;#39;)
-install_version(&amp;#39;flexdashboard&amp;#39;, &amp;#39;0.5.2&amp;#39;, &amp;#39;https://cloud.r-project.org&amp;#39;)
-install_version(&amp;#39;htmltools&amp;#39;, &amp;#39;0.5.0&amp;#39;, &amp;#39;https://cloud.r-project.org&amp;#39;)
-install_version(&amp;#39;knitr&amp;#39;, &amp;#39;1.30&amp;#39;, &amp;#39;https://cloud.r-project.org&amp;#39;)
-install_version(&amp;#39;ngram&amp;#39;, &amp;#39;3.0.4&amp;#39;, &amp;#39;https://cloud.r-project.org&amp;#39;)
-install_version(&amp;#39;purrr&amp;#39;, &amp;#39;0.3.4&amp;#39;, &amp;#39;https://cloud.r-project.org&amp;#39;)
-install_version(&amp;#39;shiny&amp;#39;, &amp;#39;1.5.0&amp;#39;, &amp;#39;https://cloud.r-project.org&amp;#39;)
-install_version(&amp;#39;stringr&amp;#39;, &amp;#39;1.4.0&amp;#39;, &amp;#39;https://cloud.r-project.org&amp;#39;)
-install_version(&amp;#39;tidyr&amp;#39;, &amp;#39;1.1.2&amp;#39;, &amp;#39;https://cloud.r-project.org&amp;#39;)&lt;/code>&lt;/pre>&lt;/li>
-&lt;li>&lt;p>Open the &lt;a href="https://github.com/pablobernabeu/Experimental-data-simulation/blob/master/index.Rmd">index.Rmd&lt;/a> script.&lt;/p>&lt;/li>
-&lt;li>&lt;p>Run the application by clicking &lt;kbd>▶️ Run Document&lt;/kbd> at the top left or by running &lt;code>rmarkdown::run('index.Rmd')&lt;/code> in the console.&lt;/p>&lt;/li>
-&lt;li>&lt;p>Click &lt;kbd>Open in Browser&lt;/kbd> at the top left.&lt;/p>&lt;/li>
-&lt;/ol>
-&lt;/div>
-&lt;div id="option-b-using-dockerfile" class="section level3">
-&lt;h3>Option B) Using Dockerfile&lt;/h3>
-&lt;p>The &lt;a href="https://github.com/pablobernabeu/Experimental-data-simulation#option-b-using-dockerfile-vsochs-pull-request">README of the GitHub repository&lt;/a> explains how to build and run the app with the Dockerfile.&lt;/p>
-&lt;/div>
+&lt;p>The app can be developed or run locally in R or RStudio, in a &lt;a href="https://posit.cloud/project/1739958">Posit Cloud project&lt;/a>, in a &lt;a href="https://mybinder.org/v2/gh/pablobernabeu/Experimental-data-simulation/master?urlpath=rstudio">Binder RStudio environment&lt;/a> or with its Dockerfile. The &lt;a href="https://github.com/pablobernabeu/Experimental-data-simulation#options-for-development-and-local-use-of-the-app">README of the GitHub repository&lt;/a> explains each option.&lt;/p>
 &lt;/div>
 &lt;div id="acknowledgements" class="section level2">
 &lt;h2>Acknowledgements&lt;/h2>
@@ -9586,11 +9553,8 @@ install_version(&amp;#39;tidyr&amp;#39;, &amp;#39;1.1.2&amp;#39;, &amp;#39;https
 &lt;div id="contact" class="section level2">
 &lt;h2>Contact&lt;/h2>
 &lt;p>Questions and feedback can be posted as &lt;a href="https://github.com/pablobernabeu/Experimental-data-simulation/issues">an issue&lt;/a> or emailed to Pablo Bernabeu at &lt;a href="mailto:pcbernabeu@gmail.com">pcbernabeu@gmail.com&lt;/a>.&lt;/p>
-&lt;/div></description><category>web application</category><category>data simulation</category><category>randomisation</category><category>research methods</category><category>experiment</category><category>statistics</category><category>data science</category><category>R</category><category>Tidyverse</category><category>R Shiny</category><category>Flexdashboard</category><category>HTML</category><category>CSS</category><category>Software Sustainability Institute Fellowship</category><category>web application</category><category>research and teaching applications</category><category>R</category></item><item><title>Data dashboard: Butterfly species richness in Los Angeles</title><link>https://pablobernabeu.github.io/software/butterfly-species-richness-in-la/</link><pubDate>Wed, 01 Jan 2020 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/butterfly-species-richness-in-la/</guid><description>&lt;div class="btn-links">&lt;a class="btn btn-outline-primary" href="https://pablobernabeu.github.io/dashboards/Butterfly-species-richness-in-LA">Dashboard&lt;/a>&lt;/div>
-&lt;br>
-&lt;br>
-&lt;p>This dashboard presents open data (&lt;a href='https://github.com/jcoliver/bioscan/blob/master/data/iNaturalist-clean-reduced.csv'>iNaturalist&lt;/a> and &lt;a href='https://github.com/jcoliver/bioscan/blob/master/data/BioScanDataComplete.csv'>BioSCAN&lt;/a>) from
-&lt;a href="https://doi.org/10.3390/insects9040186">Prudic et al. (2018)&lt;/a>. The authors compared three ways of recording butterfly species richness in Los Angeles: Pollard walks by trained volunteers, Malaise traps with expert identification (both recorded in the BioSCAN data) and crowd-sourced iNaturalist observations.&lt;/p>
+&lt;/div></description><category>web application</category><category>data simulation</category><category>randomisation</category><category>research methods</category><category>experiment</category><category>statistics</category><category>data science</category><category>R</category><category>Tidyverse</category><category>R Shiny</category><category>Flexdashboard</category><category>HTML</category><category>CSS</category><category>Software Sustainability Institute Fellowship</category><category>web application</category><category>research and teaching applications</category><category>R</category></item><item><title>Data dashboard: Butterfly species richness in Los Angeles</title><link>https://pablobernabeu.github.io/software/butterfly-species-richness-in-la/</link><pubDate>Wed, 01 Jan 2020 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/butterfly-species-richness-in-la/</guid><description>&lt;p>The &lt;a href='https://github.com/jcoliver/bioscan/blob/master/data/iNaturalist-clean-reduced.csv'>iNaturalist&lt;/a> and &lt;a href='https://github.com/jcoliver/bioscan/blob/master/data/BioScanDataComplete.csv'>BioSCAN&lt;/a> data are those of
+&lt;a href="https://doi.org/10.3390/insects9040186">Prudic et al. (2018)&lt;/a>, with the Pollard walks and Malaise traps both recorded in the BioSCAN data.&lt;/p>
 &lt;p>I developed this dashboard after reproducing the
 &lt;a href="https://github.com/jcoliver/bioscan">analyses of the original study&lt;/a> in a
 &lt;a href="https://www.reprohack.org/">ReproHack session&lt;/a>.&lt;/p>
@@ -9607,7 +9571,7 @@ W --> D
 D --> E["Dashboard: butterfly species&lt;br/>richness in Los Angeles"]
 &lt;/div>
 &lt;p>My coding tasks included transforming the data to a long format,&lt;/p>
-&lt;pre>&lt;code># There are pseudovariables, that is, observations entered as variables.
+&lt;pre>&lt;code class="language-r"># There are pseudovariables, that is, observations entered as variables.
 # Since most R processes need the tidy format, convert below
 # (see https://r4ds.had.co.nz/tidy-data.html). The specific numbers
 # found through Pollard walks and Malaise traps are preserved.
@@ -9622,7 +9586,7 @@ values_to = &amp;quot;Number&amp;quot;, values_drop_na = TRUE
 # into rows, interacting with 32 previous rows, i.e., 29 * 32 = 928.
 &lt;/code>&lt;/pre>
 &lt;p>merging three data sets,&lt;/p>
-&lt;pre>&lt;code># The iNaturalist data set presents a challenge that differs from the
+&lt;pre>&lt;code class="language-r"># The iNaturalist data set presents a challenge that differs from the
 # pseudovariables found above. The number of animals of each species
 # must be computed from repeated entries, per site.
 iNaturalist = merge(iNaturalist,
@@ -9630,7 +9594,7 @@ iNaturalist %&amp;gt;%
 count(species, site, name = 'Number'))
 &lt;/code>&lt;/pre>
 &lt;p>and, as ever, wrangling with the layout of the dashboard pages to preserve the format of a table.&lt;/p>
-&lt;pre>&lt;code>Species details {style=&amp;quot;background-color: #FCFCFC;&amp;quot;}
+&lt;pre>&lt;code class="language-markdown">Species details {style=&amp;quot;background-color: #FCFCFC;&amp;quot;}
 =======================================================================
 Column {style=&amp;quot;data-width:100%; position:static; height:1000px;&amp;quot;}
 -----------------------------------------------------------------------
@@ -9863,10 +9827,7 @@ dev.off()&lt;/code>&lt;/pre>
 &lt;div id="contact" class="section level2">
 &lt;h2>Contact&lt;/h2>
 &lt;p>Please submit any queries or requests by &lt;a href="https://github.com/pablobernabeu/Data-is-present/issues">posting an issue&lt;/a> or emailing &lt;a href="mailto:p.bernabeu@lancaster.ac.uk" class="email">p.bernabeu@lancaster.ac.uk&lt;/a>.&lt;/p>
-&lt;/div></description><category>s</category><category>programming</category><category>education</category><category>workshop</category><category>datathon</category><category>data presentation</category><category>data visualisation</category><category>dashboard</category><category>reproducibility</category><category>open science</category><category>open data</category><category>statistics</category><category>R</category><category>R Shiny</category><category>Flexdashboard</category><category>HTML</category><category>CSS</category><category>Software Sustainability Institute Fellowship</category><category>education</category><category>programming</category><category>R</category></item><item><title>Dutch modality exclusivity norms</title><link>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</link><pubDate>Mon, 01 Jan 2018 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</guid><description>&lt;div class="btn-links">&lt;a class="btn btn-outline-primary my-1 mr-1" href="https://pablobernabeu.shinyapps.io/Dutch-modality-exclusivity-norms">Complete web application &lt;small class="ml-1">&lt;em>Flexdashboard-Shiny&lt;/em>&lt;/small>&lt;/a> &lt;a class="btn btn-outline-primary my-1 mr-1" href="https://pablobernabeu.github.io/dashboards/Dutch-modality-exclusivity-norms">Reduced dashboard &lt;small class="ml-1">&lt;em>Flexdashboard&lt;/em>&lt;/small>&lt;/a>&lt;/div>
-&lt;br>
-&lt;br>
-&lt;p>This web application (Bernabeu, 2018) presents linguistic data over several tabs. The code combines a Flexdashboard front-end, based on R Markdown and offering an excellent user interface, with a Shiny back-end that lets users download the data they select as CSV files and the plots as PNG images. The data, the analysis code and the application code are archived on Zenodo (Bernabeu, 2024).&lt;/p>
+&lt;/div></description><category>s</category><category>programming</category><category>education</category><category>workshop</category><category>datathon</category><category>data presentation</category><category>data visualisation</category><category>dashboard</category><category>reproducibility</category><category>open science</category><category>open data</category><category>statistics</category><category>R</category><category>R Shiny</category><category>Flexdashboard</category><category>HTML</category><category>CSS</category><category>Software Sustainability Institute Fellowship</category><category>education</category><category>programming</category><category>R</category></item><item><title>Dutch modality exclusivity norms</title><link>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</link><pubDate>Mon, 01 Jan 2018 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</guid><description>&lt;p>The complete app (Bernabeu, 2018) runs on Flexdashboard with Shiny, and the reduced dashboard on Flexdashboard alone. The data, the analysis code and the application code are archived on Zenodo (Bernabeu, 2024).&lt;/p>
 &lt;h2 id="how-it-works">How It Works&lt;/h2>
 &lt;p>The diagram below shows how the data pass from the Flexdashboard front-end through the Shiny back-end to each tab, and how the static version branches off from the front-end.&lt;/p>
 &lt;div class="mermaid">
@@ -9882,7 +9843,7 @@ B --> G["Static Flexdashboard-only version&lt;br/>on RPubs (Shiny removed)"]
 &lt;ul>
 &lt;li>
 &lt;p>A nice find was the reactable package, which uses JavaScript to add colours, bar charts and other features to tables.&lt;/p>
-&lt;pre>&lt;code>Auditory = colDef(header = with_tooltip('Auditory Rating',
+&lt;pre>&lt;code class="language-r">Auditory = colDef(header = with_tooltip('Auditory Rating',
 'Mean rating of each word on the auditory modality across participants.'),
 cell = function(value) {
 width &amp;lt;- paste0(value / max(table_data$Auditory) * 100, &amp;quot;%&amp;quot;)
@@ -9900,7 +9861,7 @@ Inputs {.sidebar style='position:fixed; padding-top: 65px; padding-bottom:30px;'
 -----------------------------------------------------------------------
 &lt;/code>&lt;/pre>
 &lt;p>and the settings of reactable.&lt;/p>
-&lt;pre>&lt;code>renderReactable({
+&lt;pre>&lt;code class="language-r">renderReactable({
 reactable(selected_words(),
 defaultSorted = list(cat = 'desc', word = 'asc'),
 defaultColDef = colDef(footerStyle = list(fontWeight = &amp;quot;bold&amp;quot;)),
@@ -9909,7 +9870,7 @@ height = 840, striped = TRUE, pagination = FALSE, highlight = TRUE,
 &lt;/li>
 &lt;li>
 &lt;p>Flexdashboard is well suited to using different formats across tabs. The Info tab presents long text styled with HTML and CSS, along with the output of R Markdown code. The other tabs rely more on JavaScript features from R packages, with shiny and shinyWidgets providing modal dialogues (pop-ups), and reactable and plotly displaying information on hover (tooltips).&lt;/p>
-&lt;pre>&lt;code>```{r}
+&lt;pre>&lt;code class="language-markdown">```{r}
 # reactive for the word bar
 highlighted_properties = reactive(input$highlighted_properties)
 renderPlotly({
@@ -9982,7 +9943,7 @@ legend.title = element_blank(), legend.text = element_text(size = 15))
 ```
 &lt;/code>&lt;/pre>
 &lt;p>The only JavaScript I wrote myself, outside the R packages, enabled tooltips in places the packages could not reach, such as the sidebar. This function is defined in the head area at the top of the script.&lt;/p>
-&lt;pre>&lt;code>&amp;lt;!-- Javascript function to enable a hovering tooltip --&amp;gt;
+&lt;pre>&lt;code class="language-html">&amp;lt;!-- Javascript function to enable a hovering tooltip --&amp;gt;
 &amp;lt;script&amp;gt;
 $(document).ready(function(){
 $('[data-toggle=&amp;quot;tooltip1&amp;quot;]').tooltip();
@@ -9992,7 +9953,7 @@ $('[data-toggle=&amp;quot;tooltip1&amp;quot;]').tooltip();
 &lt;/li>
 &lt;li>
 &lt;p>In the sidebar, I added a reactive mean for each variable to accompany the range selector.&lt;/p>
-&lt;pre>&lt;code>reactive(cat(paste0('Mean = ',
+&lt;pre>&lt;code class="language-r">reactive(cat(paste0('Mean = ',
 sprintf(&amp;quot;%.2f&amp;quot;, round(mean(selected_words()$Exclusivity),2)))))
 &lt;/code>&lt;/pre>
 &lt;/li>
@@ -10002,7 +9963,7 @@ sprintf(&amp;quot;%.2f&amp;quot;, round(mean(selected_words()$Exclusivity),2))))
 &lt;a href="https://rpubs.com/pcbernabeu/Dutch-modality-exclusivity-norms">&lt;em>static&lt;/em> version&lt;/a> makes the content more widely available. Without some of the reactive features, the dashboard can be published as a standard website (e.g., on a personal website or on
 &lt;a href="https://rpubs.com/">RPubs&lt;/a>) with no need for a Shiny server. Although this type of website is called &amp;lsquo;static&amp;rsquo;, it can keep many interactive features through JavaScript-based R packages such as leaflet for maps, DT for tables and plotly for plots.&lt;/p>
 &lt;p>To create the Flexdashboard-only version from the Flexdashboard-Shiny version, I deleted &lt;code>runtime: shiny&lt;/code> from the YAML header and disabled the Shiny reactive inputs and objects, as shown below.&lt;/p>
-&lt;pre>&lt;code>```{r}
+&lt;pre>&lt;code class="language-markdown">```{r}
 # Number of words selected on sidebar
 # reactive(cat(paste0('Words selected below: ', nrow(selected_props()))))
 ```
@@ -10153,10 +10114,7 @@ alpha = 0.77, color = &amp;#39;black&amp;#39;, box.padding = 1.5 )&lt;/code>&lt;
 &lt;h2>References&lt;/h2>
 &lt;p>Bernabeu, P. (2018). &lt;em>Dutch modality exclusivity norms for 336 properties and 411 concepts&lt;/em>. PsyArXiv. &lt;a href="https://doi.org/10.31234/osf.io/s2c5h" class="uri">https://doi.org/10.31234/osf.io/s2c5h&lt;/a>&lt;/p>
 &lt;p>Field, A. P., Miles, J., &amp;amp; Field, Z. (2012). &lt;em>Discovering Statistics Using R&lt;/em>. London, UK: Sage.&lt;/p>
-&lt;/div></description><category>s</category><category>principal component analysis</category><category>statistics</category><category>dimensionality reduction</category><category>R</category><category>statistics</category><category>R</category></item><item><title>Modality switch effects emerge early and increase throughout conceptual processing</title><link>https://pablobernabeu.github.io/software/bernabeu-etal-2017-modalityswitch/</link><pubDate>Sun, 01 Jan 2017 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/bernabeu-etal-2017-modalityswitch/</guid><description>&lt;div class="btn-links">&lt;a class="btn btn-outline-primary" href="https://pablobernabeu.shinyapps.io/ERP-waveform-visualization_CMS-experiment/">Web application&lt;/a>&lt;/div>
-&lt;br>
-&lt;br>
-&lt;p>The data come from a psychology experiment on word comprehension in which electroencephalographic (EEG) responses were measured. The plots show the event-related potentials (ERPs) over the first 800 milliseconds of word processing. The app (Bernabeu et al., 2017) is intended to help researchers and the public explore the data at four levels: groups of participants, individual participants, brain areas and electrodes.&lt;/p>
+&lt;/div></description><category>s</category><category>principal component analysis</category><category>statistics</category><category>dimensionality reduction</category><category>R</category><category>statistics</category><category>R</category></item><item><title>Modality switch effects emerge early and increase throughout conceptual processing</title><link>https://pablobernabeu.github.io/software/bernabeu-etal-2017-modalityswitch/</link><pubDate>Sun, 01 Jan 2017 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/bernabeu-etal-2017-modalityswitch/</guid><description>&lt;p>The data come from a psychology experiment on word comprehension in which electroencephalographic (EEG) responses were measured. The app (Bernabeu et al., 2017) is intended to help researchers and the public explore them.&lt;/p>
 &lt;p>By creating this app, I tried to reach beyond the scope of open science at the time, which was often confined to files shared on data repositories. I made the case for using Shiny apps in science in a
 &lt;a href="https://pablobernabeu.github.io/2017/the-case-for-data-dashboards-first-steps-in-r-shiny/">blog post&lt;/a> and in
 &lt;a href="https://www.slideshare.net/PabloBernabeu/presenting-data-interactively-online-using-r-shiny-126064157">slides&lt;/a>.&lt;/p>
@@ -10174,7 +10132,7 @@ T -.-> CI["Links from three tabs to&lt;br/>plots with 95% confidence&lt;br/>inte
 &lt;/div>
 &lt;h2 id="technical-details">Technical Details&lt;/h2>
 &lt;p>I placed tabs at the top of the page to avoid cramming the sidebar with widgets. I adjusted the appearance of these tabs and used reactive conditions to change the inputs in the sidebar depending on the active tab. The excerpts below come from an earlier version of the app, and the current scripts on GitHub differ in a few details. For instance, the tabs are coloured differently, a single EEG montage appears below the tabs and the plots are downloaded through links.&lt;/p>
-&lt;pre>&lt;code>mainPanel(
+&lt;pre>&lt;code class="language-r">mainPanel(
 tags$style(HTML('
 .tabbable &amp;gt; .nav &amp;gt; li &amp;gt; a {background-color:white; color:#3E454E}
 .tabbable &amp;gt; .nav &amp;gt; li &amp;gt; a:hover {background-color:#002555; color:white}
@@ -10207,13 +10165,13 @@ img(src='https://preview.ibb.co/n7qiYR/EEG_montage.png', height=500, width=1000)
 ),
 &lt;/code>&lt;/pre>
 &lt;p>The data set was fairly large for an app hosted on a free plan. To lighten the processing, I split the data into several files and reduced their total size. I also moved a particularly heavy set of plots, those with confidence intervals, to PDF files linked from the app.&lt;/p>
-&lt;pre>&lt;code>h5(a(strong('See plots with 95% Confidence Intervals'), href='https://osf.io/dvs2z/',
+&lt;pre>&lt;code class="language-r">h5(a(strong('See plots with 95% Confidence Intervals'), href='https://osf.io/dvs2z/',
 target='_blank'), style='text-decoration: underline;'),
 &lt;/code>&lt;/pre>
 &lt;p>The app links to the published paper, the raw data, and its own &lt;code>server.R&lt;/code> and &lt;code>ui.R&lt;/code> scripts. The scripts and the data used by the app are available
 &lt;a href="https://github.com/pablobernabeu/Modality-switch-effects-emerge-early-and-increase-throughout-conceptual-processing/tree/master/Shiny-app">on GitHub&lt;/a> and archived on Zenodo (Bernabeu, 2024).&lt;/p>
 &lt;p>Each tab lets users download the plot in high resolution, as shown below for the first tab.&lt;/p>
-&lt;pre>&lt;code># From server.R script
+&lt;pre>&lt;code class="language-r"># From server.R script
 spec_title = paste0('ERP waveforms for ', input$var.Group, ' Group, Electrode ', input$var.Electrodes.1, ' (negative values upward; time windows displayed)')
 plot_GroupAndElectrode = ggplot(df2, aes(x=time, y=-microvolts, color=condition)) +
 geom_rect(xmin=160, xmax=216, ymin=7.5, ymax=-8, color = 'grey75', fill='black', alpha=0, linetype='longdash') +
@@ -10256,16 +10214,16 @@ dev.off()},
 contentType = 'image/png')
 } ) # Closes output$plot_GroupAndElectrode &amp;lt;- renderPlot({, opened above this excerpt
 &lt;/code>&lt;/pre>
-&lt;pre>&lt;code># From ui.R script
+&lt;pre>&lt;code class="language-r"># From ui.R script
 downloadButton('downloadPlot.1', 'Download HD plot')
 &lt;/code>&lt;/pre>
 &lt;h2 id="rising-to-the-challenge">Rising to the Challenge&lt;/h2>
 &lt;p>In my first days with Shiny, I spent an eternity stuck on a single letter, &amp;lsquo;μ&amp;rsquo;, which appeared in the labels of my plots (a micro-souvenir from hell, as I came to know it). The app ran perfectly on my laptop but could not be deployed online. Eventually, I read about UTF-8 encoding in a forum, and all I had to do was write &amp;lsquo;Âμ&amp;rsquo; instead of &amp;lsquo;μ&amp;rsquo;. A better option I found later was &lt;code>expression(&amp;quot;\u03bc&amp;quot;)&lt;/code>.&lt;/p>
 &lt;p>Embedding images was also tricky, as I could not get the usual &lt;code>www&lt;/code> folder to work. Instead, I uploaded the images to a website and entered their URLs in &lt;code>img(src)&lt;/code>, which avoided folder paths altogether.&lt;/p>
-&lt;pre>&lt;code>img(src=&amp;quot;https://preview.ibb.co/n7qiYR/EEG_montage.png&amp;quot;, height=500, width=1000)
+&lt;pre>&lt;code class="language-r">img(src=&amp;quot;https://preview.ibb.co/n7qiYR/EEG_montage.png&amp;quot;, height=500, width=1000)
 &lt;/code>&lt;/pre>
 &lt;p>Later, I added one more image in the same way: the &lt;em>favicon&lt;/em>, the small icon shown on the browser tab.&lt;/p>
-&lt;pre>&lt;code>tags$head(tags$link(rel=&amp;quot;shortcut icon&amp;quot;, href=&amp;quot;https://image.ibb.co/fXUwzb/favic.png&amp;quot;)), # web favicon
+&lt;pre>&lt;code class="language-r">tags$head(tags$link(rel=&amp;quot;shortcut icon&amp;quot;, href=&amp;quot;https://image.ibb.co/fXUwzb/favic.png&amp;quot;)), # web favicon
 &lt;/code>&lt;/pre>
 &lt;h2 id="references">References&lt;/h2>
 &lt;p>Bernabeu, P. (2024). &lt;em>Modality-switch-effects-emerge-early-and-increase-throughout-conceptual-processing&lt;/em> (Version 1.0.0) [Computer software]. Zenodo. &lt;a href="https://doi.org/10.5281/zenodo.10616355">https://doi.org/10.5281/zenodo.10616355&lt;/a>&lt;/p>

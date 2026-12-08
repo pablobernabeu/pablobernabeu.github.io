@@ -9,8 +9,8 @@
 // HTML, whose headings .TableOfContents never sees.
 //
 // layouts/partials/custom_js.html loads this file on those three kinds of page when
-// the body holds an h2 or h3, and layouts/post/single.html marks the body of a
-// long post with data-contents to ask for the list.
+// the body holds an h2 or h3, and the post and software layouts mark the body of a
+// long page with data-contents to ask for the list (layouts/partials/contents-flag.html).
 (function () {
   "use strict";
 
