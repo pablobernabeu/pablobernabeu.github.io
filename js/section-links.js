@@ -17,10 +17,14 @@
   var body = document.querySelector(".article-container > .article-style");
   if (!body) return;
 
-  // Four h2 sections, the figure layouts/post/single.html uses to hold room for
-  // the list. With fewer, a post is short enough to take in by scrolling, and a
-  // list of two or three entries would cost the reader more than it saves.
-  var MIN_SECTIONS = 4;
+  // The list is built when it would have four entries or more at its top level, or
+  // ten in all, the figures layouts/post/single.html uses to hold room for it.
+  // Below both, a post is short enough to take in by scrolling, and a list of a few
+  // entries would cost the reader more than it saves. The second figure catches
+  // long posts divided mainly by h3s, and is high enough to leave out the shorter
+  // package posts, which have seven or eight headings.
+  var MIN_TOP_ENTRIES = 4;
+  var MIN_ENTRIES = 10;
 
   // A heading takes part only where it is visible body text that can hold a link.
   // An .sr-only heading is never seen. One inside a <details> may be folded away,
@@ -138,8 +142,15 @@
       sections.push({ heading: heading, level: heading.tagName === "H2" ? 2 : 3, id: id, text: text });
     }
 
-    var h2Count = sections.filter(function (section) { return section.level === 2; }).length;
-    if (body.hasAttribute("data-contents") && h2Count >= MIN_SECTIONS &&
+    // The top level holds the h2s and any h3 before the first h2 (see buildContents).
+    var top = 0;
+    var seenH2 = false;
+    sections.forEach(function (section) {
+      if (section.level === 2) seenH2 = true;
+      if (section.level === 2 || !seenH2) top++;
+    });
+    if (body.hasAttribute("data-contents") &&
+        (top >= MIN_TOP_ENTRIES || sections.length >= MIN_ENTRIES) &&
         !body.querySelector("#TOC, #TableOfContents, .article-toc")) {
       buildContents(sections);
     }
