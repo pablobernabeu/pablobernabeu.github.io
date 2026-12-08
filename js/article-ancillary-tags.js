@@ -1,6 +1,6 @@
 /**
- * Add ancillary/related tags to article pages based on tag connections
- * Uses same logic as tag-cloud-network.js without rebuilding pages
+ * Add related tags to article pages, from the tags that pages in the search index
+ * share with the page's own
  */
 
 (function() {
@@ -40,88 +40,6 @@
   if (existingTags.length === 0) {
     return;
   }
-  // Reuse categorization and similarity functions from tag-cloud-network.js
-  function categorizeTag(tag) {
-    const tagLower = tag.toLowerCase();
-    const categoryPatterns = {
-      syntax: /\b(syntax|grammar|morpholog|word order|sentence|clause|phrase)\b/i,
-      semantics: /\b(semantic|meaning|conceptual|word recognition|lexic)\b/i,
-      methods: /\b(statistics|statistical|regression|mixed|linear model|data|method|experiment|electroencephalography|erp|eeg|electrode|brain|neuroimaging)\b/i,
-      cognition: /\b(cognit|attention|processing|memory|perception)\b/i,
-      programming: /\b(r |r-stats|reproducib|code|dashboard|data vis|javascript|html|css|shiny|plotly|ggplot)\b/i,
-      language: /\b(language|linguistic|bilingual|dutch|norwegian|spanish|english|psycholing)\b/i
-    };
-    for (const [category, pattern] of Object.entries(categoryPatterns)) {
-      if (pattern.test(tagLower)) {
-        return category;
-      }
-    }
-    return 'other';
-  }
-  // Category colours intentionally omitted on individual pages –
-  // see tag-cloud-network.js for the home-page colour scheme.
-  function getSemanticSimilarity(tag1, tag2) {
-    const t1 = tag1.toLowerCase();
-    const t2 = tag2.toLowerCase();
-    // Exact match
-    if (t1 === t2) return 1.0;
-    // Domain-specific co-occurrence patterns
-    const domainPairs = {
-      'word recognition': ['cognition', 'cognitive', 'experiment', 'processing', 'semantics', 'word'],
-      'syntax': ['language', 'linguistic', 'psycholinguistics', 'processing', 'sentence', 'grammar'],
-      'eeg': ['cognition', 'cognitive', 'experiment', 'methods', 'language', 'electroencephalography', 'erp'],
-      'dutch': ['bilingual', 'psycholinguistics', 'word', 'reading', 'language', 'linguistic'],
-      'english': ['linguistic', 'bilingual', 'psycholinguistics', 'language'],
-      'spanish': ['linguistic', 'bilingual', 'psycholinguistics', 'language']
-    };
-    for (const [key, relatedTerms] of Object.entries(domainPairs)) {
-      if (t1.includes(key) && relatedTerms.some(term => t2.includes(term))) return 0.8;
-      if (t2.includes(key) && relatedTerms.some(term => t1.includes(term))) return 0.8;
-    }
-    // General semantic similarity
-    const semanticPairs = [
-      ['language', 'linguistic'],
-      ['semantic', 'meaning'],
-      ['cognition', 'cognitive'],
-      ['statistics', 'statistical'],
-      ['data', 'analysis'],
-      ['experiment', 'experimental'],
-      ['brain', 'neural'],
-      ['reading', 'comprehension']
-    ];
-    for (const [term1, term2] of semanticPairs) {
-      if ((t1.includes(term1) && t2.includes(term2)) || (t1.includes(term2) && t2.includes(term1))) {
-        return 0.7;
-      }
-    }
-    return 0;
-  }
-  // Calculate connection strength between two tags
-  function getConnectionStrength(tag1, tag2) {
-    const category1 = categorizeTag(tag1);
-    const category2 = categorizeTag(tag2);
-    const semantic = getSemanticSimilarity(tag1, tag2);
-    let strength = 0;
-    // Semantic similarity
-    strength += semantic * 0.85;
-    // Same category
-    if (category1 === category2 && category1 !== 'other') {
-      strength += 0.3;
-    }
-    // Related categories
-    const relatedCategories = {
-      syntax: ['semantics', 'language'],
-      semantics: ['syntax', 'cognition', 'language'],
-      methods: ['cognition'],
-      cognition: ['semantics', 'methods'],
-      programming: ['methods'],
-      language: ['syntax', 'semantics']
-    };
-    if (relatedCategories[category1]?.includes(category2)) {
-      strength += 0.15;
-    }
-    return Math.min(strength, 1);
-  }
   // Resolves once the tags below are wanted. They are built from the search index
   // (see getSearchIndex() in layouts/partials/custom_head.html), and rebuilding the
   // container adds a heading and further tags, which pushes down whatever follows
@@ -150,8 +68,6 @@
       else window.addEventListener('load', whenIdle, { once: true });
     });
   }
-  // Find all related tags for existing article tags
-  const relatedTagsMap = new Map();
   // Fetch tag co-occurrence data
   // A related-references block occupies the main thread for seconds around load,
   // so on such a page the index is requested now, to arrive before that work
@@ -227,47 +143,37 @@
           }
         }
       });
-      // Find related tags for each existing tag
-      existingTags.forEach(existingTag => {
-        const related = [];
-        allTags.forEach(candidateTag => {
-          // Skip if it's already an existing tag (case-insensitive) or is 's'
-          if (existingTagsLower.includes(candidateTag.toLowerCase()) || candidateTag === 's') {
-            return;
-          }
-          // Check co-occurrence (use lowercase for pair key to match how map was built)
-          const pair = [existingTag.toLowerCase(), candidateTag.toLowerCase()].sort().join('|||');
-          const cooccurrenceCount = tagCooccurrence.get(pair) || 0;
-          // Calculate strength
-          let strength = 0;
-          if (cooccurrenceCount > 0) {
-            // Prioritize real co-occurrence data
-            strength = cooccurrenceCount * 0.9;
-          }
-          // Add semantic/heuristic similarity
-          strength += getConnectionStrength(existingTag, candidateTag) * 0.1;
-          if (strength > 0.3) {
-            related.push({ tag: candidateTag, strength });
-          }
+      // Related tags are those that share pages with the page's own tags. Each pairing
+      // is scored by the Jaccard index, the pages two tags share over the pages that
+      // carry either, and a tag's scores with the page's tags are summed, so that one
+      // going with several of them ranks first. A raw count of shared pages put the
+      // commonest tags (Bayesian statistics, brms) beside almost every page, whatever
+      // its subject; the index weighs a pairing against how common the two tags are.
+      // A pairing needs at least two shared pages, as one is a coincidence, and the
+      // strongest eight tags are kept, to stay within about two lines.
+      const MIN_SHARED = 2;
+      const MAX_RELATED = 8;
+      const tagFrequency = new Map();
+      data.forEach(page => {
+        new Set((page.tags || []).map(t => t.toLowerCase())).forEach(tag => {
+          tagFrequency.set(tag, (tagFrequency.get(tag) || 0) + 1);
         });
-        // Sort by strength
-        related.sort((a, b) => b.strength - a.strength);
-        relatedTagsMap.set(existingTag, related);
       });
-      // Combine and deduplicate all related tags, keeping track of max strength
       const allRelatedTagsWithStrength = new Map();
-      relatedTagsMap.forEach(related => {
-        related.forEach(r => {
-          const currentStrength = allRelatedTagsWithStrength.get(r.tag) || 0;
-          if (r.strength > currentStrength) {
-            allRelatedTagsWithStrength.set(r.tag, r.strength);
-          }
+      existingTagsLower.forEach(existingTag => {
+        allTags.forEach(candidateTag => {
+          if (existingTagsLower.includes(candidateTag) || candidateTag === 's') return;
+          const pair = [existingTag, candidateTag].sort().join('|||');
+          const shared = tagCooccurrence.get(pair) || 0;
+          if (shared < MIN_SHARED) return;
+          const either = (tagFrequency.get(existingTag) || 0) + (tagFrequency.get(candidateTag) || 0) - shared;
+          const strength = either > 0 ? shared / either : 0;
+          allRelatedTagsWithStrength.set(candidateTag, (allRelatedTagsWithStrength.get(candidateTag) || 0) + strength);
         });
       });
-      // Convert to array and sort by strength, then limit to ~15 tags (approx 3 lines)
       const sortedRelatedTags = Array.from(allRelatedTagsWithStrength.entries())
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 15)
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .slice(0, MAX_RELATED)
         .map(entry => entry[0]);
       const allRelatedTags = new Set(sortedRelatedTags);
       // Enhance existing tags with data attributes, page counts, and colored hover
@@ -336,13 +242,19 @@
           ancillaryTagElements.push(badge);
         });
       }
-      // Combine all tags and sort alphabetically
-      const allTagElements = [...primaryBadges, ...ancillaryTagElements];
-      allTagElements.sort((a, b) => {
-        const nameA = a.getAttribute('data-tag-name').toLowerCase();
-        const nameB = b.getAttribute('data-tag-name').toLowerCase();
-        return nameA.localeCompare(nameB);
-      });
+      // The page's own tags come first, in their order, and the related tags after a
+      // label, strongest first, so that a reader can tell which topics are the page's.
+      const allTagElements = [...primaryBadges];
+      if (ancillaryTagElements.length) {
+        const label = document.createElement('span');
+        label.className = 'ancillary-label';
+        label.textContent = 'Related:';
+        label.style.fontSize = '0.8rem';
+        label.style.margin = '0 0.3rem 0 0.6rem';
+        label.style.whiteSpace = 'nowrap';
+        allTagElements.push(label);
+        allTagElements.push(...ancillaryTagElements);
+      }
       // Clear container and rebuild
       articleTagsContainer.innerHTML = '';
       // Add separator bar above heading
@@ -371,9 +283,15 @@
         if (isDarkTheme === lastIsDarkTheme) return;
         lastIsDarkTheme = isDarkTheme;
         mainHeading.style.color = isDarkTheme ? '#a3a3a3' : '#666';
+        articleTagsContainer.querySelectorAll('.ancillary-label').forEach(label => {
+          label.style.color = mainHeading.style.color;
+        });
       }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
       // Append all sorted tags
       allTagElements.forEach(badge => articleTagsContainer.appendChild(badge));
+      articleTagsContainer.querySelectorAll('.ancillary-label').forEach(label => {
+        label.style.color = mainHeading.style.color;
+      });
     })
     .catch(error => {
       console.error('Error loading tag co-occurrence data:', error);
