@@ -6828,6 +6828,7 @@ start_line = 15, lines_per_trial = 6, first_number = 1)&lt;/code>&lt;/pre>
 ## [54] &amp;quot;Mk42=Stimulus,S 3,57140,1,0&amp;quot;
 ## [55] &amp;quot;Mk43=Stimulus,S103,57145,1,0&amp;quot;
 ## [56] &amp;quot;Mk44=Stimulus,S 6,59661,1,0&amp;quot;&lt;/code>&lt;/pre>
+&lt;p>Every sixth line from [15] to [51] holds the &lt;code>S 5&lt;/code> marker that opens a trial, and these lines now end with the trial numbers 1 to 7.&lt;/p>
 &lt;/div>
 &lt;div id="removing-trial-numbers" class="section level2">
 &lt;h2>Removing trial numbers&lt;/h2>
@@ -6891,6 +6892,7 @@ remove_trial_numbers(paste0(eeg_tools, &amp;#39;example_numbered_trials.vmrk&amp
 ## [54] &amp;quot;Mk42=Stimulus,S 3,57140,1,0&amp;quot;
 ## [55] &amp;quot;Mk43=Stimulus,S103,57145,1,0&amp;quot;
 ## [56] &amp;quot;Mk44=Stimulus,S 6,59661,1,0&amp;quot;&lt;/code>&lt;/pre>
+&lt;p>The numbers are gone, and the result matches the original &lt;code>example.vmrk&lt;/code> line for line.&lt;/p>
 &lt;/div>
 &lt;div id="counting-markers" class="section level2">
 &lt;h2>Counting markers&lt;/h2>
@@ -7142,43 +7144,57 @@ legend.margin = margin(0, 5, 2, 0)) &lt;/code>&lt;/pre>
 &lt;li>&lt;p>&lt;a href="https://library-guides.ucl.ac.uk/zotero/using-zotero-with-word">Zotero and Word&lt;/a>&lt;/p>&lt;/li>
 &lt;li>&lt;p>&lt;a href="https://chrome.google.com/webstore/detail/zotero-connector/ekhagklcjbdpajgpjgmbionohlpdbjgc">Zotero extension for the Chrome browser, to quickly add papers to your libraries&lt;/a>&lt;/p>&lt;/li>
 &lt;/ul></description></item><item><title>FAQs on mixed-effects models</title><link>https://pablobernabeu.github.io/2023/faqs-on-mixed-effects-models/</link><pubDate>Sat, 04 Nov 2023 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/2023/faqs-on-mixed-effects-models/</guid><description>
+&lt;div id="random-slopes" class="section level2">
+&lt;h2>Random slopes&lt;/h2>
 &lt;blockquote style="color: black; background-color: #FFF9F3; margin-bottom: 30px;">
 &lt;p>I am dealing with nested data, and I remember from an article by &lt;a href="https://doi.org/10.1016/S0022-5371(73)80014-3">Clark (1973)&lt;/a> that nested should be analysed using special models. I’ve looked into mixed-effects models, and I’ve reached a structure with random intercepts by subjects and by items. Is this fine?&lt;/p>
 &lt;/blockquote>
-&lt;div style="padding-left: 60px;">
+&lt;div style="padding-left: min(60px, 8vw);">
 &lt;blockquote style="color: black; background-color: #F4FFF3; margin-bottom: 55px;">
 &lt;p>In early days, researchers would aggregate the data across these repeated measures to prevent the violation of the assumption of independence of observations, which is one of the most important assumptions in statistics. With the advent of mixed-effects models, researchers began accounting for these repeated measures using random intercepts and slopes. However, problems of convergence led many researchers to remove random slopes. This became widespread until, over the past few years, we have realised that random slopes are necessary to prevent an inflation of the Type I error due to the violation of the assumption of independence (&lt;a href="https://psych.wisc.edu/Brauer/BrauerLab/wp-content/uploads/2014/04/Brauer-Curtin-2018-on-LMEMs.pdf">Brauer &amp;amp; Curtin, 2018&lt;/a>; &lt;a href="http://singmann.org/download/publications/singmann_kellen-introduction-mixed-models.pdf">Singmann &amp;amp; Kellen, 2019&lt;/a>). Please see Table 17 in Brauer and Curtin (2018). Due to the present reasons, the models in the current article are anti-conservative. To redress this problem, please consider the inclusion of random slopes by participant for all between-items variables [e.g., &lt;code>(stimulus_condition | participant)&lt;/code>], and random slopes by item for all between-participants variables [e.g., &lt;code>(extraversion | item)&lt;/code>]. Interaction terms should also have the corresponding slopes, except when the variables in the interaction vary within different units, that is, one between participants and one between items (&lt;a href="https://psych.wisc.edu/Brauer/BrauerLab/wp-content/uploads/2014/04/Brauer-Curtin-2018-on-LMEMs.pdf">Brauer &amp;amp; Curtin, 2018&lt;/a>). Each of the random intercepts and random slopes included in the model should be noted in the main text, for instance using footnotes in the results table (see &lt;a href="https://bookdown.org/pablobernabeu/language-sensorimotor-conceptual-processing-statistical-power/study-2.1-semantic-priming.html#semanticpriming-results">example&lt;/a>).&lt;/p>
 &lt;/blockquote>
 &lt;/div>
+&lt;/div>
+&lt;div id="p-values" class="section level2">
+&lt;h2>&lt;em>p&lt;/em> values from &lt;code>anova()&lt;/code>&lt;/h2>
 &lt;blockquote style="color: black; background-color: #FFF9F3; margin-bottom: 30px;">
 &lt;p>I calculated the &lt;em>p&lt;/em> values by comparing minimally-different models using the &lt;code>anova&lt;/code> function. Is this fine?&lt;/p>
 &lt;/blockquote>
-&lt;div style="padding-left: 60px;">
+&lt;div style="padding-left: min(60px, 8vw);">
 &lt;blockquote style="color: black; background-color: #F4FFF3; margin-bottom: 55px;">
 &lt;p>&lt;a href="https://doi.org/10.3758/s13428-016-0809-y">Luke (2017)&lt;/a> warns that the &lt;em>p&lt;/em> values calculated by model comparison—which are based on likelihood ratio tests—can be anti-conservative. Therefore, the Kenward-Roger and the Satterthwaite methods are recommended instead (both available in other packages, such as &lt;a href="https://cran.r-project.org/web/packages/lmerTest/lmerTest.pdf">lmerTest&lt;/a> and &lt;a href="https://cran.r-project.org/web/packages/afex/afex.pdf">afex&lt;/a>).&lt;/p>
 &lt;/blockquote>
 &lt;/div>
+&lt;/div>
+&lt;div id="parallel" class="section level2">
+&lt;h2>lme4 on several cores&lt;/h2>
 &lt;blockquote style="color: black; background-color: #FFF9F3; margin-bottom: 30px;">
 &lt;p>The lme4 package only runs on one thread (CPU) but the computer has 8. Do you have any advice on making the model run using more of the threads? It’s taking a very long time. I’ve seen these two possible solutions online from 2018 (&lt;a href="https://stackoverflow.com/questions/48315268/how-can-i-make-r-using-more-than-1-core-8-available-on-a-ubuntu-rstudio-server">here&lt;/a> and &lt;a href="https://stat.ethz.ch/pipermail/r-sig-mixed-models/2018q3/027170.html">here&lt;/a>) but would like some advice if they have any or have attempted either of these solutions.&lt;/p>
 &lt;/blockquote>
-&lt;div style="padding-left: 60px;">
+&lt;div style="padding-left: min(60px, 8vw);">
 &lt;blockquote style="color: black; background-color: #F4FFF3; margin-bottom: 55px;">
 &lt;p>From the information I have seen in the past as well as right now, parallelising (g)lmer intentionally would be very involved. There is certainly interest in it, as your resources show (also see &lt;a href="https://github.com/lme4/lme4/issues?q=is%3Aissue+parallel">here&lt;/a>). However, the current information suggests to me that it is not possible.&lt;/p>
-&lt;p>Interestingly, some isolated cases of unintentional parallelisation have been documented, and the developers of the &lt;a href="https://cran.r-project.org/web/packages/lme4/lme4.pdf">lme4&lt;/a> package were &lt;a href="">surprised about them&lt;/a> because they have not created this feature (see &lt;a href="https://github.com/lme4/lme4/issues/492">here&lt;/a> and &lt;a href="https://github.com/lme4/lme4/issues/627">here&lt;/a>).&lt;/p>
+&lt;p>Interestingly, some isolated cases of unintentional parallelisation have been documented, and the developers of the &lt;a href="https://cran.r-project.org/web/packages/lme4/lme4.pdf">lme4&lt;/a> package were surprised about them because they have not created this feature (see &lt;a href="https://github.com/lme4/lme4/issues/492">here&lt;/a> and &lt;a href="https://github.com/lme4/lme4/issues/627">here&lt;/a>).&lt;/p>
 &lt;p>I think the best approach may be running your model(s) in a high-performance computing (HPC) cluster. Although this would not reduce the amount of time required for each model, it would have two advantages. First, your own computers wouldn’t be busy for days, and second, you could even run several models at the same time without exhausting your own computers. I still have access to the HPC at my previous university, and it would be fine for me to send your model(s) there if that would help you. Feel free to let me know. Otherwise I can see that your university has this facility too.&lt;/p>
 &lt;/blockquote>
 &lt;/div>
+&lt;/div>
+&lt;div id="allfit" class="section level2">
+&lt;h2>Using &lt;code>allFit()&lt;/code>&lt;/h2>
 &lt;blockquote style="color: black; background-color: #FFF9F3; margin-bottom: 30px;">
 &lt;p>We took your advice and ran the model on a supercomputer - it took roughly 2.5 days, which is what it took for the model to run on my iMac and a gaming laptop Vivienne has.&lt;/p>
 &lt;p>The model, however, didn’t converge. We have read that you can use &lt;code>allFit()&lt;/code> to try the fit with all available optimizers. Do you have any experience using this? If you did, I wondered where this would sit in the code for the model? How and where do I add this in to check all available optimizers, please?&lt;/p>
 &lt;p>I have attached my code in a txt file and the data in excel for you to see, in case it is of any use.&lt;/p>
 &lt;/blockquote>
-&lt;div style="padding-left: 60px;">
+&lt;div style="padding-left: min(60px, 8vw);">
 &lt;blockquote style="color: black; background-color: #F4FFF3; margin-bottom: 55px;">
 &lt;p>The multi-optimizer check is indeed a way (albeit tentative) to probe into the convergence. Convergence has long been a fuzzy subject, as there are different standpoints depending on the degree of conservativeness that is sought after by the analysts.&lt;/p>
 &lt;p>On Page 124 in my thesis (&lt;a href="https://osf.io/97u5c" class="uri">https://osf.io/97u5c&lt;/a>), you can find this multi-optimizer check (also see this &lt;a href="https://pablobernabeu.github.io/2023/a-new-function-to-plot-convergence-diagnostics-from-lme4-allfit/">blog post&lt;/a>). All the code is available on OSF. More generally, I discuss the issue of convergence throughout the thesis.&lt;/p>
 &lt;/blockquote>
 &lt;/div>
+&lt;/div>
+&lt;div id="maxeval-warning" class="section level2">
+&lt;h2>The NLOPT_MAXEVAL_REACHED warning&lt;/h2>
 &lt;blockquote style="color: black; background-color: #FFF9F3; margin-bottom: 30px;">
 &lt;p>I have run the model with &lt;code>optimizer="nloptwrap"&lt;/code> and &lt;code>algorithm="NLOPT_LN_BOBYQA"&lt;/code> and received the following warning message (once the model ran) -&lt;/p>
 &lt;pre>&lt;code>In optwrap(optimizer, devfun, start, rho$lower, control = control, :
@@ -7187,19 +7203,23 @@ convergence code 5 from nloptwrap: NLOPT_MAXEVAL_REACHED: optimization stopped b
 &lt;pre>&lt;code>Optimizer (Nelder_Mead) convergence code: 4 (failure to converge in 10000 evaluations)
 failure to converge in 10000 evaluations&lt;/code>&lt;/pre>
 &lt;/blockquote>
-&lt;div style="padding-left: 60px;">
+&lt;div style="padding-left: min(60px, 8vw);">
 &lt;blockquote style="color: black; background-color: #F4FFF3; margin-bottom: 55px;">
 &lt;p>Please try &lt;a href="https://github.com/pablobernabeu/language-sensorimotor-simulation-PhD-thesis/blob/main/semanticpriming/frequentist_analysis/semanticpriming_lmerTest.R#L109">increasing the max number of iterations&lt;/a>.&lt;/p>
 &lt;/blockquote>
 &lt;/div>
+&lt;/div>
+&lt;div id="high-maxeval" class="section level2">
+&lt;h2>A very high &lt;code>maxeval&lt;/code>&lt;/h2>
 &lt;blockquote style="color: black; background-color: #FFF9F3; margin-bottom: 30px;">
 &lt;p>We increased the max number of iterations to 1e6 and then 1e7, and the model didn’t converge. But it has converged with &lt;code>maxeval=1e8&lt;/code>.&lt;/p>
 &lt;p>I wanted to ask please, do you know of any issues with the max iterations being this high and effecting the interpretability of the model? Or is it completely fine?&lt;/p>
 &lt;/blockquote>
-&lt;div style="padding-left: 60px;">
+&lt;div style="padding-left: min(60px, 8vw);">
 &lt;blockquote style="color: black; background-color: #F4FFF3; margin-bottom: 55px;">
 &lt;p>There are no side-effects to increasing the number of iterations (see Remedy 6 in &lt;a href="https://psych.wisc.edu/Brauer/BrauerLab/wp-content/uploads/2014/04/Brauer-Curtin-2018-on-LMEMs.pdf">Brauer &amp;amp; Curtin, 2018&lt;/a>).&lt;/p>
 &lt;/blockquote>
+&lt;/div>
 &lt;/div>
 &lt;div id="references" class="section level2">
 &lt;h2>References&lt;/h2>
