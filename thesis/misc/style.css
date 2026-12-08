@@ -38,3 +38,16 @@ div.hanging-indent {
   text-indent: -2em;
 }
 
+/* The line at the top of every page saying how to cite the thesis. */
+.book-cite {
+  font-size: 85%;
+  border-left: 3px solid #ccc;
+  padding: 2px 0 2px 12px;
+}
+
+/* On a phone the toolbar lies over the top of the page, which would hide that line. */
+@media (max-width: 600px) {
+  .book .book-body .page-wrapper .page-inner {
+    padding-top: 70px;
+  }
+}
