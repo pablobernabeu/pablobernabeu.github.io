@@ -2,13 +2,7 @@
 &lt;div id="how-it-works" class="section level2">
 &lt;h2>How It Works&lt;/h2>
 &lt;p>The diagram below outlines how the application turns a caption file into a plain-text document.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["User uploads WebVTT file&lt;br/>(vtt or txt)"] --> B["Regular expressions remove&lt;br/>metadata such as timestamps"]
-B --> C["Text formatted&lt;br/>into a paragraph"]
-C --> D["Result displayed&lt;br/>on the website"]
-D --> E["Download as docx&lt;br/>or txt document"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/vtt-transcription-app/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;p>The application accepts caption files in the &lt;a href="https://www.w3.org/TR/webvtt1/">Web Video Text Tracks (WebVTT) Format&lt;/a> with the extension &lt;code>.vtt&lt;/code> or &lt;code>.txt&lt;/code>, such as &lt;a href="https://github.com/pablobernabeu/VTT-Transcription-App/blob/main/assets/Example_subtitles_1.vtt">this example&lt;/a> or &lt;a href="https://github.com/pablobernabeu/VTT-Transcription-App/blob/main/assets/Example_subtitles_2.txt">this one&lt;/a>.&lt;/p>
 &lt;p>&lt;a href="https://osf.io/download/ustmx">&lt;strong>Download VTT file&lt;/strong>&lt;/a>&lt;/p>
 &lt;p>Once a caption file is uploaded, the application removes metadata such as timestamps and formats the text into a paragraph. The result is displayed on the page and can be downloaded as a &lt;code>.docx&lt;/code> or &lt;code>.txt&lt;/code> document. In this way, the application makes the content of video captions more accessible. The uploaded data are available only to the user and are deleted when the page is closed.&lt;/p>
@@ -37,16 +31,7 @@ D --> E["Download as docx&lt;br/>or txt document"]
 &lt;div id="how-it-works" class="section level2">
 &lt;h2>How It Works&lt;/h2>
 &lt;p>The diagram below outlines the path from setting the parameters to downloading the simulated data set.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["Set parameters across tabs"] --> B["Define between-group&lt;br/>and within-participant&lt;br/>variables"]
-A --> C["Define independent and&lt;br/>dependent variables"]
-C --> D["Choose categorical&lt;br/>or continuous"]
-B --> E["Simulated data set"]
-D --> E
-E --> F["Build custom summary&lt;br/>(penultimate tab)"]
-F --> G["Download parameters and&lt;br/>data set (last tab)"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/experimental-data-simulation/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;/div>
 &lt;div id="guidelines" class="section level2">
 &lt;h2>Guidelines&lt;/h2>
@@ -325,15 +310,7 @@ dev.off()&lt;/code>&lt;/pre>
 &lt;/div></description></item><item><title>Dutch modality exclusivity norms</title><link>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</link><pubDate>Mon, 01 Jan 2018 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</guid><description>&lt;p>The complete app (Bernabeu, 2018) runs on Flexdashboard with Shiny, and the reduced dashboard on Flexdashboard alone. The data, the analysis code and the application code are archived on Zenodo (Bernabeu, 2024).&lt;/p>
 &lt;h2 id="how-it-works">How It Works&lt;/h2>
 &lt;p>The diagram below shows how the data pass from the Flexdashboard front-end through the Shiny back-end to each tab, and how the static version branches off from the front-end.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["Dutch modality&lt;br/>exclusivity norms data"] --> B["Flexdashboard front-end&lt;br/>(R Markdown)"]
-B --> C["Shiny back-end&lt;br/>(reactive selection and download)"]
-C --> D["Info tab: HTML and CSS text&lt;br/>plus rmarkdown output"]
-C --> E["Table tab: reactable&lt;br/>(colours, bar charts)"]
-C --> F["Properties and Concepts tabs: plotly&lt;br/>(principal component scatter plots,&lt;br/>tooltips)"]
-B --> G["Static Flexdashboard-only version&lt;br/>on RPubs (Shiny removed)"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;p>The notes below describe the main steps and difficulties in developing the app, with excerpts from the code.&lt;/p>
 &lt;ul>
 &lt;li>
@@ -471,16 +448,7 @@ sprintf(&amp;quot;%.2f&amp;quot;, round(mean(selected_words()$Exclusivity),2))))
 &lt;a href="https://www.slideshare.net/PabloBernabeu/presenting-data-interactively-online-using-r-shiny-126064157">slides&lt;/a>.&lt;/p>
 &lt;h2 id="how-it-works">How It Works&lt;/h2>
 &lt;p>The diagram below shows how the two choices in the app, whose data to plot and where on the scalp, combine into its four tabs.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["EEG-ERP data from word&lt;br/>comprehension experiment"] --> B["ERP plots spanning 800 ms&lt;br/>of word processing"]
-B --> P["Whose data:&lt;br/>a group of participants&lt;br/>or an individual participant"]
-B --> L["Where on the scalp:&lt;br/>a brain area or&lt;br/>a single electrode"]
-P --> T["Four tabs crossing the two:&lt;br/>group and electrode,&lt;br/>participant and brain area,&lt;br/>participant and electrode,&lt;br/>original groups and electrode"]
-L --> T
-T --> D["Download each plot&lt;br/>in high resolution"]
-T -.-> CI["Links from three tabs to&lt;br/>plots with 95% confidence&lt;br/>intervals (PDF files on OSF)"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/bernabeu-etal-2017-modalityswitch/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;h2 id="technical-details">Technical Details&lt;/h2>
 &lt;p>I placed tabs at the top of the page to avoid cramming the sidebar with widgets. I adjusted the appearance of these tabs and used reactive conditions to change the inputs in the sidebar depending on the active tab. The excerpts below come from an earlier version of the app, and the current scripts on GitHub differ in a few details. For instance, the tabs are coloured differently, a single EEG montage appears below the tabs and the plots are downloaded through links.&lt;/p>
 &lt;pre>&lt;code class="language-r">mainPanel(

@@ -61,6 +61,14 @@
   // a visitor who has written an endless loop is not left watching a dead page.
   var RUN_TIMEOUT_MS = 20000;
 
+  // What the status line says when R, its packages or the post's data cannot
+  // be fetched: offline, or jsDelivr or R-universe blocked by a network or a
+  // content blocker. The underlying error names a module URL or a package,
+  // which tells a reader nothing, so it goes to the console instead.
+  var LOAD_FAILED = "The code was not run, because R or the files it needs " +
+                    "could not be downloaded. Please check your connection and " +
+                    "try again.";
+
   // knitr wrote the published output with comment = '#>', so a recomputed block
   // has to be prefixed the same way or it would not look like the one it
   // replaces.
@@ -437,9 +445,18 @@
         var missing = entry.packages.filter(function (p) { return !installed[p]; });
         if (!missing.length) return null;
         status("Installing " + missing.length + " R packages.");
-        return session.installPackages(missing, { repos: REPOS }).then(function () {
-          missing.forEach(function (p) { installed[p] = true; });
-        });
+        return session.installPackages(missing, { repos: REPOS })
+          .then(function () {
+            // installPackages() only warns when a repository cannot be reached,
+            // so R is asked whether the packages arrived. They are marked as
+            // installed only if they did, so that the next Run tries again.
+            return session.evalRBoolean("all(vapply(c('" + missing.join("', '") +
+              "'), function(p) nzchar(system.file(package = p)), logical(1)))");
+          })
+          .then(function (ok) {
+            if (!ok) throw new Error("R packages not installed: " + missing.join(", "));
+            missing.forEach(function (p) { installed[p] = true; });
+          });
       })
       .then(function () {
         var wanted = entry.files.filter(function (f) { return !seeded[f]; });
@@ -677,6 +694,12 @@
       bar.classList.add("is-busy");
 
       prepare(entry, status)
+        .catch(function (e) {
+          if (window.console) {
+            console.error("Editable R: could not load R, its packages or the post's data.", e);
+          }
+          throw new Error(LOAD_FAILED);
+        })
         .then(function () {
           // Before the visitor's own code is trusted, the published code is run
           // once and its result compared with the result printed on the page.

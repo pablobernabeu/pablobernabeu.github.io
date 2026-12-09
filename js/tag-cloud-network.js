@@ -5,7 +5,6 @@
   const THRESHOLD = 0.05; // Very low threshold to ensure organic connections appear
   let tags = [];
   let cooccurrences = [];
-  let svg = null;
   let tagCooccurrenceData = null; // Will store actual co-occurrence counts from content
 
   function initTagNetwork() {
@@ -61,49 +60,17 @@
       window.tagCooccurrenceData = cooccurrenceData;
       // Calculate co-occurrences with real data
       cooccurrences = calculateCooccurrences(tags);
-
-      // Create SVG canvas for connection lines
-      svg = createSVGCanvas(tagCloud);
-
-      // Setup tag hover effects immediately - don't wait for animations
-      // Setup hover effects first (saves original state without colors)
+      // The connections show as the highlighting of a hovered tag's neighbours;
+      // no lines are drawn between tags. Hover effects first, as they save each
+      // tag's state without the colours.
       setupTagHoverEffects(tags, cooccurrences);
-
-      // Draw connections in background, then apply colors after animation
-      drawConnectionsAnimated(svg, cooccurrences, tags).then(() => {
-        // Apply thematic colors to tags after animation completes
-        applyThematicColors(tags);
-      });
-      // Redraw on window resize
-      let resizeTimeout;
-      window.addEventListener('resize', () => {
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(() => {
-          svg.innerHTML = '';
-          drawConnectionsAnimated(svg, cooccurrences, tags);
-        }, 150);
-      });
+      applyThematicColors(tags);
     }).catch(error => {
       console.warn('Could not fetch tag co-occurrence data, using heuristics only:', error);
       // Fall back to heuristics-only mode
       cooccurrences = calculateCooccurrences(tags);
-      svg = createSVGCanvas(tagCloud);
-      // Setup hover effects immediately
       setupTagHoverEffects(tags, cooccurrences);
-      // Draw connections in background, then apply colors
-      drawConnectionsAnimated(svg, cooccurrences, tags).then(() => {
-        // Apply thematic colors to tags after animation completes
-        applyThematicColors(tags);
-      });
-      // Redraw on window resize
-      let resizeTimeout;
-      window.addEventListener('resize', () => {
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(() => {
-          svg.innerHTML = '';
-          drawConnectionsAnimated(svg, cooccurrences, tags);
-        }, 150);
-      });
+      applyThematicColors(tags);
     });
   }
 
@@ -174,9 +141,9 @@
    */
   async function fetchTagCooccurrences(tags) {
     try {
-      // Shared with the site search, so that the index is downloaded only once
-      // (see getSearchIndex() in layouts/partials/custom_head.html). A page cached
-      // from before that function existed fetches the index directly instead.
+      // Requested once per page through getSearchIndex() (see
+      // layouts/partials/custom_head.html). A page cached from before that
+      // function existed fetches the index directly instead.
       const searchIndex = await (typeof window.getSearchIndex === 'function'
         ? window.getSearchIndex()
         : fetch('/index.json').then(response => response.json()));
@@ -601,226 +568,8 @@
     return Math.min(maxSimilarity, 1.0);
   }
 
-  function createSVGCanvas(container) {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.style.position = 'absolute';
-    svg.style.top = '-150px';  // Extend above container
-    svg.style.left = '-150px'; // Extend left of container
-    svg.style.width = 'calc(100% + 300px)';  // Add padding on both sides
-    svg.style.height = 'calc(100% + 300px)'; // Add padding top and bottom
-    svg.style.pointerEvents = 'none'; // Let mouse events pass through to tags
-    svg.style.zIndex = '0';
-    svg.style.overflow = 'visible';
-    // The overlay is decoration: every connection appends a <text> node holding
-    // a bare similarity score like "0.87", and the transparency that hides them
-    // visually does not remove them from the accessibility tree. Hide the root
-    // rather than the labels, because the resize handler clears innerHTML.
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('focusable', 'false');
-    // Insert SVG before tag links
-    container.style.position = 'relative';
-    container.insertBefore(svg, container.firstChild);
-    return svg;
-  }
-
-  function drawConnectionsAnimated(svg, cooccurrences, tags) {
-    const rect = svg.parentElement.getBoundingClientRect();
-    // Add padding to viewBox to prevent edge cropping
-    svg.setAttribute('viewBox', `-150 -150 ${rect.width + 300} ${rect.height + 300}`);
-
-    if (cooccurrences.length === 0) {
-      console.warn('No connections to draw!');
-      return Promise.resolve();
-    }
-
-    // Draw all connections immediately (no stagger)
-    cooccurrences.forEach((conn) => {
-      drawConnection(svg, conn, rect.width, rect.height);
-    });
-
-    // Bring tag links to front
-    tags.forEach(tag => {
-      tag.element.style.position = 'relative';
-      tag.element.style.zIndex = '1';
-    });
-    // Return resolved promise to signal completion
-    return Promise.resolve();
-  }
-
-  function drawConnection(svg, conn, width, height) {
-    const sourceRect = conn.source.element.getBoundingClientRect();
-    const targetRect = conn.target.element.getBoundingClientRect();
-    const containerRect = svg.parentElement.getBoundingClientRect();
-
-    // Validate that both tags are actually visible and positioned correctly
-    if (sourceRect.width === 0 || sourceRect.height === 0 || 
-        targetRect.width === 0 || targetRect.height === 0) {
-      console.warn(`Skipping connection from "${conn.source.name}" to "${conn.target.name}" - one tag has zero dimensions`);
-      return;
-    }
-
-    // Calculate center points
-    const x1 = sourceRect.left + sourceRect.width / 2 - containerRect.left;
-    const y1 = sourceRect.top + sourceRect.height / 2 - containerRect.top;
-    const x2 = targetRect.left + targetRect.width / 2 - containerRect.left;
-    const y2 = targetRect.top + targetRect.height / 2 - containerRect.top;
-
-    // Skip connections where coordinates are far outside the expected range
-    const maxDistance = 2000; // Maximum reasonable distance from container
-    if (Math.abs(x1) > maxDistance || Math.abs(y1) > maxDistance ||
-        Math.abs(x2) > maxDistance || Math.abs(y2) > maxDistance) {
-      console.warn(`Skipping connection from "${conn.source.name}" to "${conn.target.name}" - coordinates too far: (${x1},${y1}) to (${x2},${y2})`);
-      return;
-    }
-
-    // Calculate control point for curved line
-    const dx = x2 - x1;
-    const dy = y2 - y1;
-    const distance = Math.sqrt(dx * dx + dy * dy);
-    const curvature = Math.min(distance * 0.2, 50);
-    const angle = Math.atan2(dy, dx);
-    const controlX = (x1 + x2) / 2 + Math.cos(angle + Math.PI / 2) * curvature;
-    const controlY = (y1 + y2) / 2 + Math.sin(angle + Math.PI / 2) * curvature;
-
-    // Create curved path
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    const pathData = `M ${x1} ${y1} Q ${controlX} ${controlY} ${x2} ${y2}`;
-    path.setAttribute('d', pathData);
-    path.setAttribute('fill', 'none');
-    path.setAttribute('class', 'tag-connection'); // Add class for easier querying
-    const opacity = Math.max(conn.strength * 0.3, 0.15); // Increased base opacity
-    const strokeWidth = Math.max(conn.strength * 2, 1.2); // Increased base width
-    // Line color: blend both tags' category colors for clarity
-    const color1 = getCategoryColor(conn.source.category);
-    const color2 = getCategoryColor(conn.target.category);
-    const color = conn.source.category === conn.target.category ? color1 : blendColors(color1, color2);
-    path.setAttribute('stroke', color);
-    path.setAttribute('stroke-width', strokeWidth);
-    path.setAttribute('stroke-opacity', '0'); // Start hidden
-    path.setAttribute('stroke-linecap', 'round');
-    path.style.transition = 'all 0.3s ease';
-    // Invisible wider path for hovering
-    const hitPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    hitPath.setAttribute('d', pathData);
-    hitPath.setAttribute('fill', 'none');
-    hitPath.setAttribute('stroke', 'transparent');
-    hitPath.setAttribute('stroke-width', Math.max(strokeWidth * 4, 12));
-    hitPath.style.cursor = 'pointer';
-
-    // Store connection data on elements for hover effects
-    path.connectionData = conn;
-    hitPath.connectionData = conn;
-    // Add to SVG
-    const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    group.appendChild(path);
-    group.appendChild(hitPath);
-
-    // Add edge label
-    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    label.setAttribute('x', controlX);
-    label.setAttribute('y', controlY);
-    label.setAttribute('text-anchor', 'middle');
-    label.setAttribute('fill', color);
-    label.setAttribute('font-size', '10');
-    label.setAttribute('opacity', '0');
-    label.textContent = conn.strength.toFixed(2);
-    label.style.pointerEvents = 'none';
-    group.appendChild(label);
-
-    // Create particle for animation
-    const particle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    particle.setAttribute('r', '2');
-    particle.setAttribute('fill', color);
-    particle.setAttribute('opacity', '0');
-    group.appendChild(particle);
-
-    svg.appendChild(group);
-
-    // Interaction handlers - highlight on line hover
-    const highlightConnection = (highlight) => {
-      if (highlight) {
-        path.setAttribute('stroke-opacity', Math.min(opacity * 2.5, 0.6));
-        path.setAttribute('stroke-width', strokeWidth * 1.8);
-        label.setAttribute('opacity', '0.8');
-        const sourceColor = getCategoryColor(conn.source.category);
-        const targetColor = getCategoryColor(conn.target.category);
-        conn.source.element.style.color = sourceColor;
-        conn.source.element.style.outline = `2px solid ${sourceColor}`;
-        conn.source.element.style.outlineOffset = '2px';
-        conn.source.element.style.borderRadius = '0.3em';
-        conn.source.element.style.textShadow = `0 0 12px ${sourceColor}60`;
-        conn.target.element.style.color = targetColor;
-        conn.target.element.style.outline = `2px solid ${targetColor}`;
-        conn.target.element.style.outlineOffset = '2px';
-        conn.target.element.style.borderRadius = '0.3em';
-        conn.target.element.style.textShadow = `0 0 12px ${targetColor}60`;
-        animateParticle(particle, pathData);
-      } else {
-        path.setAttribute('stroke-opacity', opacity);
-        path.setAttribute('stroke-width', strokeWidth);
-        label.setAttribute('opacity', '0');
-        conn.source.element.style.color = '';
-        conn.source.element.style.outline = '';
-        conn.source.element.style.outlineOffset = '';
-        conn.source.element.style.borderRadius = '';
-        conn.source.element.style.textShadow = '';
-        conn.target.element.style.color = '';
-        conn.target.element.style.outline = '';
-        conn.target.element.style.outlineOffset = '';
-        conn.target.element.style.borderRadius = '';
-        conn.target.element.style.textShadow = '';
-        particle.setAttribute('opacity', '0');
-      }
-    };
-
-    // Only attach hover handlers to the connection line
-    let isHovering = false;
-    hitPath.addEventListener('mouseenter', () => {
-      isHovering = true;
-      highlightConnection(true);
-    });
-    hitPath.addEventListener('mouseleave', () => {
-      isHovering = false;
-      setTimeout(() => {
-        if (!isHovering) {
-          highlightConnection(false);
-        }
-      }, 50);
-    });
-    // Click line to navigate between tags
-    hitPath.addEventListener('click', (e) => {
-      e.preventDefault();
-      // Without the glide for a visitor who has asked for reduced motion.
-      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-      conn.source.element.scrollIntoView({ behavior: behavior, block: 'center' });
-      setTimeout(() => {
-        conn.target.element.scrollIntoView({ behavior: behavior, block: 'center' });
-      }, 800);
-    });
-  }
-
-  function animateParticle(particle, pathData) {
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', pathData);
-    let progress = 0;
-    particle.setAttribute('opacity', '0.8');
-    const animate = () => {
-      if (progress > 1) return;
-      const point = path.getPointAtLength(progress * path.getTotalLength());
-      particle.setAttribute('cx', point.x);
-      particle.setAttribute('cy', point.y);
-      progress += 0.02;
-      requestAnimationFrame(animate);
-    };
-    animate();
-  }
-
   // Add tag hover highlighting
   function setupTagHoverEffects(tags, cooccurrences) {
-    // Get all SVG paths for connection highlighting
-    const svg = document.querySelector('#tags svg');
-    const allPaths = svg ? Array.from(svg.querySelectorAll('path.tag-connection')) : [];
-    // Note: Paths may not exist yet if called before drawing, but we can still set up tag hover events
     // Store original styles to restore on mouseleave
     tags.forEach(tag => {
       // Save original inline cssText to restore later
@@ -830,7 +579,6 @@
     const tagConnectionsMap = new Map();
     tags.forEach(tag => {
       const connectedTags = new Map(); // tag name -> connection strength
-      const connectedPaths = []; // paths connected to this tag
       cooccurrences.forEach(conn => {
         if (conn.source.name === tag.name) {
           connectedTags.set(conn.target.name, conn.strength);
@@ -838,21 +586,8 @@
           connectedTags.set(conn.source.name, conn.strength);
         }
       });
-      // Pre-filter paths for this tag
-      allPaths.forEach(path => {
-        const conn = path.connectionData;
-        if (conn && (conn.source.name === tag.name || conn.target.name === tag.name)) {
-          connectedPaths.push({
-            path: path,
-            conn: conn,
-            baseOpacity: Math.max(conn.strength * 0.3, 0.15),
-            baseWidth: Math.max(conn.strength * 2, 1.2)
-          });
-        }
-      });
       tagConnectionsMap.set(tag.name, {
         connectedTags: connectedTags,
-        connectedPaths: connectedPaths,
         categoryColor: getCategoryColor(tag.category)
       });
     });
@@ -861,7 +596,6 @@
       tag.cachedColor = getCategoryColor(tag.category);
     });
     tags.forEach(tag => {
-      const tagData = tagConnectionsMap.get(tag.name);
       // Verify element is hoverable
       if (!tag.element) {
         console.error(`Tag ${tag.name} has no element!`);
@@ -884,8 +618,6 @@
         tag.element.style.setProperty('opacity', '1', 'important');
         tag.element.style.setProperty('transform', 'scale(1.2)', 'important');
         // Then update other tags
-        const hoveredTagRect = tag.element.getBoundingClientRect();
-        const tagCloudRect = tag.element.closest('.tag-cloud').getBoundingClientRect();
         let highlightedCount = 0;
         tags.forEach(t => {
           if (t.name === tag.name) {
@@ -912,34 +644,6 @@
             t.element.style.opacity = document.body.classList.contains('dark') ? '0.8' : '0.2';
           }
         });
-        // Highlight connection lines (using pre-cached paths) - only if paths exist
-        if (allPaths.length > 0 && hoveredTagData.connectedPaths.length > 0) {
-          // First dim ALL paths quickly
-          allPaths.forEach(path => {
-            path.setAttribute('stroke-opacity', '0.05');
-          });
-          // Calculate expanded box area (outline + offset)
-          const boxPadding = 10; // Extra padding beyond outline
-          const boxLeft = hoveredTagRect.left - tagCloudRect.left - boxPadding;
-          const boxRight = hoveredTagRect.right - tagCloudRect.left + boxPadding;
-          const boxTop = hoveredTagRect.top - tagCloudRect.top - boxPadding;
-          const boxBottom = hoveredTagRect.bottom - tagCloudRect.top + boxPadding;
-          // Then brighten only connected paths, with reduced opacity near the hovered tag
-          tagData.connectedPaths.forEach(({ path, baseOpacity, baseWidth, conn }) => {
-            // Check if path intersects with the hovered tag's box area
-            const pathBBox = path.getBBox();
-            const intersectsBox = !(pathBBox.x + pathBBox.width < boxLeft || 
-                                     pathBBox.x > boxRight || 
-                                     pathBBox.y + pathBBox.height < boxTop || 
-                                     pathBBox.y > boxBottom);
-            // Use lighter opacity if the line intersects the box
-            const finalOpacity = intersectsBox ? 
-              Math.min(baseOpacity * 1.5, 0.35) : 
-              Math.min(baseOpacity * 3, 0.7);
-            path.setAttribute('stroke-opacity', finalOpacity);
-            path.setAttribute('stroke-width', baseWidth * (1 + conn.strength * 0.8));
-          });
-        }
       });
       tag.element.addEventListener('mouseleave', () => {
         // Reset all tags by removing only hover-specific properties
@@ -956,40 +660,8 @@
           const color = getCategoryColor(t.category);
           t.element.style.setProperty('color', color, 'important');
         });
-        // Hide all connection lines on mouse leave
-        if (allPaths.length > 0) {
-          allPaths.forEach(path => {
-            path.setAttribute('stroke-opacity', '0');
-            const conn = path.connectionData;
-            if (conn) {
-              const baseWidth = Math.max(conn.strength * 2, 1.2);
-              path.setAttribute('stroke-width', baseWidth);
-            }
-          });
-        }
       });
     });
-  }
-
-  // Helper function to blend two colors
-  function blendColors(color1, color2) {
-    // Simple average blend - convert hex to RGB and back
-    const hex2rgb = (hex) => {
-      const r = parseInt(hex.slice(1, 3), 16);
-      const g = parseInt(hex.slice(3, 5), 16);
-      const b = parseInt(hex.slice(5, 7), 16);
-      return [r, g, b];
-    };
-    const rgb2hex = (r, g, b) => {
-      return '#' + [r, g, b].map(x => {
-        const hex = Math.round(x).toString(16);
-        return hex.length === 1 ? '0' + hex : hex;
-      }).join('');
-    };
-    const rgb1 = hex2rgb(color1);
-    const rgb2 = hex2rgb(color2);
-    const blended = rgb1.map((val, i) => (val + rgb2[i]) / 2);
-    return rgb2hex(...blended);
   }
 
   // The site's theme switcher (academic.js renderThemeVariation) toggles body.dark
@@ -1011,8 +683,8 @@
   });
   themeObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
-  // The network reads the search index (over 200 KB) and the tag cloud sits at
-  // the foot of the home page, so it is drawn only once a visitor comes within
+  // The network reads /index.json and the tag cloud sits at the foot of the
+  // home page, so it is drawn only once a visitor comes within
   // about a screen of it, and not at all on a visit that never gets that far.
   // Waiting for "load" as well keeps the layout stable when the tags are measured.
   function initWhenNear() {

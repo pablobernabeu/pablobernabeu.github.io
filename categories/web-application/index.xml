@@ -1,4 +1,4 @@
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Pablo Bernabeu</title><link>https://pablobernabeu.github.io/categories/web-application/</link><description>Recent content in web application on Pablo Bernabeu</description><generator>Hugo -- gohugo.io</generator><language>en-GB</language><copyright>Pablo Bernabeu, 2015–2026. Licence: CC BY 4.0. Email: pcbernabeu@gmail.com. Third-party content may use cookies.</copyright><lastBuildDate>Sun, 01 Feb 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://pablobernabeu.github.io/categories/web-application/index.xml" rel="self" type="application/rss+xml"/><item><title>Unlock the Lab: Your guide to reading science like a scientist</title><link>https://pablobernabeu.github.io/software/unlock-the-lab/</link><pubDate>Sun, 01 Feb 2026 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/unlock-the-lab/</guid><description>&lt;p>In
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>web application | Pablo Bernabeu</title><link>https://pablobernabeu.github.io/categories/web-application/</link><description>Recent content in web application on Pablo Bernabeu</description><generator>Hugo -- gohugo.io</generator><language>en-GB</language><copyright>Pablo Bernabeu, 2015–2026. Licence: CC BY 4.0. Email: pcbernabeu@gmail.com. Third-party content may use cookies.</copyright><lastBuildDate>Sun, 01 Feb 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://pablobernabeu.github.io/categories/web-application/index.xml" rel="self" type="application/rss+xml"/><item><title>Unlock the Lab: Your guide to reading science like a scientist</title><link>https://pablobernabeu.github.io/software/unlock-the-lab/</link><pubDate>Sun, 01 Feb 2026 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/unlock-the-lab/</guid><description>&lt;p>In
 &lt;a href="https://unlock-the-lab.web.app">&lt;strong>Unlock the Lab&lt;/strong>&lt;/a>, anchoring the task to peer ratings encourages reflection and helps participants calibrate their judgements against those of a wider community.&lt;/p>
 &lt;p>The application is suitable for university workshops, open science training events and self-directed learning. It requires no login or prior knowledge, and it runs in the browser on any device.&lt;/p>
 &lt;div style="width: 100%; height: 800px; margin: 2em 0; border-radius: 8px; overflow: hidden; border: 1px solid #ddd;">
@@ -9,16 +9,7 @@ title="Unlock the Lab web application">
 &lt;/div>
 &lt;h2 id="how-it-works">How It Works&lt;/h2>
 &lt;p>The diagram below traces a participant's path through the application, from the educational introduction to the results.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["Educational introduction:&lt;br/>assessment concepts and&lt;br/>21-term glossary"] --> B["Scenario evaluation:&lt;br/>48 fictional research scenarios"]
-B --> C["For each study, two ratings&lt;br/>on a 1–7 scale"]
-C --> D["Predict peer consensus rating"]
-C --> E["Give own quality rating"]
-D --> F["Score: 100 minus&lt;br/>prediction error times 12"]
-F --> H["Token allocation:&lt;br/>20 tokens across&lt;br/>the six rubric criteria"]
-H --> G["Results and reflection:&lt;br/>leaderboard and&lt;br/>analytics dashboard"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/unlock-the-lab/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;h2 id="educational-objectives">Educational Objectives&lt;/h2>
 &lt;p>The application targets several related skills in scientific reasoning. Participants learn to evaluate research quality with a rubric of six criteria (Figure 1), covering the title of a study, access to it, its source, its theory, its methods and data, and its conclusion. They also learn to recognise misleading framing, such as sensationalised headlines and clickbait abstracts that misrepresent the findings, and to identify barriers to accessing knowledge, including paywalls and predatory publishing. A core objective is to judge each study on the evidence it presents, whatever the framing of its title. Finally, participants calibrate their judgements by comparing their own ratings with the community average for each study. These objectives are built into both the educational content and the design of the task, so that participants learn by taking part.&lt;/p>
 &lt;figure>
@@ -97,13 +88,7 @@ style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">&lt;/ifr
 &lt;div id="how-it-works" class="section level2">
 &lt;h2>How It Works&lt;/h2>
 &lt;p>The diagram below outlines how the application turns a caption file into a plain-text document.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["User uploads WebVTT file&lt;br/>(vtt or txt)"] --> B["Regular expressions remove&lt;br/>metadata such as timestamps"]
-B --> C["Text formatted&lt;br/>into a paragraph"]
-C --> D["Result displayed&lt;br/>on the website"]
-D --> E["Download as docx&lt;br/>or txt document"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/vtt-transcription-app/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;p>The application accepts caption files in the &lt;a href="https://www.w3.org/TR/webvtt1/">Web Video Text Tracks (WebVTT) Format&lt;/a> with the extension &lt;code>.vtt&lt;/code> or &lt;code>.txt&lt;/code>, such as &lt;a href="https://github.com/pablobernabeu/VTT-Transcription-App/blob/main/assets/Example_subtitles_1.vtt">this example&lt;/a> or &lt;a href="https://github.com/pablobernabeu/VTT-Transcription-App/blob/main/assets/Example_subtitles_2.txt">this one&lt;/a>.&lt;/p>
 &lt;p>&lt;a href="https://osf.io/download/ustmx">&lt;strong>Download VTT file&lt;/strong>&lt;/a>&lt;/p>
 &lt;p>Once a caption file is uploaded, the application removes metadata such as timestamps and formats the text into a paragraph. The result is displayed on the page and can be downloaded as a &lt;code>.docx&lt;/code> or &lt;code>.txt&lt;/code> document. In this way, the application makes the content of video captions more accessible. The uploaded data are available only to the user and are deleted when the page is closed.&lt;/p>
@@ -132,16 +117,7 @@ D --> E["Download as docx&lt;br/>or txt document"]
 &lt;div id="how-it-works" class="section level2">
 &lt;h2>How It Works&lt;/h2>
 &lt;p>The diagram below outlines the path from setting the parameters to downloading the simulated data set.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["Set parameters across tabs"] --> B["Define between-group&lt;br/>and within-participant&lt;br/>variables"]
-A --> C["Define independent and&lt;br/>dependent variables"]
-C --> D["Choose categorical&lt;br/>or continuous"]
-B --> E["Simulated data set"]
-D --> E
-E --> F["Build custom summary&lt;br/>(penultimate tab)"]
-F --> G["Download parameters and&lt;br/>data set (last tab)"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/experimental-data-simulation/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;/div>
 &lt;div id="guidelines" class="section level2">
 &lt;h2>Guidelines&lt;/h2>
@@ -197,16 +173,7 @@ Figure 1: The &lt;em>Dependent&lt;/em> Tab in Version 0.2 of the App. A &lt;a hr
 &lt;a href="https://www.reprohack.org/">ReproHack session&lt;/a>.&lt;/p>
 &lt;h2 id="how-it-works">How It Works&lt;/h2>
 &lt;p>The diagram below shows how the three sources of data are combined in R before they reach the dashboard.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["Open data from&lt;br/>Prudic et al. (2018)"] --> B["iNaturalist&lt;br/>(crowd-sourced observations)"]
-A --> C["BioSCAN&lt;br/>(Pollard walks and Malaise traps)"]
-A --> W["Species data&lt;br/>(wingspans)"]
-B --> D["Reshape, merge&lt;br/>and wrangle in R"]
-C --> D
-W --> D
-D --> E["Dashboard: butterfly species&lt;br/>richness in Los Angeles"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/butterfly-species-richness-in-la/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;p>My coding tasks included transforming the data to a long format,&lt;/p>
 &lt;pre>&lt;code class="language-r"># There are pseudovariables, that is, observations entered as variables.
 # Since most R processes need the tidy format, convert below
@@ -240,15 +207,7 @@ Column {style=&amp;quot;data-width:100%; position:static; height:1000px;&amp;quo
 &lt;p>Prudic, K. L., Oliver, J. C., Brown, B. V., &amp;amp; Long, E. C. (2018). Comparisons of citizen science data-gathering approaches to evaluate urban butterfly diversity. &lt;em>Insects, 9&lt;/em>(4), Article 186. &lt;a href="https://doi.org/10.3390/insects9040186">https://doi.org/10.3390/insects9040186&lt;/a>&lt;/p></description><category>data dashboard</category><category>R</category><category>citizen science</category><category>butterflies</category><category>nature</category><category>open data</category><category>BioScan</category><category>iNaturalist</category><category>HTML</category><category>CSS</category><category>tidy</category><category>merge</category><category>Software Sustainability Institute Fellowship</category><category>web application</category><category>research and teaching applications</category><category>data visualisation</category><category>R</category></item><item><title>Dutch modality exclusivity norms</title><link>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</link><pubDate>Mon, 01 Jan 2018 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</guid><description>&lt;p>The complete app (Bernabeu, 2018) runs on Flexdashboard with Shiny, and the reduced dashboard on Flexdashboard alone. The data, the analysis code and the application code are archived on Zenodo (Bernabeu, 2024).&lt;/p>
 &lt;h2 id="how-it-works">How It Works&lt;/h2>
 &lt;p>The diagram below shows how the data pass from the Flexdashboard front-end through the Shiny back-end to each tab, and how the static version branches off from the front-end.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["Dutch modality&lt;br/>exclusivity norms data"] --> B["Flexdashboard front-end&lt;br/>(R Markdown)"]
-B --> C["Shiny back-end&lt;br/>(reactive selection and download)"]
-C --> D["Info tab: HTML and CSS text&lt;br/>plus rmarkdown output"]
-C --> E["Table tab: reactable&lt;br/>(colours, bar charts)"]
-C --> F["Properties and Concepts tabs: plotly&lt;br/>(principal component scatter plots,&lt;br/>tooltips)"]
-B --> G["Static Flexdashboard-only version&lt;br/>on RPubs (Shiny removed)"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;p>The notes below describe the main steps and difficulties in developing the app, with excerpts from the code.&lt;/p>
 &lt;ul>
 &lt;li>
@@ -386,16 +345,7 @@ sprintf(&amp;quot;%.2f&amp;quot;, round(mean(selected_words()$Exclusivity),2))))
 &lt;a href="https://www.slideshare.net/PabloBernabeu/presenting-data-interactively-online-using-r-shiny-126064157">slides&lt;/a>.&lt;/p>
 &lt;h2 id="how-it-works">How It Works&lt;/h2>
 &lt;p>The diagram below shows how the two choices in the app, whose data to plot and where on the scalp, combine into its four tabs.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["EEG-ERP data from word&lt;br/>comprehension experiment"] --> B["ERP plots spanning 800 ms&lt;br/>of word processing"]
-B --> P["Whose data:&lt;br/>a group of participants&lt;br/>or an individual participant"]
-B --> L["Where on the scalp:&lt;br/>a brain area or&lt;br/>a single electrode"]
-P --> T["Four tabs crossing the two:&lt;br/>group and electrode,&lt;br/>participant and brain area,&lt;br/>participant and electrode,&lt;br/>original groups and electrode"]
-L --> T
-T --> D["Download each plot&lt;br/>in high resolution"]
-T -.-> CI["Links from three tabs to&lt;br/>plots with 95% confidence&lt;br/>intervals (PDF files on OSF)"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/bernabeu-etal-2017-modalityswitch/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;h2 id="technical-details">Technical Details&lt;/h2>
 &lt;p>I placed tabs at the top of the page to avoid cramming the sidebar with widgets. I adjusted the appearance of these tabs and used reactive conditions to change the inputs in the sidebar depending on the active tab. The excerpts below come from an earlier version of the app, and the current scripts on GitHub differ in a few details. For instance, the tabs are coloured differently, a single EEG montage appears below the tabs and the plots are downloaded through links.&lt;/p>
 &lt;pre>&lt;code class="language-r">mainPanel(

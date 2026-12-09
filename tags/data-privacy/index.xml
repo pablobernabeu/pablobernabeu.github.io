@@ -137,18 +137,7 @@ View Workflow on GitHub
 &lt;div id="how-it-works" class="section level2">
 &lt;h2>How It Works&lt;/h2>
 &lt;p>The diagram below outlines the workflow, from the audio input to the finished transcript.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["Audio input"] --> B["Audio enhancement pipeline"]
-B --> C["Whisper transcription&lt;br/>with GPU acceleration"]
-H["Batch operations&lt;br/>on HPC clusters"] --> C
-C --> D["Remove AI-generated&lt;br/>repetitions"]
-C --> E["Context-aware name masking"]
-C --> F["Speaker diarisation"]
-D --> G["Reproducible,&lt;br/>privacy-preserving transcript"]
-E --> G
-F --> G
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/secure-local-hpc-speech-transcription/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;/div>
 &lt;div id="references" class="section level2">
 &lt;h2>References&lt;/h2>

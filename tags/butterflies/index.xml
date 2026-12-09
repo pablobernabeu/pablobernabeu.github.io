@@ -5,16 +5,7 @@
 &lt;a href="https://www.reprohack.org/">ReproHack session&lt;/a>.&lt;/p>
 &lt;h2 id="how-it-works">How It Works&lt;/h2>
 &lt;p>The diagram below shows how the three sources of data are combined in R before they reach the dashboard.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["Open data from&lt;br/>Prudic et al. (2018)"] --> B["iNaturalist&lt;br/>(crowd-sourced observations)"]
-A --> C["BioSCAN&lt;br/>(Pollard walks and Malaise traps)"]
-A --> W["Species data&lt;br/>(wingspans)"]
-B --> D["Reshape, merge&lt;br/>and wrangle in R"]
-C --> D
-W --> D
-D --> E["Dashboard: butterfly species&lt;br/>richness in Los Angeles"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/butterfly-species-richness-in-la/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;p>My coding tasks included transforming the data to a long format,&lt;/p>
 &lt;pre>&lt;code class="language-r"># There are pseudovariables, that is, observations entered as variables.
 # Since most R processes need the tidy format, convert below

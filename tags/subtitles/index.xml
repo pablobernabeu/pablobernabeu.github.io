@@ -2,13 +2,7 @@
 &lt;div id="how-it-works" class="section level2">
 &lt;h2>How It Works&lt;/h2>
 &lt;p>The diagram below outlines how the application turns a caption file into a plain-text document.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["User uploads WebVTT file&lt;br/>(vtt or txt)"] --> B["Regular expressions remove&lt;br/>metadata such as timestamps"]
-B --> C["Text formatted&lt;br/>into a paragraph"]
-C --> D["Result displayed&lt;br/>on the website"]
-D --> E["Download as docx&lt;br/>or txt document"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/vtt-transcription-app/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;p>The application accepts caption files in the &lt;a href="https://www.w3.org/TR/webvtt1/">Web Video Text Tracks (WebVTT) Format&lt;/a> with the extension &lt;code>.vtt&lt;/code> or &lt;code>.txt&lt;/code>, such as &lt;a href="https://github.com/pablobernabeu/VTT-Transcription-App/blob/main/assets/Example_subtitles_1.vtt">this example&lt;/a> or &lt;a href="https://github.com/pablobernabeu/VTT-Transcription-App/blob/main/assets/Example_subtitles_2.txt">this one&lt;/a>.&lt;/p>
 &lt;p>&lt;a href="https://osf.io/download/ustmx">&lt;strong>Download VTT file&lt;/strong>&lt;/a>&lt;/p>
 &lt;p>Once a caption file is uploaded, the application removes metadata such as timestamps and formats the text into a paragraph. The result is displayed on the page and can be downloaded as a &lt;code>.docx&lt;/code> or &lt;code>.txt&lt;/code> document. In this way, the application makes the content of video captions more accessible. The uploaded data are available only to the user and are deleted when the page is closed.&lt;/p>

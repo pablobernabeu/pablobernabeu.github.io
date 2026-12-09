@@ -3,16 +3,7 @@
 &lt;div id="how-it-works" class="section level2">
 &lt;h2>How It Works&lt;/h2>
 &lt;p>The diagram below outlines the path from setting the parameters to downloading the simulated data set.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["Set parameters across tabs"] --> B["Define between-group&lt;br/>and within-participant&lt;br/>variables"]
-A --> C["Define independent and&lt;br/>dependent variables"]
-C --> D["Choose categorical&lt;br/>or continuous"]
-B --> E["Simulated data set"]
-D --> E
-E --> F["Build custom summary&lt;br/>(penultimate tab)"]
-F --> G["Download parameters and&lt;br/>data set (last tab)"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/experimental-data-simulation/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;/div>
 &lt;div id="guidelines" class="section level2">
 &lt;h2>Guidelines&lt;/h2>
@@ -68,16 +59,7 @@ Figure 1: The &lt;em>Dependent&lt;/em> Tab in Version 0.2 of the App. A &lt;a hr
 &lt;a href="https://www.reprohack.org/">ReproHack session&lt;/a>.&lt;/p>
 &lt;h2 id="how-it-works">How It Works&lt;/h2>
 &lt;p>The diagram below shows how the three sources of data are combined in R before they reach the dashboard.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["Open data from&lt;br/>Prudic et al. (2018)"] --> B["iNaturalist&lt;br/>(crowd-sourced observations)"]
-A --> C["BioSCAN&lt;br/>(Pollard walks and Malaise traps)"]
-A --> W["Species data&lt;br/>(wingspans)"]
-B --> D["Reshape, merge&lt;br/>and wrangle in R"]
-C --> D
-W --> D
-D --> E["Dashboard: butterfly species&lt;br/>richness in Los Angeles"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/butterfly-species-richness-in-la/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;p>My coding tasks included transforming the data to a long format,&lt;/p>
 &lt;pre>&lt;code class="language-r"># There are pseudovariables, that is, observations entered as variables.
 # Since most R processes need the tidy format, convert below
@@ -338,15 +320,7 @@ dev.off()&lt;/code>&lt;/pre>
 &lt;/div></description></item><item><title>Dutch modality exclusivity norms</title><link>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</link><pubDate>Mon, 01 Jan 2018 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</guid><description>&lt;p>The complete app (Bernabeu, 2018) runs on Flexdashboard with Shiny, and the reduced dashboard on Flexdashboard alone. The data, the analysis code and the application code are archived on Zenodo (Bernabeu, 2024).&lt;/p>
 &lt;h2 id="how-it-works">How It Works&lt;/h2>
 &lt;p>The diagram below shows how the data pass from the Flexdashboard front-end through the Shiny back-end to each tab, and how the static version branches off from the front-end.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["Dutch modality&lt;br/>exclusivity norms data"] --> B["Flexdashboard front-end&lt;br/>(R Markdown)"]
-B --> C["Shiny back-end&lt;br/>(reactive selection and download)"]
-C --> D["Info tab: HTML and CSS text&lt;br/>plus rmarkdown output"]
-C --> E["Table tab: reactable&lt;br/>(colours, bar charts)"]
-C --> F["Properties and Concepts tabs: plotly&lt;br/>(principal component scatter plots,&lt;br/>tooltips)"]
-B --> G["Static Flexdashboard-only version&lt;br/>on RPubs (Shiny removed)"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;p>The notes below describe the main steps and difficulties in developing the app, with excerpts from the code.&lt;/p>
 &lt;ul>
 &lt;li>
@@ -484,16 +458,7 @@ sprintf(&amp;quot;%.2f&amp;quot;, round(mean(selected_words()$Exclusivity),2))))
 &lt;a href="https://www.slideshare.net/PabloBernabeu/presenting-data-interactively-online-using-r-shiny-126064157">slides&lt;/a>.&lt;/p>
 &lt;h2 id="how-it-works">How It Works&lt;/h2>
 &lt;p>The diagram below shows how the two choices in the app, whose data to plot and where on the scalp, combine into its four tabs.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["EEG-ERP data from word&lt;br/>comprehension experiment"] --> B["ERP plots spanning 800 ms&lt;br/>of word processing"]
-B --> P["Whose data:&lt;br/>a group of participants&lt;br/>or an individual participant"]
-B --> L["Where on the scalp:&lt;br/>a brain area or&lt;br/>a single electrode"]
-P --> T["Four tabs crossing the two:&lt;br/>group and electrode,&lt;br/>participant and brain area,&lt;br/>participant and electrode,&lt;br/>original groups and electrode"]
-L --> T
-T --> D["Download each plot&lt;br/>in high resolution"]
-T -.-> CI["Links from three tabs to&lt;br/>plots with 95% confidence&lt;br/>intervals (PDF files on OSF)"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/bernabeu-etal-2017-modalityswitch/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;h2 id="technical-details">Technical Details&lt;/h2>
 &lt;p>I placed tabs at the top of the page to avoid cramming the sidebar with widgets. I adjusted the appearance of these tabs and used reactive conditions to change the inputs in the sidebar depending on the active tab. The excerpts below come from an earlier version of the app, and the current scripts on GitHub differ in a few details. For instance, the tabs are coloured differently, a single EEG montage appears below the tabs and the plots are downloaded through links.&lt;/p>
 &lt;pre>&lt;code class="language-r">mainPanel(

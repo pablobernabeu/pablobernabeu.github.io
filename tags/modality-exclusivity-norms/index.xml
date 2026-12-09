@@ -1,15 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>modality exclusivity norms | Pablo Bernabeu</title><link>https://pablobernabeu.github.io/tags/modality-exclusivity-norms/</link><atom:link href="https://pablobernabeu.github.io/tags/modality-exclusivity-norms/index.xml" rel="self" type="application/rss+xml"/><description>modality exclusivity norms</description><generator>Source Themes Academic (https://sourcethemes.com/academic/)</generator><language>en-GB</language><copyright>Pablo Bernabeu, 2015–2026. Licence: CC BY 4.0. Email: pcbernabeu@gmail.com. Third-party content may use cookies.</copyright><lastBuildDate>Mon, 01 Jan 2018 00:00:00 +0000</lastBuildDate><image><url>https://pablobernabeu.github.io/img/default_preview_image.jpg</url><title>modality exclusivity norms</title><link>https://pablobernabeu.github.io/tags/modality-exclusivity-norms/</link></image><item><title>Dutch modality exclusivity norms</title><link>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</link><pubDate>Mon, 01 Jan 2018 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</guid><description>&lt;p>The complete app (Bernabeu, 2018) runs on Flexdashboard with Shiny, and the reduced dashboard on Flexdashboard alone. The data, the analysis code and the application code are archived on Zenodo (Bernabeu, 2024).&lt;/p>
 &lt;h2 id="how-it-works">How It Works&lt;/h2>
 &lt;p>The diagram below shows how the data pass from the Flexdashboard front-end through the Shiny back-end to each tab, and how the static version branches off from the front-end.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["Dutch modality&lt;br/>exclusivity norms data"] --> B["Flexdashboard front-end&lt;br/>(R Markdown)"]
-B --> C["Shiny back-end&lt;br/>(reactive selection and download)"]
-C --> D["Info tab: HTML and CSS text&lt;br/>plus rmarkdown output"]
-C --> E["Table tab: reactable&lt;br/>(colours, bar charts)"]
-C --> F["Properties and Concepts tabs: plotly&lt;br/>(principal component scatter plots,&lt;br/>tooltips)"]
-B --> G["Static Flexdashboard-only version&lt;br/>on RPubs (Shiny removed)"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;p>The notes below describe the main steps and difficulties in developing the app, with excerpts from the code.&lt;/p>
 &lt;ul>
 &lt;li>
@@ -142,18 +134,7 @@ sprintf(&amp;quot;%.2f&amp;quot;, round(mean(selected_words()$Exclusivity),2))))
 &lt;h2 id="references">References&lt;/h2>
 &lt;p>Bernabeu, P. (2018). &lt;em>Dutch modality exclusivity norms for 336 properties and 411 concepts&lt;/em> [Web application]. &lt;a href="https://pablobernabeu.shinyapps.io/Dutch-modality-exclusivity-norms/">https://pablobernabeu.shinyapps.io/Dutch-modality-exclusivity-norms/&lt;/a>&lt;/p>
 &lt;p>Bernabeu, P. (2024). &lt;em>Dutch-modality-exclusivity-norms-Bernabeu-2018&lt;/em> (Version 1.0.0) [Computer software]. Zenodo. &lt;a href="https://doi.org/10.5281/zenodo.10615944">https://doi.org/10.5281/zenodo.10615944&lt;/a>&lt;/p></description></item><item><title>Dutch modality exclusivity norms for 336 properties and 411 concepts</title><link>https://pablobernabeu.github.io/publication/dutch-modality-exclusivity-norms-for-336-properties-and-411-concepts/</link><pubDate>Mon, 01 Jan 2018 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/publication/dutch-modality-exclusivity-norms-for-336-properties-and-411-concepts/</guid><description>&lt;h3 id="study-at-a-glance">Study at a glance&lt;/h3>
-&lt;div class="mermaid">
-graph TD
-A["42 Dutch speakers"] --> B["Rate auditory, haptic and&lt;br/>visual strength of 336&lt;br/>properties + 411 concepts"]
-B --> C["Mean ratings per word&lt;br/>(acceptable reliability)"]
-C --> D["Derived measures:&lt;br/>modality exclusivity,&lt;br/>perceptual strength"]
-C --> E["Linked corpus variables:&lt;br/>length, frequency,&lt;br/>distinctiveness,&lt;br/>concreteness,&lt;br/>age of acquisition"]
-D --> F["Replicate Lynott and&lt;br/>Connell (2009, 2013)"]
-F --> G["Uni-, bi- and&lt;br/>tri-modal words;&lt;br/>vision most prevalent"]
-F --> H["Vision and touch&lt;br/>related; audition&lt;br/>more independent"]
-F --> I["Properties more&lt;br/>perceptual than&lt;br/>concepts"]
-F --> J["Sound symbolism:&lt;br/>auditory strength&lt;br/>best predicts&lt;br/>lexical properties"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/publication/dutch-modality-exclusivity-norms-for-336-properties-and-411-concepts/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;h3 id="reference">Reference&lt;/h3>
 &lt;p>Bernabeu, P. (2018). &lt;em>Dutch modality exclusivity norms for 336 properties and 411 concepts&lt;/em>. PsyArXiv. &lt;a href="https://doi.org/10.31234/osf.io/s2c5h">https://doi.org/10.31234/osf.io/s2c5h&lt;/a>&lt;/p>
 &lt;h3 id="related-podcast">Related podcast&lt;/h3>

@@ -23,8 +23,8 @@
 &lt;a href="https://pablobernabeu.github.io/depictr-py/">Python documentation&lt;/a> and
 &lt;a href="https://pablobernabeu.github.io/2026/depictr-one-visual-language-from-first-look-to-final-figure/">companion blog post&lt;/a> for runnable examples.&lt;/p>
 &lt;h2 id="references">References&lt;/h2>
-&lt;p>Bernabeu, P. (2026a). &lt;em>depictr: A unified, colourblind-safe toolkit for publication-ready statistical visualisation&lt;/em> (Version 0.3.0) [Computer software]. PyPI. &lt;a href="https://pypi.org/project/depictr/0.3.0/">https://pypi.org/project/depictr/0.3.0/&lt;/a>&lt;/p>
-&lt;p>Bernabeu, P. (2026b). &lt;em>depictr: A unified toolkit for visualising statistical models and data&lt;/em> (Version 0.3.0) [Computer software]. Comprehensive R Archive Network (CRAN). &lt;a href="https://doi.org/10.32614/CRAN.package.depictr">https://doi.org/10.32614/CRAN.package.depictr&lt;/a>&lt;/p></description></item><item><title>How to visually assess the convergence of a mixed-effects model by plotting various optimizers</title><link>https://pablobernabeu.github.io/2023/how-to-visually-assess-the-convergence-of-a-mixed-effects-model-by-plotting-various-optimizers/</link><pubDate>Sat, 24 Jun 2023 16:42:34 +0200</pubDate><guid>https://pablobernabeu.github.io/2023/how-to-visually-assess-the-convergence-of-a-mixed-effects-model-by-plotting-various-optimizers/</guid><description>
+&lt;p>Bernabeu, P. (2026a). &lt;em>depictr: A unified, colourblind-safe toolkit for publication-ready statistical visualisation&lt;/em> (Version 0.4.0) [Computer software]. PyPI. &lt;a href="https://pypi.org/project/depictr/0.4.0/">https://pypi.org/project/depictr/0.4.0/&lt;/a>&lt;/p>
+&lt;p>Bernabeu, P. (2026b). &lt;em>depictr: A unified toolkit for visualising statistical models and data&lt;/em> (Version 0.4.0) [Computer software]. Comprehensive R Archive Network (CRAN). &lt;a href="https://doi.org/10.32614/CRAN.package.depictr">https://doi.org/10.32614/CRAN.package.depictr&lt;/a>&lt;/p></description></item><item><title>How to visually assess the convergence of a mixed-effects model by plotting various optimizers</title><link>https://pablobernabeu.github.io/2023/how-to-visually-assess-the-convergence-of-a-mixed-effects-model-by-plotting-various-optimizers/</link><pubDate>Sat, 24 Jun 2023 16:42:34 +0200</pubDate><guid>https://pablobernabeu.github.io/2023/how-to-visually-assess-the-convergence-of-a-mixed-effects-model-by-plotting-various-optimizers/</guid><description>
 &lt;p>To assess whether convergence warnings render the results invalid, or on the contrary, the results can be deemed valid in spite of the warnings, &lt;a href="https://cran.r-project.org/web/packages/lme4/lme4.pdf">Bates et al. (2023)&lt;/a> suggest refitting models affected by convergence warnings with a variety of optimizers. The authors argue that, if the different optimizers produce practically-equivalent results, the results are valid. The &lt;code>allFit&lt;/code> function from the ‘lme4’ package allows the refitting of models using a number of optimizers. To use the seven optimizers listed above, two extra packages must be installed: ‘dfoptim’ and ‘optimx’ (see lme4 manual). The output from &lt;code>allFit&lt;/code> contains several statistics on the fixed and the random effects fitted by each optimizer.&lt;/p>
 &lt;pre class="r">&lt;code>library(lme4)
 #&amp;gt; Loading required package: Matrix
@@ -2261,17 +2261,7 @@ theme(legend.position = &amp;#39;bottom&amp;#39;)&lt;/code>&lt;/pre>
 &lt;/div></description></item><item><title>Linguistic and embodied systems in conceptual processing: Variation across individuals and items</title><link>https://pablobernabeu.github.io/presentation/linguistic-and-embodied-systems-in-conceptual-processing-variation-across-individuals-and-items/</link><pubDate>Mon, 24 May 2021 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/presentation/linguistic-and-embodied-systems-in-conceptual-processing-variation-across-individuals-and-items/</guid><description>
 &lt;div id="overview" class="section level3">
 &lt;h3>Overview&lt;/h3>
-&lt;div class="mermaid">
-graph TD
-A["Word is processed"] --> B["Linguistic system&lt;br/>activated first"]
-B --> C["Embodied system&lt;br/>activated thereupon"]
-B --> D["Variation across&lt;br/>individuals and items"]
-C --> D
-D --> E["Study 1:&lt;br/>merge existing datasets"]
-E --> G["Pilot studies using existing&lt;br/>datasets + Hutchison et al. (2013)"]
-G --> H["Simulation based&lt;br/>power curves"]
-H --> F["Study 2: collect novel data on&lt;br/>vocabulary size, sensorimotor experience&lt;br/>and attentional control"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/presentation/linguistic-and-embodied-systems-in-conceptual-processing-variation-across-individuals-and-items/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;p>       &lt;a href="https://www.youtube.com/watch?v=y2bopgYWYvE&amp;amp;ab_channel=LancasterPsychology">&lt;strong>Video&lt;/strong>&lt;/a>&lt;/p>
 &lt;p>       &lt;a href="https://pablobernabeu.github.io/presentation/linguistic-and-embodied-systems-in-conceptual-processing-variation-across-individuals-and-items/slides">&lt;strong>Slides&lt;/strong>&lt;/a>&lt;/p>
 &lt;div class="shareagain" style="min-width:300px;margin:1em auto;" data-exeternal="1">
@@ -2388,19 +2378,7 @@ MIT Press.&lt;/p>
 &lt;p>Zwaan, R., Etz, A., Lucas, R., &amp;amp; Donnellan, M. (2018). Making replication mainstream. &lt;em>Behavioral and Brain Sciences, 41&lt;/em>, E120. &lt;a href="https://doi.org/10.1017/S0140525X17001972">https://doi.org/10.1017/S0140525X17001972&lt;/a>&lt;/p></description></item><item><title>Preregistration: The interplay between linguistic and embodied systems in conceptual processing</title><link>https://pablobernabeu.github.io/publication/the-interplay-between-linguistic-and-embodied-systems-in-conceptual-processing/</link><pubDate>Tue, 05 Jan 2021 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/publication/the-interplay-between-linguistic-and-embodied-systems-in-conceptual-processing/</guid><description>
 &lt;div id="study-at-a-glance" class="section level3">
 &lt;h3>Study at a glance&lt;/h3>
-&lt;div class="mermaid">
-graph TD
-A["Conceptual processing"] --> B["Linguistic&lt;br/>distributional&lt;br/>systems"]
-A --> C["Embodied&lt;br/>systems"]
-B --> D["Word&lt;br/>co-occurrence"]
-B --> E["Word&lt;br/>association"]
-C --> F["Sensorimotor&lt;br/>information"]
-C --> G["Emotional&lt;br/>information"]
-H["Calgary Semantic&lt;br/>Decision&lt;br/>project data"] --> I["Confirmatory&lt;br/>research&lt;br/>questions"]
-B --> I
-C --> I
-J["Individual&lt;br/>differences in&lt;br/>vocabulary size"] -->|moderates| I
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/publication/the-interplay-between-linguistic-and-embodied-systems-in-conceptual-processing/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;/div>
 &lt;div id="reference" class="section level3">
 &lt;h3>Reference&lt;/h3>
@@ -2414,16 +2392,7 @@ J["Individual&lt;br/>differences in&lt;br/>vocabulary size"] -->|moderates| I
 &lt;/div></description></item><item><title>Mixed-effects models in R and a new tool for data simulation</title><link>https://pablobernabeu.github.io/presentation/2020-11-26-mixed-effects-models-in-r-and-a-new-tool-for-data-simulation/</link><pubDate>Thu, 26 Nov 2020 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/presentation/2020-11-26-mixed-effects-models-in-r-and-a-new-tool-for-data-simulation/</guid><description>
 &lt;div id="overview" class="section level3">
 &lt;h3>Overview&lt;/h3>
-&lt;div class="mermaid">
-graph TD
-A["Variation within factors&lt;br/>(participants, trials, items)"] --> B["Linear mixed-effects models:&lt;br/>random intercepts and random slopes"]
-B --> C["Fewer false positives&lt;br/>and false negatives"]
-B --> D["Fit models in R"]
-D --> E["Maximal approach:&lt;br/>all possible random effects"]
-E --> F["Model sometimes&lt;br/>fails to converge"]
-F --> G["Progressively lighten the&lt;br/>random effects structure"]
-H["Also presented, as a separate&lt;br/>topic: web application&lt;br/>for data simulation"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/presentation/2020-11-26-mixed-effects-models-in-r-and-a-new-tool-for-data-simulation/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;/div>
 &lt;div id="slides" class="section level3">
 &lt;h3>Slides   &lt;a href="https://hackmd.io/@pablobernabeu/SkRyLbaqw">&lt;i class="fas fa-external-link-alt">&lt;/i>&lt;/a>&lt;/h3>
@@ -2444,16 +2413,7 @@ H["Also presented, as a separate&lt;br/>topic: web application&lt;br/>for data s
 &lt;/div></description></item><item><title>Reproducibilidad en torno a una aplicación web</title><link>https://pablobernabeu.github.io/presentation/2020-10-08-reproducibilidad-en-torno-a-una-aplicacion-web/</link><pubDate>Thu, 08 Oct 2020 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/presentation/2020-10-08-reproducibilidad-en-torno-a-una-aplicacion-web/</guid><description>
 &lt;div id="overview" class="section level3">
 &lt;h3>Overview&lt;/h3>
-&lt;div class="mermaid">
-graph TD
-A["Aplicacion web en R&lt;br/>(shiny, flexdashboard)"] --> B["Uso sin programar"]
-A --> C["Exportar registro&lt;br/>de actividad"]
-A --> D["Codigo abierto:&lt;br/>compartir, investigar, editar"]
-A --> E["Exportar codigo R&lt;br/>ajustado a cada usuario"]
-C --> F["Reproducibilidad"]
-D --> F
-E --> F
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/presentation/2020-10-08-reproducibilidad-en-torno-a-una-aplicacion-web/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;/div>
 &lt;div id="vídeo-y-filminas" class="section level3">
 &lt;h3>Vídeo y filminas&lt;/h3>
@@ -2468,16 +2428,7 @@ E --> F
 &lt;div id="how-it-works" class="section level2">
 &lt;h2>How It Works&lt;/h2>
 &lt;p>The diagram below outlines the path from setting the parameters to downloading the simulated data set.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["Set parameters across tabs"] --> B["Define between-group&lt;br/>and within-participant&lt;br/>variables"]
-A --> C["Define independent and&lt;br/>dependent variables"]
-C --> D["Choose categorical&lt;br/>or continuous"]
-B --> E["Simulated data set"]
-D --> E
-E --> F["Build custom summary&lt;br/>(penultimate tab)"]
-F --> G["Download parameters and&lt;br/>data set (last tab)"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/experimental-data-simulation/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;/div>
 &lt;div id="guidelines" class="section level2">
 &lt;h2>Guidelines&lt;/h2>
@@ -2939,15 +2890,7 @@ EEG background activity described by a large computerized database. &lt;em>Clini
 &lt;p>Willems, R. M., Frank, S. L., Nijhoff, A. D., Hagoort, P., &amp;amp; Van den Bosch, A. (2016). Prediction during natural language comprehension. &lt;em>Cerebral Cortex, 26&lt;/em>, 6, 2506-2516.&lt;/p></description></item><item><title>Dutch modality exclusivity norms</title><link>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</link><pubDate>Mon, 01 Jan 2018 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</guid><description>&lt;p>The complete app (Bernabeu, 2018) runs on Flexdashboard with Shiny, and the reduced dashboard on Flexdashboard alone. The data, the analysis code and the application code are archived on Zenodo (Bernabeu, 2024).&lt;/p>
 &lt;h2 id="how-it-works">How It Works&lt;/h2>
 &lt;p>The diagram below shows how the data pass from the Flexdashboard front-end through the Shiny back-end to each tab, and how the static version branches off from the front-end.&lt;/p>
-&lt;div class="mermaid">
-graph TD
-A["Dutch modality&lt;br/>exclusivity norms data"] --> B["Flexdashboard front-end&lt;br/>(R Markdown)"]
-B --> C["Shiny back-end&lt;br/>(reactive selection and download)"]
-C --> D["Info tab: HTML and CSS text&lt;br/>plus rmarkdown output"]
-C --> E["Table tab: reactable&lt;br/>(colours, bar charts)"]
-C --> F["Properties and Concepts tabs: plotly&lt;br/>(principal component scatter plots,&lt;br/>tooltips)"]
-B --> G["Static Flexdashboard-only version&lt;br/>on RPubs (Shiny removed)"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;p>The notes below describe the main steps and difficulties in developing the app, with excerpts from the code.&lt;/p>
 &lt;ul>
 &lt;li>
@@ -3080,18 +3023,7 @@ sprintf(&amp;quot;%.2f&amp;quot;, round(mean(selected_words()$Exclusivity),2))))
 &lt;h2 id="references">References&lt;/h2>
 &lt;p>Bernabeu, P. (2018). &lt;em>Dutch modality exclusivity norms for 336 properties and 411 concepts&lt;/em> [Web application]. &lt;a href="https://pablobernabeu.shinyapps.io/Dutch-modality-exclusivity-norms/">https://pablobernabeu.shinyapps.io/Dutch-modality-exclusivity-norms/&lt;/a>&lt;/p>
 &lt;p>Bernabeu, P. (2024). &lt;em>Dutch-modality-exclusivity-norms-Bernabeu-2018&lt;/em> (Version 1.0.0) [Computer software]. Zenodo. &lt;a href="https://doi.org/10.5281/zenodo.10615944">https://doi.org/10.5281/zenodo.10615944&lt;/a>&lt;/p></description></item><item><title>Dutch modality exclusivity norms for 336 properties and 411 concepts</title><link>https://pablobernabeu.github.io/publication/dutch-modality-exclusivity-norms-for-336-properties-and-411-concepts/</link><pubDate>Mon, 01 Jan 2018 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/publication/dutch-modality-exclusivity-norms-for-336-properties-and-411-concepts/</guid><description>&lt;h3 id="study-at-a-glance">Study at a glance&lt;/h3>
-&lt;div class="mermaid">
-graph TD
-A["42 Dutch speakers"] --> B["Rate auditory, haptic and&lt;br/>visual strength of 336&lt;br/>properties + 411 concepts"]
-B --> C["Mean ratings per word&lt;br/>(acceptable reliability)"]
-C --> D["Derived measures:&lt;br/>modality exclusivity,&lt;br/>perceptual strength"]
-C --> E["Linked corpus variables:&lt;br/>length, frequency,&lt;br/>distinctiveness,&lt;br/>concreteness,&lt;br/>age of acquisition"]
-D --> F["Replicate Lynott and&lt;br/>Connell (2009, 2013)"]
-F --> G["Uni-, bi- and&lt;br/>tri-modal words;&lt;br/>vision most prevalent"]
-F --> H["Vision and touch&lt;br/>related; audition&lt;br/>more independent"]
-F --> I["Properties more&lt;br/>perceptual than&lt;br/>concepts"]
-F --> J["Sound symbolism:&lt;br/>auditory strength&lt;br/>best predicts&lt;br/>lexical properties"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/publication/dutch-modality-exclusivity-norms-for-336-properties-and-411-concepts/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;h3 id="reference">Reference&lt;/h3>
 &lt;p>Bernabeu, P. (2018). &lt;em>Dutch modality exclusivity norms for 336 properties and 411 concepts&lt;/em>. PsyArXiv. &lt;a href="https://doi.org/10.31234/osf.io/s2c5h">https://doi.org/10.31234/osf.io/s2c5h&lt;/a>&lt;/p>
 &lt;h3 id="related-podcast">Related podcast&lt;/h3>
@@ -3241,18 +3173,7 @@ alpha = 0.77, color = &amp;#39;black&amp;#39;, box.padding = 1.5 )&lt;/code>&lt;
 &lt;p>Bernabeu, P. (2018). &lt;em>Dutch modality exclusivity norms for 336 properties and 411 concepts&lt;/em>. PsyArXiv. &lt;a href="https://doi.org/10.31234/osf.io/s2c5h" class="uri">https://doi.org/10.31234/osf.io/s2c5h&lt;/a>&lt;/p>
 &lt;p>Field, A. P., Miles, J., &amp;amp; Field, Z. (2012). &lt;em>Discovering Statistics Using R&lt;/em>. London, UK: Sage.&lt;/p>
 &lt;/div></description></item><item><title>Modality switch effects emerge early and increase throughout conceptual processing: Evidence from ERPs</title><link>https://pablobernabeu.github.io/publication/bernabeu-etal-2017/</link><pubDate>Sat, 01 Jul 2017 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/publication/bernabeu-etal-2017/</guid><description>&lt;h3 id="study-at-a-glance">Study at a glance&lt;/h3>
-&lt;div class="mermaid">
-graph TD
-A["46 participants verify&lt;br/>property-concept word relations"] --> B["Modality of consecutive&lt;br/>trials manipulated"]
-B --> C["Auditory-to-visual switch"]
-B --> D["Haptic-to-visual switch"]
-B --> E["Visual-to-visual no-switch"]
-C --> F["ERPs time-locked&lt;br/>to first word onset"]
-D --> F
-E --> F
-F --> G["Switch effect: more negative&lt;br/>amplitudes for switches"]
-G --> H["Significant in four windows from 160 to 750 ms,&lt;br/>stronger posteriorly and after 350 ms"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/publication/bernabeu-etal-2017/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;h3 id="reference">Reference&lt;/h3>
 &lt;p>Bernabeu, P., Willems, R. M., &amp;amp; Louwerse, M. M. (2017). Modality switch effects emerge early and increase throughout conceptual processing: Evidence from ERPs. In G. Gunzelmann, A. Howes, T. Tenbrink, &amp;amp; E. J. Davelaar (Eds.), &lt;em>Proceedings of the 39th Annual Conference of the Cognitive Science Society&lt;/em> (pp. 1629–1634). Austin, TX: Cognitive Science Society. &lt;a href="https://doi.org/10.31234/osf.io/a5pcz">https://doi.org/10.31234/osf.io/a5pcz&lt;/a>&lt;/p>
 &lt;h3 id="related-podcasts">Related podcasts&lt;/h3>

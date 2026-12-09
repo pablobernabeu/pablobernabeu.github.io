@@ -142,8 +142,8 @@ Figure 5: Magnitude Exaggeration Among the Statistically Significant Estimates, 
 &lt;a href="https://pablobernabeu.github.io/pilotr/python/">Python documentation&lt;/a> cover the full workflow, and the
 &lt;a href="https://pablobernabeu.github.io/pilotr/app/">browser app&lt;/a>, which needs no installation, builds and simulates a design and estimates power for a simple two-group comparison.&lt;/p>
 &lt;h2 id="references">References&lt;/h2>
-&lt;p>Bernabeu, P. (2026a). &lt;em>pilotr: Simulate experimental and behavioural data from a portable design specification&lt;/em> (Version 0.3.1) [Computer software]. Comprehensive R Archive Network (CRAN). &lt;a href="https://doi.org/10.32614/CRAN.package.pilotr">https://doi.org/10.32614/CRAN.package.pilotr&lt;/a>&lt;/p>
-&lt;p>Bernabeu, P. (2026b). &lt;em>pilotr: Simulate experimental and behavioural data from a portable design specification&lt;/em> (Version 0.3.0) [Computer software]. PyPI. &lt;a href="https://pypi.org/project/pilotr/0.3.0/">https://pypi.org/project/pilotr/0.3.0/&lt;/a>&lt;/p></description></item><item><title>ggplotting power curves from the simr package</title><link>https://pablobernabeu.github.io/2023/ggplotting-power-curves-from-simr-package/</link><pubDate>Tue, 27 Jun 2023 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/2023/ggplotting-power-curves-from-simr-package/</guid><description>
+&lt;p>Bernabeu, P. (2026a). &lt;em>pilotr: Simulate experimental and behavioural data from a portable design specification&lt;/em> (Version 0.4.0) [Computer software]. Comprehensive R Archive Network (CRAN). &lt;a href="https://doi.org/10.32614/CRAN.package.pilotr">https://doi.org/10.32614/CRAN.package.pilotr&lt;/a>&lt;/p>
+&lt;p>Bernabeu, P. (2026b). &lt;em>pilotr: Simulate experimental and behavioural data from a portable design specification&lt;/em> (Version 0.4.0) [Computer software]. PyPI. &lt;a href="https://pypi.org/project/pilotr/0.4.0/">https://pypi.org/project/pilotr/0.4.0/&lt;/a>&lt;/p></description></item><item><title>ggplotting power curves from the simr package</title><link>https://pablobernabeu.github.io/2023/ggplotting-power-curves-from-simr-package/</link><pubDate>Tue, 27 Jun 2023 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/2023/ggplotting-power-curves-from-simr-package/</guid><description>
 &lt;p>The R package ‘simr’ has greatly facilitated power analysis for mixed-effects models using Monte Carlo simulation (which involves running hundreds or thousands of tests under slight variations of the data). The &lt;code>powerCurve&lt;/code> function is used to estimate the statistical power for various sample sizes in one go. Since the tests are run serially, they can take a VERY long time; approximately, the time it takes to run the model supplied once (say, a few hours) &lt;em>times&lt;/em> the number of simulations (&lt;code>nsim&lt;/code>, which should be higher than 200), and &lt;em>times&lt;/em> the number of different sample sizes examined. While there isn’t a built-in parallel method, the power curves for different sample sizes can be run separately, and the results can be progressively combined as each component finishes running (see &lt;a href="https://pablobernabeu.github.io/2021/parallelizing-simr-powercurve">tutorial&lt;/a>). The power curves produced by &lt;code>simr&lt;/code> are so good they deserve ‘ggplot2’ rendering. So, here’s a function for it.&lt;/p>
 &lt;div id="a-usage-example" class="section level2">
 &lt;h2>A usage example&lt;/h2>
@@ -176,15 +176,7 @@ axis.text = element_text(size = 17))&lt;/code>&lt;/pre>
 &lt;/div>
 &lt;div id="study-at-a-glance" class="section level3">
 &lt;h3>Study at a glance&lt;/h3>
-&lt;div class="mermaid">
-graph TD
-A["Three datasets: semantic&lt;br/>priming, semantic&lt;br/>decision, lexical decision"] --> B["Add language-based and&lt;br/>vision-based measures"]
-B --> C["Mixed-effects models&lt;br/>across individuals,&lt;br/>words and tasks"]
-C --> D["Language-based&lt;br/>information more&lt;br/>important than&lt;br/>vision-based"]
-C --> E["Priming: both stronger&lt;br/>when words shown faster"]
-C --> F["Higher-vocabulary readers&lt;br/>show a task-relevance&lt;br/>advantage"]
-C --> G["Power: 300 participants&lt;br/>for language effects;&lt;br/>over 1,000 for&lt;br/>vision effects"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/publication/language-vision-conceptual-processing/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;/div>
 &lt;div id="reference" class="section level3">
 &lt;h3>Reference&lt;/h3>
@@ -202,16 +194,7 @@ C --> G["Power: 300 participants&lt;br/>for language effects;&lt;br/>over 1,000 
 &lt;/div></description></item><item><title>Language and sensorimotor simulation in conceptual processing: Multilevel analysis and statistical power</title><link>https://pablobernabeu.github.io/publication/pablo-bernabeu-2022-phd-thesis/</link><pubDate>Fri, 14 Oct 2022 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/publication/pablo-bernabeu-2022-phd-thesis/</guid><description>&lt;p>&lt;a class="online-book-link" href='https://pablobernabeu.github.io/thesis'>Online book&lt;/a>&lt;/p>
 &lt;div style='margin-top:2rem;'>&lt;/div>
 &lt;h3 id="study-at-a-glance">Study at a glance&lt;/h3>
-&lt;div class="mermaid">
-graph TD
-A["Conceptual processing:&lt;br/>language-based and&lt;br/>sensorimotor information"] --> B["Study 1: multi-lab&lt;br/>replication of the object&lt;br/>orientation effect"]
-A --> C["Study 2: semantic priming,&lt;br/>semantic decision and&lt;br/>lexical decision"]
-A --> D["Power analysis:&lt;br/>required sample sizes"]
-B --> E["No effect across 18&lt;br/>languages; no link&lt;br/>to mental rotation"]
-C --> F["Language-based&lt;br/>information more&lt;br/>important than&lt;br/>vision-based"]
-C --> G["Task-relevance advantage&lt;br/>in higher-vocabulary&lt;br/>participants"]
-D --> H["300 participants for&lt;br/>language effects; over&lt;br/>1,000 for vision effects"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/publication/pablo-bernabeu-2022-phd-thesis/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;h3 id="reference">Reference&lt;/h3>
 &lt;p>Bernabeu, P. (2022). &lt;em>Language and sensorimotor simulation in conceptual processing: Multilevel analysis and statistical power&lt;/em> [Doctoral dissertation, Lancaster University]. Lancaster University. &lt;a href="https://doi.org/10.17635/lancaster/thesis/1795">https://doi.org/10.17635/lancaster/thesis/1795&lt;/a>&lt;/p>
 &lt;h3 id="related-podcasts">Related podcasts&lt;/h3>
@@ -388,17 +371,7 @@ plot(all_pwcurve, xlab = &amp;#39;Levels of g&amp;#39;)
 &lt;/div></description></item><item><title>Linguistic and embodied systems in conceptual processing: Variation across individuals and items</title><link>https://pablobernabeu.github.io/presentation/linguistic-and-embodied-systems-in-conceptual-processing-variation-across-individuals-and-items/</link><pubDate>Mon, 24 May 2021 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/presentation/linguistic-and-embodied-systems-in-conceptual-processing-variation-across-individuals-and-items/</guid><description>
 &lt;div id="overview" class="section level3">
 &lt;h3>Overview&lt;/h3>
-&lt;div class="mermaid">
-graph TD
-A["Word is processed"] --> B["Linguistic system&lt;br/>activated first"]
-B --> C["Embodied system&lt;br/>activated thereupon"]
-B --> D["Variation across&lt;br/>individuals and items"]
-C --> D
-D --> E["Study 1:&lt;br/>merge existing datasets"]
-E --> G["Pilot studies using existing&lt;br/>datasets + Hutchison et al. (2013)"]
-G --> H["Simulation based&lt;br/>power curves"]
-H --> F["Study 2: collect novel data on&lt;br/>vocabulary size, sensorimotor experience&lt;br/>and attentional control"]
-&lt;/div>
+&lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/presentation/linguistic-and-embodied-systems-in-conceptual-processing-variation-across-individuals-and-items/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;p>       &lt;a href="https://www.youtube.com/watch?v=y2bopgYWYvE&amp;amp;ab_channel=LancasterPsychology">&lt;strong>Video&lt;/strong>&lt;/a>&lt;/p>
 &lt;p>       &lt;a href="https://pablobernabeu.github.io/presentation/linguistic-and-embodied-systems-in-conceptual-processing-variation-across-individuals-and-items/slides">&lt;strong>Slides&lt;/strong>&lt;/a>&lt;/p>
 &lt;div class="shareagain" style="min-width:300px;margin:1em auto;" data-exeternal="1">
