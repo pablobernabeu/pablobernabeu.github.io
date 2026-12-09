@@ -17,12 +17,9 @@
   margin: 0;
 }
 
-/* Hide redundant descriptions in home section results */
-.search-hit a[href*="/#"] ~ .search-hit-description {
-  display: none;
-}
-
-.search-hit-name:has(a[href*="/#"]) .search-hit-description {
+/* Hide redundant descriptions in home section results. Only the title link
+   counts: a sentence link in the description also holds '/#' (a text fragment). */
+.search-hit-name > a[href*="/#"] ~ .search-hit-description {
   display: none;
 }
 
@@ -34,7 +31,7 @@
 }
 
 /* Increase margin under search-hit-type for home page results */
-.search-hit:has(a[href*="/#"]) {
+.search-hit:has(.search-hit-name > a[href*="/#"]) {
   margin-bottom: 0.7rem;
 }
 

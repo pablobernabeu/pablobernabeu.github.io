@@ -158,43 +158,94 @@
     return null;
   }
 
+  /** The DOI a reference links to, decoded, or null when it links to none. */
+  function referenceDoi(el) {
+    var link = findDoiLink(el);
+    var m = link ? link.getAttribute('href').match(/doi\.org\/(.+)$/) : null;
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+
+  /**
+   * A reference's CrossRef type, from its section's metadata or else from the
+   * session's cache of CrossRef replies, in the order buildSection() reads
+   * them for data-type. An empty string when neither has one.
+   */
+  function referenceType(doi, metadata) {
+    if (!doi) return '';
+    var meta = metadata[doi] || metadata[doi.toLowerCase()];
+    if (meta && meta.type) return meta.type;
+    var cached = crossrefCache[doi];
+    return (cached && cached.type) || '';
+  }
+
+  // The CrossRef types whose reference sits inside a container. Only for these
+  // is the text after a bare title ending in "?", with no volume or pages to
+  // follow, read as the container. After a book's or a preprint's title it is
+  // as likely to be the publisher, the repository or a subtitle ("Who
+  // Listens? Oxford University Press").
+  var RE_PART_OF_TYPE = /^(?:journal-article|proceedings-article|book-chapter)$/;
+
   /**
    * Wrap the journal name and volume number in <em> tags for APA 7 citations
    * that came through as plain text (e.g. from CrossRef content negotiation).
    * Pattern targeted: ". Journal Name, Volume[(Issue)][, Pages]. <a href"
    * Volume must NOT be immediately followed by an en/em-dash, which would
    * indicate a page range rather than a volume number (e.g. "89\u201390").
+   *
+   * CrossRef's APA formatter adds no full stop after a title that ends in "?"
+   * ("Is it? Journal, 3(1)"), so a "?" and a space, with or without a closing
+   * quote between them, end the title as ". " does. Read only at ". ", the
+   * italics took in the whole title. A "?" that no space follows stays in the
+   * container ("What Is a Cadence?, 287"). add_apa_italics() in
+   * scripts/collect_related_references.R reads a title the same way.
+   *
+   * @param {string} html
+   * @param {string} [type] The reference's CrossRef type, when known. Without
+   *   one, a bare title ending in "?" is read as before (see RE_PART_OF_TYPE).
    */
-  function applyApaItalics(html) {
-    // Strip Portico preservation-service label inserted by CrossRef's APA formatter
-    html = html.replace(/\.?\s*Portico\.?/g, '');
+  function applyApaItalics(html, type) {
+    // Strip the Portico preservation-service label that CrossRef's APA
+    // formatter puts before the DOI, keeping the full stop that the patterns
+    // below need, and leaving "Portico" in a title alone.
+    html = html.replace(/\.\s*Portico\.(?=\s*<a\s)/g, '.');
     // 1. Journal articles: ". Journal, Volume[(Issue)][, Pages]. <a href"
     var result = html.replace(
-      /(\.\s+)([^.<>]+?),\s*(\d{1,4})(?![\u2013\u2014-])(\([^)]+\))?((?:,\s*[\w\d\u2013-]+(?:[\u2013-]\d+)?)*)(\.\s*(?:https?:\/\/\S+\s*)?\s*<a\s+href)/gi,
+      /(\.\s+|\?['"\u2019\u201D]?\s+)((?:[^.?<>]|\?(?!['"\u2019\u201D]?\s))+?),\s*(\d{1,4})(?![\u2013\u2014-])(\([^)]+\))?((?:,\s*[\w\d\u2013-]+(?:[\u2013-]\d+)?)*)(\.\s*(?:https?:\/\/\S+\s*)?\s*<a\s+href)/gi,
       function (match, dot, journal, vol, issue, pages, trailer) {
         return dot + '<em>' + journal + '</em>, <em>' + vol + '</em>' +
                (issue || '') + (pages || '') + trailer;
       }
     );
-    // 2. Conference proceedings / book chapters: ". Container Title, N–M. <a href"
-    // Only runs when step 1 did not match (result unchanged means no <em> was added).
+    // 1b. An issue with no volume: ". Journal, (Issue)[, Pages]. <a href". APA
+    // sets the issue roman, so only the journal is italic; step 2 took
+    // "Journal, (75)" for the container. Only runs when step 1 did not match.
     if (result === html) {
       result = result.replace(
-        /(\.\s+)([^.<>]+?),\s*(\d+[\u2013\u2014-]\d+)(\.\s*(?:https?:\/\/\S+\s*)?\s*<a\s+href)/gi,
+        /(\.\s+|\?['"\u2019\u201D]?\s+)((?:[^.?<>]|\?(?!['"\u2019\u201D]?\s))+?),\s*(\(\d[^)]*\))((?:,\s*[\w\d\u2013-]+(?:[\u2013-]\d+)?)*)(\.\s*(?:https?:\/\/\S+\s*)?\s*<a\s+href)/gi,
+        function (match, dot, journal, issue, pages, trailer) {
+          return dot + '<em>' + journal + '</em>, ' + issue + pages + trailer;
+        }
+      );
+    }
+    // 2. Conference proceedings / book chapters: ". Container Title, N–M. <a href"
+    // Only runs when steps 1 and 1b did not match (result unchanged means no <em> was added).
+    if (result === html) {
+      result = result.replace(
+        /(\.\s+|\?['"\u2019\u201D]?\s+)((?:[^.?<>]|\?(?!['"\u2019\u201D]?\s))+?),\s*(\d+[\u2013\u2014-]\d+)(\.\s*(?:https?:\/\/\S+\s*)?\s*<a\s+href)/gi,
         function (match, dot, container, pages, trailer) {
           return dot + '<em>' + container + '</em>, ' + pages + trailer;
         }
       );
     }
     // 3. Ahead-of-print / online-first: ". Journal Name. <a href" (no volume/issue/pages)
-    // Only runs when steps 1 and 2 did not match.
+    // Only runs when steps 1, 1b and 2 did not match.
     if (result === html) {
-      result = result.replace(
-        /(\.\s+)([^.<>]+?)(\.\s*(?:https?:\/\/\S+\s*)?\s*<a\s+href)/gi,
-        function (match, dot, journal, trailer) {
-          return dot + '<em>' + journal + '</em>' + trailer;
-        }
-      );
+      var bare = RE_PART_OF_TYPE.test(type || '')
+        ? /(\.\s+|\?['"\u2019\u201D]?\s+)((?:[^.?<>]|\?(?!['"\u2019\u201D]?\s))+?)(\.\s*(?:https?:\/\/\S+\s*)?\s*<a\s+href)/gi
+        : /(\.\s+)([^.<>]+?)(\.\s*(?:https?:\/\/\S+\s*)?\s*<a\s+href)/gi;
+      result = result.replace(bare, function (match, dot, journal, trailer) {
+        return dot + '<em>' + journal + '</em>' + trailer;
+      });
     }
     return result;
   }
@@ -523,10 +574,13 @@
     // Apply APA 7 italics to citations that were stored as plain text (e.g. from
     // CrossRef content negotiation, which returns no formatting).  Skip paragraphs
     // that already have <em> or <i> tags — they were either manually formatted or
-    // came from a source that already included markup.
+    // came from a source that already included markup. The metadata is in by
+    // now, and the type it gives tells a container from a publisher after a
+    // title that ends in "?".
     for (var ai = 0; ai < paragraphs.length; ai++) {
       if (!paragraphs[ai].querySelector('em, i')) {
-        paragraphs[ai].innerHTML = applyApaItalics(paragraphs[ai].innerHTML);
+        paragraphs[ai].innerHTML = applyApaItalics(paragraphs[ai].innerHTML,
+          referenceType(referenceDoi(paragraphs[ai]), metadata));
       }
     }
 
@@ -635,13 +689,7 @@
       var year = yearMatch ? parseInt(yearMatch[1], 10) : null;
 
       // Extract DOI
-      var doi = null;
-      var doiLink = findDoiLink(p);
-      if (doiLink) {
-        var href = doiLink.getAttribute('href');
-        var m = href.match(/doi\.org\/(.+)$/);
-        if (m) doi = decodeURIComponent(m[1]);
-      }
+      var doi = referenceDoi(p);
 
       // Apply metadata from JSON block (keyed by DOI)
       var meta = doi ? metadata[doi] || metadata[doi.toLowerCase()] : null;
@@ -1097,7 +1145,10 @@
     var html = '<option value="">All types</option>';
     var keys = Object.keys(types).sort();
     for (var i = 0; i < keys.length; i++) {
-      html += '<option value="' + keys[i] + '">' + prettifyType(keys[i]) + '</option>';
+      // The types come from CrossRef, through the stored metadata or the
+      // session's cache, so they are escaped like any other fetched text.
+      html += '<option value="' + escapeHtml(keys[i]).replace(/"/g, '&quot;') + '">' +
+              escapeHtml(prettifyType(keys[i])) + '</option>';
     }
     return html;
   }
@@ -2045,7 +2096,10 @@
     if (panel.dataset.loaded) { done(); return; }
 
     if (abstractText) {
-      panel.innerHTML = '<p>' + escapeHtml(cleanAbstract(abstractText)) + '</p>';
+      // data-abstract is written only through cleanAbstract(), so it is shown
+      // as it is. Cleaning it again would take a tag that the first cleaning
+      // decoded from prose ("&lt;italic&gt;") for markup, and remove it.
+      panel.innerHTML = '<p>' + escapeHtml(abstractText) + '</p>';
       panel.dataset.loaded = 'true';
       done();
     } else if (doi) {
@@ -2107,7 +2161,10 @@
     if (panel.dataset.loaded) { saveExpandedState(); return; }
 
     if (abstractText) {
-      panel.innerHTML = '<p>' + escapeHtml(cleanAbstract(abstractText)) + '</p>';
+      // data-abstract is written only through cleanAbstract(), so it is shown
+      // as it is. Cleaning it again would take a tag that the first cleaning
+      // decoded from prose ("&lt;italic&gt;") for markup, and remove it.
+      panel.innerHTML = '<p>' + escapeHtml(abstractText) + '</p>';
       panel.dataset.loaded = 'true';
       saveExpandedState();
     } else if (doi) {
@@ -2411,7 +2468,11 @@
         try {
           var msg = JSON.parse(xhr.responseText).message || {};
           var result = {
-            abstract: msg.abstract ? msg.abstract.replace(/<[^>]+>/g, '').trim() : null,
+            // Cleaned here, not just stripped, because stripping alone fuses a
+            // heading to the paragraph after it before cleanAbstract() can
+            // space them. Consumers clean it again, which leaves it as it
+            // is but for the one exception cleanAbstract() describes.
+            abstract: msg.abstract ? (cleanAbstract(msg.abstract) || null) : null,
             type: msg.type || null
           };
           // CrossRef has no abstract → try OpenAlex
@@ -2762,17 +2823,217 @@
     return out;
   }
 
-  /** Strip JATS/XML tags and remove leading "Abstract" prefix. */
+  // The markup cleanAbstract() removes, as clean_abstract_markup() in
+  // scripts/collect_related_references.R does. A raw tag is removed only by
+  // name, from the JATS, MathML and HTML elements that deposits use, and only
+  // with nothing but attributes after the name, so that "p < .05", "a<b and
+  // c>d" and the graphemes "(<rs>, <sj>)" in a plain-text abstract stay text.
+  // A name cut short ("list" in "list-item") cannot be followed by the end of
+  // a tag, so the longer one is tried. A tag that ends a block becomes a
+  // space and any other goes. An escaped tag is removed only when it is on
+  // the shorter lists. Anything else escaped is prose about markup, and is
+  // decoded. Whitespace in these patterns is ASCII, as \s is in the
+  // collector's PCRE, since JavaScript's \s also takes a no-break space.
+  var ABSTRACT_SPACE = '[ \\t\\n\\v\\f\\r]';
+  var ABSTRACT_BLOCK_TAG = '(?:jats:)?(?:p|sec|title|label|caption|list|list-item|' +
+    'disp-quote|break|br|div|h[1-6]|table|tr|td|th|ul|ol|li|blockquote|abstract)';
+  var ABSTRACT_KNOWN_TAG = '(?:(?:jats|mml):[A-Za-z][\\w.-]*|p|br|break|div|span|h[1-6]|' +
+    'i|em|b|strong|sub|sup|u|sc|scp|small|font|a|italic|bold|underline|monospace|' +
+    'tex|tex-math|inline-formula|alternatives|title|sec|label|caption|list|' +
+    'list-item|disp-quote|table|thead|tbody|tr|td|th|ul|ol|li|blockquote|uri|' +
+    'ext-link|xref|inf|abstract|math|mi|mo|mn|ms|mtext|mrow|msub|msup|msubsup|' +
+    'mfrac|msqrt|mroot|mover|munder|munderover|mstyle|mspace|mtable|mtr|mtd|' +
+    'semantics|annotation)';
+  var ABSTRACT_INLINE_TAG = '(?:i|em|b|strong|sub|sup|scp|sc|u|span)';
+  var ABSTRACT_RAW_END = '(?:' + ABSTRACT_SPACE + '+[A-Za-z][\\w:.-]*' + ABSTRACT_SPACE +
+    '*=[^<>]*)?' + ABSTRACT_SPACE + '*/?>';
+  var ABSTRACT_ESC_END = '(?:' + ABSTRACT_SPACE + '+[A-Za-z][\\w:.-]*=[^&<>]*)?' +
+    ABSTRACT_SPACE + '*/?&(?:amp;)*gt;';
+  var RE_ABSTRACT_RAW_BLOCK = new RegExp('</?' + ABSTRACT_BLOCK_TAG + ABSTRACT_RAW_END, 'gi');
+  var RE_ABSTRACT_RAW_TAG = new RegExp('</?' + ABSTRACT_KNOWN_TAG + ABSTRACT_RAW_END, 'gi');
+  var RE_ABSTRACT_ESC_BLOCK = new RegExp('&(?:amp;)*lt;/?' + ABSTRACT_BLOCK_TAG + ABSTRACT_ESC_END, 'gi');
+  var RE_ABSTRACT_ESC_INLINE = new RegExp('&(?:amp;)*lt;/?' + ABSTRACT_INLINE_TAG + ABSTRACT_ESC_END, 'gi');
+  var RE_ABSTRACT_SPACE_RUN = new RegExp(ABSTRACT_SPACE + '+', 'g');
+
+  // A formula deposited twice in one <alternatives>, as TeX and as MathML,
+  // reached the reader as both ("$$\lambda$$ λ"). The element gives way to
+  // the MathML's text, without the indentation between its tags, so that N_T
+  // reads "NT", and with its relations spaced, so that "r =.71" reads
+  // "r = .71". A formula deposited as TeX alone keeps its TeX.
+  var RE_ABSTRACT_ALTERNATIVES = new RegExp('<(?:jats:)?alternatives\\b[^>]*>[\\s\\S]*?' +
+    '</(?:jats:)?alternatives' + ABSTRACT_SPACE + '*>', 'gi');
+  var RE_ABSTRACT_MATHML = new RegExp('<(?:mml:)?math\\b[\\s\\S]*?</(?:mml:)?math' +
+    ABSTRACT_SPACE + '*>', 'i');
+  var RE_ABSTRACT_MATH_INDENT = new RegExp('>' + ABSTRACT_SPACE + '+<', 'g');
+  var RE_ABSTRACT_MATH_RELATION = new RegExp('<(?:mml:)?mo\\b[^>]*>' + ABSTRACT_SPACE +
+    '*([=\u00D7\u00B1\u2248\u2260\u2264\u2265<>]|&lt;|&gt;)' + ABSTRACT_SPACE +
+    '*</(?:mml:)?mo' + ABSTRACT_SPACE + '*>', 'gi');
+
+  // Formatting tags that some deposits set flush against the words either
+  // side ("the verbs<jats:italic>aamadan</jats:italic>‘come’"). An abstract
+  // with at least two of them and none spaced is of that kind, and its tags
+  // are spaced before they go. One flush tag alone may italicise part of a
+  // word ("un<jats:italic>like</jats:italic>ly"), so it is left, and so is a
+  // subscript or superscript, which belongs to the word it touches.
+  var ABSTRACT_FORMAT_TAG = 'jats:(?:italic|bold|sc|underline|monospace)';
+  var RE_ABSTRACT_FORMAT_OPEN = new RegExp('<' + ABSTRACT_FORMAT_TAG + '\\b', 'gi');
+  var RE_ABSTRACT_FORMAT_SPACED = new RegExp(ABSTRACT_SPACE + '<' + ABSTRACT_FORMAT_TAG +
+    '\\b|</' + ABSTRACT_FORMAT_TAG + '>' + ABSTRACT_SPACE, 'i');
+  // A letter or digit is one in any script, as \p{L} and \p{N} are in the
+  // collector. They need the u flag, and an engine without it leaves the tags
+  // flush. The character before a tag is captured, since older Safari cannot
+  // parse a lookbehind.
+  var RE_ABSTRACT_FLUSH_OPEN = null;
+  var RE_ABSTRACT_FLUSH_CLOSE = null;
+  try {
+    RE_ABSTRACT_FLUSH_OPEN = new RegExp('([\\p{L}\\p{N},.;:!?\u2019\u201D)])' +
+      '(<' + ABSTRACT_FORMAT_TAG + '\\b[^>]*>)(?=[\\p{L}\\p{N}])', 'giu');
+    RE_ABSTRACT_FLUSH_CLOSE = new RegExp('([\\p{L}\\p{N}.,;:!?])' +
+      '(</' + ABSTRACT_FORMAT_TAG + '>)(?=[\\p{L}\\p{N}\u2018\u201C(])', 'giu');
+  } catch (e) {
+    RE_ABSTRACT_FLUSH_OPEN = RE_ABSTRACT_FLUSH_CLOSE = null;
+  }
+
+  // A literal "\n" that a deposit's own escaping left in its text
+  // ("velocità&#13;\ne accuratezza"). After a "&#13;" it is a line break
+  // wherever it stands. Without one, it becomes a space only where there is
+  // more than one and the abstract holds no TeX they could belong to: no "$",
+  // no other backslash and no command such as "\nu" or "\nabla".
+  var RE_ABSTRACT_TEX_SIGN = /\$|\\(?!n)|\\n(?:abla|u|e|eq|ot|i|eg|exists|mid|leq|geq|parallel)(?![A-Za-z])/;
+  var RE_ABSTRACT_LITERAL_NEWLINE = /(?:&#13;)?\\n/g;
+
+  // What each stage of cleanAbstract() needs to find before it can change
+  // anything. Most abstracts a page ships were cleaned by the collector and
+  // need no stage at all, and every regex pass over all 2,500 of them costs
+  // milliseconds at page load, so a stage runs only when its sign is there.
+  // Every step of the markup stage needs one of these characters.
+  var RE_ABSTRACT_MARKUP = /[<&\\$]/;
+  // The spacing stage: whitespace other than a single space, and a space
+  // just inside a bracket or before a comma or semicolon.
+  var RE_ABSTRACT_LOOSE_SPACE = /[\t\n\v\f\r]| [ ,;)\]]|[(\[] /;
+  // Every heading RE_ABSTRACT_HEADING removes begins like this, and an
+  // anchored test costs next to nothing.
+  var RE_ABSTRACT_LEADING_WORD = /^ ?abstract/i;
+
+  // Deposits indent each tag on a line of its own. Only ASCII whitespace is
+  // folded, as in the collector, so a no-break space stays one. A single
+  // space is not matched: rewriting every space made this the costliest
+  // step in the function, five times over.
+  var RE_ABSTRACT_SPACE_FOLD = /[\t\n\v\f\r][ \t\n\v\f\r]*| [ \t\n\v\f\r]+/g;
+  // The space after an opening bracket and the one before a closing bracket,
+  // comma or semicolon, in one pass. A space that is both ("( ,") goes once,
+  // as it did when each had a pass of its own.
+  var RE_ABSTRACT_GAP = /([(\[]) | ([,;)\]])/g;
+  // A leading "Abstract" heading, also when an earlier collector fused it
+  // to the first word ("AbstractThis", "AbstractA long"), but not the start
+  // of a sentence such as "Abstract concepts are ...". Capitals alone could
+  // be one word ("ABSTRACTS"), so they must be followed by a lower case.
+  var RE_ABSTRACT_HEADING = /^ ?(?:(?:Abstract|ABSTRACT|abstract)(?:[:.\u2013\u2014] ?|(?=[ \u00A0]+[^a-z \u00A0]|$))|(?:Abstract|abstract)(?=[A-Z\u00C0-\u00DE\u2018\u201C])|ABSTRACT(?=[A-Z][a-z]|[AI] ))/;
+
+  /**
+   * Decode the braced LaTeX accents some deposits carry ("Rodr\'{i}guez"),
+   * as decode_latex_accents() does in the collector. A bare "\'e" is left
+   * alone, since it is as likely to be an escaped apostrophe. The collector's
+   * repair of the capitals the APA formatter adds is not needed here, because
+   * an abstract never passes through the formatter.
+   */
+  var LATEX_ACCENTS = {
+    "'": ['AEIOUYaeiouyCcNnSsZz', '\u00C1\u00C9\u00CD\u00D3\u00DA\u00DD\u00E1\u00E9\u00ED\u00F3\u00FA\u00FD\u0106\u0107\u0143\u0144\u015A\u015B\u0179\u017A'],
+    '`': ['AEIOUaeiou', '\u00C0\u00C8\u00CC\u00D2\u00D9\u00E0\u00E8\u00EC\u00F2\u00F9'],
+    '^': ['AEIOUaeiou', '\u00C2\u00CA\u00CE\u00D4\u00DB\u00E2\u00EA\u00EE\u00F4\u00FB'],
+    '"': ['AEIOUaeiouy', '\u00C4\u00CB\u00CF\u00D6\u00DC\u00E4\u00EB\u00EF\u00F6\u00FC\u00FF'],
+    '~': ['ANOano', '\u00C3\u00D1\u00D5\u00E3\u00F1\u00F5'],
+    'c': ['CcSs', '\u00C7\u00E7\u015E\u015F'],
+    'v': ['CcSsZzEeRrNn', '\u010C\u010D\u0160\u0161\u017D\u017E\u011A\u011B\u0158\u0159\u0147\u0148']
+  };
+  var RE_LATEX_ACCENT = /\{\\(?:[`'^"~]|[cv](?=[ \t\n\v\f\r{]))[ \t\n\v\f\r]*(?:\{(?:\\i|[A-Za-z])\}|\\i|[A-Za-z])\}|\\[`'^"~cv]\{(?:\\i|[A-Za-z])\}/g;
+
+  function decodeLatexAccents(text) {
+    if (text.indexOf('\\') === -1) return text;
+    return text.replace(RE_LATEX_ACCENT, function (hit) {
+      var core = hit.replace(/[{} \t\n\v\f\r]/g, '');
+      var letter = core.substring(2) === '\\i' ? 'i' : core.substring(2);
+      var table = LATEX_ACCENTS[core.charAt(1)];
+      var at = table ? table[0].indexOf(letter) : -1;
+      return at < 0 ? hit : table[1].charAt(at);
+    });
+  }
+
+  /**
+   * The text of the MathML in an <alternatives> element, or the element as it
+   * is when it holds no MathML.
+   */
+  function alternativesText(element) {
+    var math = element.match(RE_ABSTRACT_MATHML);
+    if (!math) return element;
+    return math[0].replace(RE_ABSTRACT_MATH_INDENT, '><')
+      .replace(RE_ABSTRACT_MATH_RELATION, ' $1 ')
+      .replace(/<[^>]+>/g, '')
+      .replace(RE_ABSTRACT_SPACE_RUN, ' ')
+      .replace(/^ | $/g, '');
+  }
+
+  /**
+   * Reduce an abstract to the plain text the reader shows and scores. It
+   * mirrors clean_abstract_markup() in scripts/collect_related_references.R,
+   * because most abstracts a reader opens are fetched here at run time (the
+   * stored ones are pruned to the top 2,500 per page) and never pass through
+   * the collector. Its steps run in the collector's order, which matters:
+   * flush tags are spaced while every tag is still there to see, and a
+   * literal "\n" is judged on the text the formulas leave. Two steps are
+   * this function's own: it decodes the entities the collector leaves
+   * encoded, and it takes off a leading "Abstract" heading.
+   *
+   * fetchCrossRef() caches its output and the callers clean that again, so it
+   * must leave its own output unchanged. The exception is an escaped tag that
+   * only the raw patterns above remove ("&lt;italic&gt;"), which is decoded
+   * the first time and removed the second.
+   * scripts/prune_reference_abstracts.py reproduces it as clean_abstract().
+   */
   function cleanAbstract(text) {
-    // Strip all XML/HTML tags. This runs before decoding, so that an
-    // entity-encoded "<" in the prose (e.g. "P &lt; .001") cannot be read as
-    // the start of a tag and swallow the text up to the next ">". The pattern
-    // cannot match without a "<", and only 3% of collected abstracts have one.
-    var clean = text.indexOf('<') === -1 ? text : text.replace(/<[^>]+>/g, '');
-    clean = decodeEntities(clean);
-    // Remove leading "Abstract" (with optional colon/period/space)
-    clean = clean.replace(/^\s*Abstract[:\.]?\s*/i, '');
+    var clean = RE_ABSTRACT_MARKUP.test(text) ? cleanAbstractMarkup(text) : text;
+    if (RE_ABSTRACT_LOOSE_SPACE.test(clean)) {
+      clean = clean.replace(RE_ABSTRACT_SPACE_FOLD, ' ').replace(RE_ABSTRACT_GAP, '$1$2');
+    }
+    if (RE_ABSTRACT_LEADING_WORD.test(clean)) clean = clean.replace(RE_ABSTRACT_HEADING, '');
     return clean.trim();
+  }
+
+  /**
+   * The markup stage of cleanAbstract(): formulas, tags, escaped tags, TeX,
+   * LaTeX accents and entities, in that order.
+   */
+  function cleanAbstractMarkup(text) {
+    var clean = text;
+    if (clean.indexOf('<') !== -1) {
+      clean = clean.replace(RE_ABSTRACT_ALTERNATIVES, alternativesText);
+      if (RE_ABSTRACT_FLUSH_OPEN && (clean.match(RE_ABSTRACT_FORMAT_OPEN) || []).length >= 2 &&
+          !RE_ABSTRACT_FORMAT_SPACED.test(clean)) {
+        clean = clean.replace(RE_ABSTRACT_FLUSH_OPEN, '$1 $2')
+          .replace(RE_ABSTRACT_FLUSH_CLOSE, '$1$2 ');
+      }
+    }
+    var newline = clean.indexOf('\\n');
+    if (newline !== -1 && (clean.indexOf('&#13;\\n') !== -1 ||
+        (clean.lastIndexOf('\\n') !== newline && !RE_ABSTRACT_TEX_SIGN.test(clean)))) {
+      clean = clean.replace(RE_ABSTRACT_LITERAL_NEWLINE, ' ');
+    }
+    if (clean.indexOf('<') !== -1) {
+      // A tag that ends a block becomes a space, so a heading cannot run into
+      // the sentence after it ("Methods</jats:title><jats:p>We"). An inline
+      // tag goes without one: the deposit spaces the words it wraps itself.
+      clean = clean.replace(RE_ABSTRACT_RAW_BLOCK, ' ').replace(RE_ABSTRACT_RAW_TAG, '');
+    }
+    // Escaped tags go before decoding, which would otherwise turn them into
+    // "<i>" on screen. Both patterns need a "&".
+    if (clean.indexOf('&') !== -1) {
+      clean = clean.replace(RE_ABSTRACT_ESC_BLOCK, ' ').replace(RE_ABSTRACT_ESC_INLINE, '');
+    }
+    clean = decodeLatexAccents(clean);
+    // A single letter set as TeX maths ("$p$"). No lookbehind, which older
+    // Safari cannot parse, so the character before is captured instead.
+    if (clean.indexOf('$') !== -1) clean = clean.replace(/(^|[^$])\$([A-Za-z])\$(?!\$)/g, '$1$2');
+    return decodeEntities(clean);
   }
 
   function escapeHtml(str) {
