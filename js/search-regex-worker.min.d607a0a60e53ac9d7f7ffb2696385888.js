@@ -1,0 +1,2 @@
+"use strict";self.onmessage=function(event){const{pattern,rows}=event.data;let expression;try{expression=new RegExp(pattern.source,pattern.flags);}catch(error){self.postMessage({invalid:true});return;}
+const matches=[];rows.forEach(function(fields,row){for(let field=0;field<fields.length;field++){if(!fields[field])continue;const match=expression.exec(fields[field]);if(!match)continue;matches.push({row:row,field:field,start:match.index,length:match[0].length});break;}});self.postMessage({matches:matches});};
