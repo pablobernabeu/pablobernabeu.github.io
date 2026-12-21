@@ -2442,7 +2442,7 @@ MIT Press.&lt;/p>
 &lt;p>More specific guidelines are available in each tab.&lt;/p>
 &lt;/div>
 &lt;div id="the-web-application-can-be-launched-here" class="section level2">
-&lt;h2>&lt;i class="fa-solid fa-globe">&lt;/i> The Web Application Can Be &lt;a href="https://pablo-bernabeu.shinyapps.io/experimental-data-simulation/">Launched Here&lt;/a>&lt;/h2>
+&lt;h2>&lt;i class="fa-solid fa-globe">&lt;/i> The Web Application Can Be &lt;a href="https://pablobernabeu.github.io/data-simulation/">Launched Here&lt;/a>&lt;/h2>
 &lt;p>Figure 1 shows the &lt;em>Dependent&lt;/em> tab, where the parameters of the dependent variables are set.&lt;/p>
 &lt;figure>
 &lt;img style="max-width: 800px; width: 100%; height: auto; display: block; margin-left: auto; margin-right: auto; padding-bottom: 15px;" src="https://github.com/pablobernabeu/Experimental-data-simulation/raw/master/Screenshot.png" alt="Screenshot of the Dependent tab in the experimental data simulation web app, showing parameter settings for the dependent variable" />
@@ -2631,7 +2631,7 @@ $(&amp;#39;[data-toggle=&amp;quot;tooltip1&amp;quot;]&amp;#39;).tooltip();
 &lt;/div>
 &lt;div id="trade-offs-among-dashboards" class="section level5">
 &lt;h5>Trade-offs among dashboards&lt;/h5>
-&lt;p>Next, we will practise with three dashboard types—&lt;a href="https://rmarkdown.rstudio.com/flexdashboard/using.html">Flexdashboard&lt;/a>, &lt;a href="https://shiny.rstudio.com/tutorial/">Shiny&lt;/a> and &lt;a href="https://rmarkdown.rstudio.com/flexdashboard/shiny.html">Flexdashboard-Shiny&lt;/a>—and with the suitable hosting platforms. Firstly, the strength of Flexdashboard (&lt;a href="http://rpubs.com/pcbernabeu/Dutch-modality-exclusivity-norms">example&lt;/a>) is its basis on R Markdown, yielding an unmatched user interface (&lt;em>front-end&lt;/em>). Secondly, the strength of Shiny (&lt;a href="https://pablobernabeu.shinyapps.io/ERP-waveform-visualization_CMS-experiment/">example&lt;/a>) is the input reactivity (&lt;em>back-end&lt;/em>) it offers, allowing users to download sections of data they select, in various formats. Last, Flexdashboard-Shiny (&lt;a href="https://pablobernabeu.shinyapps.io/dutch-modality-exclusivity-norms/">example&lt;/a>) combines the best of both worlds.&lt;/p>
+&lt;p>Next, we will practise with three dashboard types—&lt;a href="https://rmarkdown.rstudio.com/flexdashboard/using.html">Flexdashboard&lt;/a>, &lt;a href="https://shiny.rstudio.com/tutorial/">Shiny&lt;/a> and &lt;a href="https://rmarkdown.rstudio.com/flexdashboard/shiny.html">Flexdashboard-Shiny&lt;/a>—and with the suitable hosting platforms. Firstly, the strength of Flexdashboard (&lt;a href="http://rpubs.com/pcbernabeu/Dutch-modality-exclusivity-norms">example&lt;/a>) is its basis on R Markdown, yielding an unmatched user interface (&lt;em>front-end&lt;/em>). Secondly, the strength of Shiny (&lt;a href="https://pablobernabeu.github.io/erp-waveforms/">example&lt;/a>) is the input reactivity (&lt;em>back-end&lt;/em>) it offers, allowing users to download sections of data they select, in various formats. Last, Flexdashboard-Shiny (&lt;a href="https://pablobernabeu.github.io/dutch-norms/">example&lt;/a>) combines the best of both worlds.&lt;/p>
 &lt;p align="center">
 ★ &lt;b> Flexdashboard &lt;/b> ★
 &lt;/p>
@@ -2643,7 +2643,7 @@ $(&amp;#39;[data-toggle=&amp;quot;tooltip1&amp;quot;]&amp;#39;).tooltip();
 &lt;/p>
 &lt;p>Flexdashboard types are rendered as an HTML document—simple websites—, and can therefore be easily published on personal sites or &lt;a href="https://rpubs.com/">RPubs&lt;/a>. This is convenient because no special hosting is required. In contrast, Shiny and Flexdashboard-Shiny types offer greater features, but require Shiny servers. Fortunately, the shinyapps.io server is available for free, up to some &lt;a href="https://www.shinyapps.io/">usage limit&lt;/a>. This server can host any of the three dashboards mentioned here. Another good option is presented by Binder environments, which can host the Shiny-type dashboards with no (explicit) limit. Yet, the Flexdashboard-Shiny type cannot be hosted in this server (&lt;a href="https://github.com/jupyter/repo2docker/issues/799">as of January 2020, at least&lt;/a>). Consequently, greater functionality may come at a cost for dashboards that have any considerable traffic, whereas dashboards with low traffic may do well on shinyapps.io. Knowing these trade-offs can help navigate &lt;a href="https://support.rstudio.com/hc/en-us/articles/217592947-What-are-the-limits-of-the-shinyapps-io-Free-plan-">usage limits&lt;/a>, save on web hosting fees, and increase the availability of our dashboards online, as we can offer fall-back versions on different platforms, as in the example below:&lt;/p>
 &lt;blockquote>
-&lt;p>… &lt;em>&lt;a href="https://pablobernabeu.shinyapps.io/dutch-modality-exclusivity-norms/">preferred-dashboard&lt;/a> (in case of downtime, please visit this &lt;a href="http://rpubs.com/pcbernabeu/Dutch-modality-exclusivity-norms">alternative&lt;/a>)&lt;/em>&lt;/p>
+&lt;p>… &lt;em>&lt;a href="https://pablobernabeu.github.io/dutch-norms/">preferred-dashboard&lt;/a> (in case of downtime, please visit this &lt;a href="http://rpubs.com/pcbernabeu/Dutch-modality-exclusivity-norms">alternative&lt;/a>)&lt;/em>&lt;/p>
 &lt;/blockquote>
 &lt;p>Transforming dashboards into the different versions can be as easy as enabling or disabling some features, especially input reactivity. For instance, if we want to downgrade a Flexdashboard-Shiny to a Flexdashboard, to publish it outside of a Shiny server (see &lt;a href="https://github.com/pablobernabeu/Modality-exclusivity-norms-Bernabeu-et-al/blob/master/Dutch-modality-exclusivity-norms-RPubs.Rmd">example&lt;/a>), we must delete &lt;code>runtime:shiny&lt;/code> from the header, and disable reactive features, as below.&lt;/p>
 &lt;pre>&lt;code>
@@ -2819,7 +2819,7 @@ dev.off()&lt;/code>&lt;/pre>
 &lt;p>Word reading ERPs can look somewhat like this after the preprocessing (&lt;a href='https://osf.io/bz7ae/'>plots made in R&lt;/a>).&lt;/p>
 &lt;p>&lt;img loading="lazy" decoding="async" src='https://pablobernabeu.github.io/2020/event-related-potentials-why-and-how-i-used-them/Four main waveform plots stacked.png' alt="Four stacked ERP waveform plots over 0-800 ms for quick and slow groups at anterior and posterior electrodes, comparing auditory, haptic and visual conditions">&lt;/img>&lt;/p>
 &lt;p>To visualise these waveforms throughout the different sections of the data, a
-&lt;a href="https://pablobernabeu.shinyapps.io/ERP-waveform-visualization_CMS-experiment">dashboard is available&lt;/a>.&lt;/p>
+&lt;a href="https://pablobernabeu.github.io/erp-waveforms/">dashboard is available&lt;/a>.&lt;/p>
 &lt;h2 id="statistical-analysis">Statistical analysis&lt;/h2>
 &lt;p>With the myriad repeated measures involved in EEG, linear mixed-effects models are a good option, allowing the registration of electrodes and time points in the error term per participant (and trial, too, if these are not aggregated). The statistical analysis is
 &lt;a href="https://osf.io/sx3nw">available on OSF&lt;/a> (to view the plots, please
@@ -3021,7 +3021,7 @@ sprintf(&amp;quot;%.2f&amp;quot;, round(mean(selected_words()$Exclusivity),2))))
 ```
 &lt;/code>&lt;/pre>
 &lt;h2 id="references">References&lt;/h2>
-&lt;p>Bernabeu, P. (2018). &lt;em>Dutch modality exclusivity norms for 336 properties and 411 concepts&lt;/em> [Web application]. &lt;a href="https://pablobernabeu.shinyapps.io/Dutch-modality-exclusivity-norms/">https://pablobernabeu.shinyapps.io/Dutch-modality-exclusivity-norms/&lt;/a>&lt;/p>
+&lt;p>Bernabeu, P. (2018). &lt;em>Dutch modality exclusivity norms for 336 properties and 411 concepts&lt;/em> [Web application]. &lt;a href="https://pablobernabeu.github.io/dutch-norms/">https://pablobernabeu.github.io/dutch-norms/&lt;/a>&lt;/p>
 &lt;p>Bernabeu, P. (2024). &lt;em>Dutch-modality-exclusivity-norms-Bernabeu-2018&lt;/em> (Version 1.0.0) [Computer software]. Zenodo. &lt;a href="https://doi.org/10.5281/zenodo.10615944">https://doi.org/10.5281/zenodo.10615944&lt;/a>&lt;/p></description></item><item><title>Dutch modality exclusivity norms for 336 properties and 411 concepts</title><link>https://pablobernabeu.github.io/publication/dutch-modality-exclusivity-norms-for-336-properties-and-411-concepts/</link><pubDate>Mon, 01 Jan 2018 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/publication/dutch-modality-exclusivity-norms-for-336-properties-and-411-concepts/</guid><description>&lt;h3 id="study-at-a-glance">Study at a glance&lt;/h3>
 &lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/publication/dutch-modality-exclusivity-norms-for-336-properties-and-411-concepts/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;h3 id="reference">Reference&lt;/h3>
@@ -3166,7 +3166,7 @@ geom_label_repel(data = eng_props[eng_props$word_eng %in% w_set,], aes(label = w
 alpha = 0.77, color = &amp;#39;black&amp;#39;, box.padding = 1.5 )&lt;/code>&lt;/pre>
 &lt;p>Below is an example combining PCA plots with code similar to the above. These plots illustrate something further with regard to the relationships among modalities. In property words, the different modalities spread out more clearly than they do in concept words. This makes sense because in language, properties define concepts (Bernabeu, 2018).&lt;/p>
 &lt;p>&lt;img loading="lazy" decoding="async" alt="Four PCA scatter plots of words on rotated components: English and Dutch properties and concepts" src="https://pablobernabeu.github.io/2018/naive-principal-component-analysis-in-r/4.png" />&lt;/p>
-&lt;p>An example of these analyses is &lt;a href="https://pablobernabeu.shinyapps.io/Dutch-modality-exclusivity-norms">available in available in this RStudio environment&lt;/a>, in the &lt;code>norms.R&lt;/code> script.&lt;/p>
+&lt;p>An example of these analyses is &lt;a href="https://pablobernabeu.github.io/dutch-norms/">available in available in this RStudio environment&lt;/a>, in the &lt;code>norms.R&lt;/code> script.&lt;/p>
 &lt;/div>
 &lt;div id="references" class="section level2">
 &lt;h2>References&lt;/h2>
