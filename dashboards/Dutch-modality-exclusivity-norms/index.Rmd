@@ -250,6 +250,61 @@ clear: both;
 
 </style>
 
+<style type="text/css">
+/* Narrow screens. The Info and Sound Symbolism sections have fixed widths (900px and 950px)
+   and heights in their inline styles, so on a phone each line of text ran off the screen.
+   Here they take the width of the screen and the height of their content. */
+@media (max-width: 991px) {
+  [style*="width: 900px"], [style*="width:900px"], [style*="width: 950px"], [style*="width:950px"] {
+    width: auto !important;
+    max-width: 100% !important;
+  }
+  [style*="height: 1300px"], [style*="height:1300px"] {
+    height: auto !important;
+  }
+  .dashboard-column {
+    min-width: 0;
+  }
+  [style*="padding-left: 60px"] img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+@media (max-width: 767px) {
+  [style*="padding-left: 60px"] {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    text-align: left !important;
+    overflow-wrap: anywhere;
+  }
+  [style*="padding-left: 60px"] [style*="text-align: justify"] {
+    text-align: left !important;
+  }
+  /* one row, so that the bar does not cover the first lines of the page */
+  .navbar-header {
+    display: flex;
+    align-items: center;
+  }
+  .navbar-brand {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-right: 5px;
+    padding-left: 5px;
+    overflow: hidden;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .navbar-toggle {
+    flex: none;
+    order: 1;
+  }
+  .navbar-author {
+    display: none;
+  }
+}
+</style>
+
 
 <!-- Load library of icons -->
 <script src="https://use.fontawesome.com/releases/v5.15.3/js/all.js"></script>
