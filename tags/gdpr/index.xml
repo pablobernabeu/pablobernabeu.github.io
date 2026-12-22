@@ -1,131 +1,64 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GDPR | Pablo Bernabeu</title><link>https://pablobernabeu.github.io/tags/gdpr/</link><atom:link href="https://pablobernabeu.github.io/tags/gdpr/index.xml" rel="self" type="application/rss+xml"/><description>GDPR</description><generator>Source Themes Academic (https://sourcethemes.com/academic/)</generator><language>en-GB</language><copyright>Pablo Bernabeu, 2015–2026. Licence: CC BY 4.0. Email: pcbernabeu@gmail.com. Third-party content may use cookies.</copyright><lastBuildDate>Wed, 12 Nov 2025 00:00:00 +0000</lastBuildDate><image><url>https://pablobernabeu.github.io/img/default_preview_image.jpg</url><title>GDPR</title><link>https://pablobernabeu.github.io/tags/gdpr/</link></image><item><title>Secure and scalable speech transcription for local and HPC</title><link>https://pablobernabeu.github.io/2025/speech-transcription-python/</link><pubDate>Wed, 12 Nov 2025 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/2025/speech-transcription-python/</guid><description>
 &lt;link href="https://pablobernabeu.github.io/2025/speech-transcription-python/index.en_files/xaringanExtra-clipboard/xaringanExtra-clipboard.css" rel="stylesheet" />
-&lt;div id="the-evolution-of-transcription-technology" class="section level2">
-&lt;h2>The Evolution of Transcription Technology&lt;/h2>
-&lt;p>The landscape of speech-to-text transcription has undergone a remarkable transformation in recent years, driven by the proliferation of generative artificial intelligence (genAI) tools. From basic dictation software to sophisticated neural networks, transcription technology has evolved to handle diverse audio conditions, multiple languages and complex speech patterns with unprecedented accuracy.&lt;/p>
-&lt;p>At the forefront of this revolution stands &lt;a href="https://github.com/openai/whisper">OpenAI’s Whisper model family&lt;/a>, released as open-source tools that have democratised access to state-of-the-art &lt;a href="https://huggingface.co/models?pipeline_tag=automatic-speech-recognition">automatic speech recognition (ASR)&lt;/a> capabilities. True to the “Open” in OpenAI’s original mission, these models have become the gold standard for transcription tasks, offering researchers and developers robust, multilingual speech recognition that rivals proprietary commercial solutions. The Whisper architecture, trained on 680,000 hours of multilingual audio data, represents a paradigm shift toward generalisable, production-ready ASR systems that can handle real-world audio conditions without extensive fine-tuning.&lt;/p>
+&lt;p>Speech recognition has improved greatly in recent years. &lt;a href="https://github.com/openai/whisper">OpenAI’s Whisper models&lt;/a>, which were trained on 680,000 hours of multilingual audio (Radford et al., 2022), cope with many languages and recording conditions, and anyone can download them and run them on their own computer. This post presents a &lt;a href="https://github.com/pablobernabeu/secure_local_HPC_speech_transcription">workflow&lt;/a> that does so for research recordings.&lt;/p>
+&lt;div id="limits-of-chatbots-and-cloud-services" class="section level2">
+&lt;h2>Limits of Chatbots and Cloud Services&lt;/h2>
+&lt;p>Chatbots such as &lt;a href="https://chatgpt.com/">ChatGPT&lt;/a> and &lt;a href="https://gemini.google.com/">Google Gemini&lt;/a> also accept recordings for transcription, but they have three drawbacks in research. First, they limit the size of uploads, which can rule out long interviews and focus groups. Second, they do not report the exact model and settings behind a transcript, so the work cannot be repeated under the same conditions. Third, they send the recording to another company. Institutional policies, ethics approvals and the &lt;a href="https://gdpr.eu/">General Data Protection Regulation (GDPR)&lt;/a> may not allow this, even when the service offers to exclude uploads from model training.&lt;/p>
 &lt;/div>
-&lt;div id="chatbots-and-limitations" class="section level2">
-&lt;h2>Chatbots and Limitations&lt;/h2>
-&lt;p>Large Language Model chatbots such as &lt;a href="https://chat.openai.com/">ChatGPT&lt;/a> and &lt;a href="https://gemini.google.com/">Google Gemini&lt;/a> allow uploading recordings and having them transcribed using advanced models such as Whisper. However, this route has several limitations that make it unsuitable for serious research and production workflows.&lt;/p>
-&lt;p>First, cloud-based chatbot interfaces impose strict file size limitations, typically restricting uploads to recordings of 25MB or less, which translates to roughly 20-30 minutes of audio content. This constraint renders them impractical for transcribing lengthy interviews, focus groups, or extended research sessions that often span multiple hours.&lt;/p>
-&lt;p>Second, chatbot-based transcription provides significantly less reproducibility than local workflows. The exact model versions, processing parameters and post-processing steps remain opaque to users, making it impossible to replicate results or maintain consistent transcription quality across different sessions. This lack of transparency is particularly problematic for academic research where methodological rigor and reproducibility are paramount.&lt;/p>
-&lt;p>Third, when working with confidential or sensitive recordings, cloud-based solutions introduce substantial privacy and compliance risks. While some platforms offer temporary chat modes that allegedly prevent model training using uploaded content, this approach still requires transmitting sensitive audio data to third-party servers, potentially violating institutional policies, research ethics requirements, or data protection regulations such as the &lt;a href="https://gdpr.eu/">General Data Protection Regulation (GDPR)&lt;/a>.&lt;/p>
+&lt;div id="transcription-on-local-machines" class="section level2">
+&lt;h2>Transcription on Local Machines&lt;/h2>
+&lt;p>The workflow runs Whisper on a laptop or on a high-performance computing (HPC) cluster. The models are downloaded once, and from then on no recording or transcript needs to leave the machine. This removes the need to share the data with a transcription service. It does not make a project compliant with the GDPR by itself, since compliance also depends on consent, storage and access, and it does not de-identify the recordings.&lt;/p>
+&lt;p>On a cluster that uses the Slurm scheduler, a submission script creates one task for each recording in a folder, and the time and memory for each task can be set with &lt;code>--time-limit&lt;/code> and &lt;code>--memory&lt;/code>. A graphics processing unit (GPU) speeds up the transcription but is not required. The same steps can also be run from a small desktop application, which suits colleagues who do not use a terminal.&lt;/p>
+&lt;p>The default model is Whisper large-v3, and the option &lt;code>--model&lt;/code> accepts other speech recognition models from &lt;a href="https://huggingface.co/models?pipeline_tag=automatic-speech-recognition">HuggingFace&lt;/a>. An optional stage, &lt;code>--enhance-audio&lt;/code>, reduces background noise, using the first half-second of the recording as a reference, and evens out the volume.&lt;/p>
+&lt;p>Every run writes a manifest with the settings, the software versions and a checksum of the recording and of each output. A transcript can thus be traced to the conditions that produced it, and any later change to the files can be detected.&lt;/p>
 &lt;/div>
-&lt;div id="addressing-the-limitations-python-supported-local-workflow" class="section level2">
-&lt;h2>Addressing the Limitations: Python-Supported Local Workflow&lt;/h2>
-&lt;p>The constraints of cloud-based transcription can be comprehensively addressed by implementing a secure, self-contained, local workflow that leverages the same advanced models while maintaining complete control over data processing and storage. This &lt;a href="https://github.com/pablobernabeu/secure_local_HPC_speech_transcription">production-grade transcription system&lt;/a> offers several compelling advantages over cloud alternatives:&lt;/p>
-&lt;div id="complete-data-sovereignty-and-gdpr-compliance" class="section level3">
-&lt;h3>Complete Data Sovereignty and GDPR Compliance&lt;/h3>
-&lt;p>By executing all processing on local or institutional infrastructure, the workflow ensures that sensitive audio content never leaves the controlled environment. This approach provides full GDPR compliance and satisfies the stringent data protection requirements common in academic research, healthcare and corporate environments. The system downloads pre-trained models once and runs them entirely offline, eliminating ongoing data transmission concerns.&lt;/p>
-&lt;/div>
-&lt;div id="unlimited-scale-and-batch-processing-capabilities" class="section level3">
-&lt;h3>Unlimited Scale and Batch Processing Capabilities&lt;/h3>
-&lt;p>Unlike cloud services with arbitrary file size limitations, the local workflow can process audio files of any length and handle large-scale batch operations. The system supports parallel processing across multiple graphics processing unit (GPU) nodes in high-performance computing (HPC) environments, enabling researchers to transcribe hundreds of hours of audio content efficiently. The intelligent job scheduling system automatically detects available files and optimises resource allocation across computing clusters.&lt;/p>
-&lt;/div>
-&lt;div id="reproducible-and-auditable-processing" class="section level3">
-&lt;h3>Reproducible and Auditable Processing&lt;/h3>
-&lt;p>Every aspect of the transcription pipeline is configurable and documented, from model selection and audio enhancement parameters to text processing rules and privacy protection settings. This transparency enables researchers to maintain detailed methodological records, reproduce results across different time periods and adjust processing parameters to optimise for specific audio conditions or research requirements.&lt;/p>
-&lt;/div>
-&lt;div id="advanced-quality-control-and-post-processing" class="section level3">
-&lt;h3>Advanced Quality Control and Post-Processing&lt;/h3>
-&lt;p>The workflow incorporates sophisticated quality improvement algorithms that address common artefacts introduced by generative artificial intelligence models. These include automatic detection and removal of spurious repetitions, intelligent punctuation correction and context-aware personal name masking that prevents false positives whilst maintaining conversation flow and readability.&lt;/p>
-&lt;/div>
-&lt;div id="flexible-audio-enhancement-pipeline" class="section level3">
-&lt;h3>Flexible Audio Enhancement Pipeline&lt;/h3>
-&lt;p>The system includes an optional audio enhancement stage that applies spectral noise reduction, dynamic range compression and signal amplification to improve transcription quality for challenging audio conditions. This preprocessing stage uses the first 0.5 seconds of each recording as a noise reference, enabling adaptive enhancement that adjusts to different recording environments.&lt;/p>
-&lt;/div>
-&lt;div id="multi-model-support-and-future-proofing" class="section level3">
-&lt;h3>Multi-Model Support and Future-Proofing&lt;/h3>
-&lt;p>While optimised for OpenAI’s Whisper models, the architecture supports any &lt;a href="https://huggingface.co/">HuggingFace&lt;/a>-compatible &lt;a href="https://huggingface.co/models?pipeline_tag=automatic-speech-recognition">ASR model&lt;/a>, enabling researchers to experiment with specialised models for domain-specific applications or incorporate newer model releases as they become available. The modular design ensures long-term sustainability and adaptability to evolving transcription technologies.&lt;/p>
-&lt;/div>
+&lt;div id="errors-that-need-attention" class="section level2">
+&lt;h2>Errors That Need Attention&lt;/h2>
+&lt;p>Whisper can switch to another language when the sounds are ambiguous, so it is best to name the language of the recording with &lt;code>--language&lt;/code>. It can also repeat a phrase many times, or write fluent text over silence, music or poor audio. The option &lt;code>--fix-spurious-repetitions&lt;/code> removes the repetitions. When timestamps or speaker labels are requested, the workflow also lists the segments that show the signs of these errors, so that someone can listen to them and decide.&lt;/p>
+&lt;p>The option &lt;code>--mask-personal-names&lt;/code> replaces names with placeholders. It uses a curated dictionary of 1,793 names across nine languages, to which two larger lists from Facebook can be added, at a greater risk of masking ordinary words. Names that should stay, such as those of public figures, can be excluded. The dictionary finds only the names that it contains, so a person should read a masked transcript before it is shared.&lt;/p>
+&lt;p>The option &lt;code>--speaker-attribution&lt;/code> labels who is speaking, by means of &lt;a href="https://github.com/pyannote/pyannote-audio">&lt;code>pyannote.audio&lt;/code>&lt;/a>. It requires a &lt;a href="https://huggingface.co/settings/tokens">HuggingFace access token&lt;/a> and a one-off download of the &lt;a href="https://huggingface.co/pyannote/speaker-diarization-3.1">&lt;code>pyannote/speaker-diarization-3.1&lt;/code>&lt;/a> model. The labels are less reliable where voices overlap or sound alike, so they should be checked against the audio wherever the identity of the speaker matters.&lt;/p>
 &lt;/div>
 &lt;div id="example-output" class="section level2">
 &lt;h2>Example Output&lt;/h2>
-&lt;p>The repository includes &lt;a href="https://github.com/pablobernabeu/secure_local_HPC_speech_transcription/tree/main/example_output">example output files&lt;/a> demonstrating the system’s transcription quality and formatting. Below is an &lt;a href="https://github.com/pablobernabeu/secure_local_HPC_speech_transcription/blob/main/example_output/transcripts/The%20modular%20mini-grammar_%20Building%20testable%20and%20reproducible%20artificial%20languages%20using%20FAIR%20principles_transcript.txt">example transcript&lt;/a>:&lt;/p>
-&lt;textarea readonly style='border-color: lightgrey; overflow: hidden; color: darkblue; font-size: 90%; min-width: 100%; height: 80vh; white-space: pre-wrap; overflow-wrap: normal; padding-right: 0.5em; padding-left: 1em;'>&lt;/textarea>
-&lt;/div>
-&lt;div id="technical-architecture" class="section level2">
-&lt;h2>Technical Architecture&lt;/h2>
-&lt;p>The system is implemented as a monolithic &lt;a href="https://www.python.org/">Python&lt;/a> script, &lt;a href="https://github.com/pablobernabeu/secure_local_HPC_speech_transcription/blob/main/transcription.py">&lt;code>transcription.py&lt;/code>&lt;/a>, which integrates all core components into a single, self-contained processing engine. This architectural choice prioritises simplicity, maintainability and ease of deployment without external module dependencies. The script orchestrates a multi-stage pipeline and resolves several critical technical challenges through a unified command-line interface.&lt;/p>
-&lt;div id="core-technical-solutions" class="section level3">
-&lt;h3>Core Technical Solutions&lt;/h3>
-&lt;p>&lt;strong>Challenge 1: GenAI-Generated Repetitions&lt;/strong>
-A significant hurdle with generative AI models like Whisper is their tendency to produce spurious repetitions—a form of hallucination where the model gets “stuck” and repeats phrases.&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Solution&lt;/strong>: The &lt;code>--fix-spurious-repetitions&lt;/code> flag activates a sophisticated repetition detection algorithm. It analyses text patterns to distinguish between intentional, natural emphasis and AI-generated artefacts by considering the frequency, context, and structure of repeated segments.&lt;/li>
-&lt;/ul>
-&lt;p>&lt;strong>Challenge 2: GenAI-Generated Language Switching&lt;/strong>
-Whisper models can erroneously switch languages when interpreting phonetically ambiguous sounds.&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Solution&lt;/strong>: The &lt;code>--language&lt;/code> argument constrains the model to the designated language, preventing unwanted language switches while maintaining transcription accuracy.&lt;/li>
-&lt;/ul>
-&lt;p>&lt;strong>Challenge 3: Intelligent and Private Name Masking&lt;/strong>
-A key challenge is reliably identifying personal names while avoiding the masking of common words or technical terms (false positives).&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Solution&lt;/strong>: The system uses a sophisticated, multi-tiered approach. The default is a curated database of over 1,793 names across nine languages, refined to minimise false positives on common words. For broader coverage, optional databases from Facebook (over 1.7 million names) can be enabled, though this increases the risk of false positives. Users can also provide custom lists of names to exclude from masking, which is useful for preserving the names of public figures or research team members.&lt;/li>
-&lt;/ul>
-&lt;p>&lt;strong>Challenge 4: Scalable High-Performance Computing (HPC) Integration&lt;/strong>
-The workflow is designed for large-scale batch processing in HPC environments using a Simple Linux Utility for Resource Management (SLURM) scheduler.&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Solution&lt;/strong>: A collection of submission scripts provides dynamic job array sizing, automatically matching the number of jobs to the number of input files. The system intelligently optimises resource use by prioritising GPU allocation with a graceful fallback to CPU, ensuring continuous operation. It also includes comprehensive error detection and recovery. Users can override default HPC resource allocations using the &lt;code>--memory&lt;/code> and &lt;code>--time-limit&lt;/code> arguments for exceptionally large or complex files.&lt;/li>
-&lt;/ul>
-&lt;p>&lt;strong>Challenge 5: Reproducible and Stable Environments&lt;/strong>
-Creating a consistent Python environment across different platforms can be difficult due to dependency conflicts.&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Solution&lt;/strong>: The project includes platform-agnostic setup scripts that automatically detect and adapt to different HPC module systems. They manage complex dependencies, particularly for &lt;a href="https://pytorch.org/">PyTorch&lt;/a> and &lt;a href="https://developer.nvidia.com/cuda-toolkit">CUDA&lt;/a>, and use version pinning to ensure stability and reproducibility.&lt;/li>
-&lt;/ul>
-&lt;p>&lt;strong>Challenge 6: Speaker Attribution (Diarisation)&lt;/strong>
-Identifying who is speaking in a multi-speaker recording is a common requirement.&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Solution&lt;/strong>: The system integrates &lt;a href="https://github.com/pyannote/pyannote-audio">&lt;code>pyannote.audio&lt;/code>&lt;/a> for speaker diarisation, which can be enabled with the &lt;code>--speaker-attribution&lt;/code> flag. This feature requires a &lt;a href="https://huggingface.co/settings/tokens">HuggingFace user access token&lt;/a> for the &lt;a href="https://huggingface.co/pyannote/speaker-diarization-3.1">&lt;code>pyannote/speaker-diarization-3.1&lt;/code>&lt;/a> model.&lt;/li>
-&lt;/ul>
-&lt;/div>
+&lt;p>The repository includes &lt;a href="https://github.com/pablobernabeu/secure_local_HPC_speech_transcription/tree/main/example_output/variants">example transcripts&lt;/a> with and without timestamps and speaker labels. One of them, in which a name and a title have been masked, opens as follows.&lt;/p>
+&lt;blockquote>
+&lt;p>[SPEAKER_00] You have been building a transcription workflow for research recordings. Thank you for joining us today, [TITLE] [SURNAME]. What problem were you trying to solve?&lt;/p>
+&lt;p>[SPEAKER_01] Research interviews are full of personal information: names, places and details that could identify a participant. Uploading them to a cloud service moves that information outside the institution, which many ethics approvals do not allow. This workflow runs every step on hardware the institution controls, whether that is a laptop or a university cluster.&lt;/p>
+&lt;/blockquote>
+&lt;p>The project’s &lt;a href="https://pablobernabeu.github.io/secure_local_HPC_speech_transcription/">listening kit&lt;/a> plays several recordings beside their transcripts, speaker labels and flagged passages.&lt;/p>
 &lt;/div>
 &lt;div id="describing-the-method-in-publications" class="section level2">
 &lt;h2>Describing the Method in Publications&lt;/h2>
-&lt;p>For researchers incorporating this workflow into their methodology, the following description provides a comprehensive yet concise summary suitable for academic publications:&lt;/p>
+&lt;p>The following paragraph may serve as a starting point for a methods section. The parts in square brackets need to be adapted or removed.&lt;/p>
 &lt;blockquote>
-&lt;p>Audio recordings were transcribed using &lt;a href="https://huggingface.co/openai/whisper-large-v3">OpenAI’s Whisper large-v3 model&lt;/a>, a state-of-the-art automatic speech recognition system (Batista, 2024). The transcription workflow maintained full GDPR compliance through a local implementation where the pre-trained model was downloaded from the OpenAI repository on the &lt;a href="https://huggingface.co/">Hugging Face platform&lt;/a> and executed entirely on institutional high-performance computing infrastructure, ensuring no audio data or transcription content was transmitted to or processed by third-party services.&lt;/p>
-&lt;p>The pipeline incorporated several processing stages: optional audio enhancement for improved signal quality using spectral noise reduction and dynamic range compression, configurable language specification to prevent unwanted language switching artefacts, automatic detection and removal of spurious text repetitions generated by the AI model, comprehensive spelling corrections and text formatting, and privacy protection through intelligent personal name masking that replaced detected names with anonymised placeholders whilst avoiding false positives on common conversational words.&lt;/p>
-&lt;p>Quality control measures included automatic repetition pattern detection to remove AI-generated artefacts, punctuation spacing corrections and context-aware text processing to maintain natural conversation flow. The system generated both plain text transcripts and formatted Microsoft Word documents with comprehensive processing metadata and timestamps for reproducibility and audit purposes.&lt;/p>
-&lt;p>&lt;strong>Reference&lt;/strong>&lt;/p>
-&lt;p>Batista, J. R. (2024). &lt;em>Learn OpenAI Whisper: Transform your understanding of GenAI through robust and accurate speech processing solutions&lt;/em>. Packt Publishing Ltd.&lt;/p>
+&lt;p>The recordings were transcribed with OpenAI’s Whisper large-v3 model (Radford et al., 2022), using a workflow (Bernabeu, 2026) that ran on [the university’s computing cluster], so that no audio or text was sent to a third party. The language was set to [English]. [Repeated passages produced by the model were removed automatically. Personal names held in the workflow’s dictionary were replaced with placeholders. Speakers were labelled with pyannote.audio.] The transcripts were then checked against the recordings by [two members of the team], who [corrected errors and masked any remaining names].&lt;/p>
 &lt;/blockquote>
-&lt;div id="licence" class="section level3">
-&lt;h3>Licence&lt;/h3>
-&lt;p>This workflow is made available under the &lt;a href="https://github.com/pablobernabeu/secure_local_HPC_speech_transcription/blob/main/Licence.md">Creative Commons 4.0 Attribution 4.0 International licence&lt;/a>.&lt;/p>
 &lt;/div>
-&lt;div id="citation" class="section level3">
-&lt;h3>Citation&lt;/h3>
-&lt;div style="text-align: left;">
-&lt;p>&lt;a href="https://doi.org/10.5281/zenodo.17624830">&lt;img src="https://zenodo.org/badge/DOI/10.5281/zenodo.17624830.svg" alt="DOI: 10.5281/zenodo.17624830" style="display: inline-block; margin: 0;">&lt;/a>&lt;/p>
-&lt;/div>
-&lt;p>If you use this workflow in your research, please cite:&lt;/p>
+&lt;div id="licence-and-citation" class="section level2">
+&lt;h2>Licence and Citation&lt;/h2>
+&lt;p>The software is released under the &lt;a href="https://github.com/pablobernabeu/secure_local_HPC_speech_transcription/blob/main/LICENSE">MIT licence&lt;/a>, and its documentation and examples under the &lt;a href="https://github.com/pablobernabeu/secure_local_HPC_speech_transcription/blob/main/LICENSE-docs.md">Creative Commons Attribution 4.0 International licence&lt;/a>.&lt;/p>
+&lt;p>If you use this workflow in your research, please cite it.&lt;/p>
 &lt;blockquote>
 &lt;p class="hanging-indent">
-Bernabeu, P. (2025). &lt;em>Secure and scalable speech transcription for local and HPC&lt;/em> (Version 1.0.0) [Computer software]. Zenodo. &lt;a href="https://doi.org/10.5281/zenodo.17624830" class="uri">https://doi.org/10.5281/zenodo.17624830&lt;/a>
+Bernabeu, P. (2026). &lt;em>Secure and scalable speech transcription for local and HPC&lt;/em> (Version 2.2.1) [Computer software]. Zenodo. &lt;a href="https://doi.org/10.5281/zenodo.24376789" class="uri">https://doi.org/10.5281/zenodo.24376789&lt;/a>
 &lt;/p>
 &lt;/blockquote>
 &lt;p>The recommended BibTeX entry is:&lt;/p>
 &lt;pre class="text">&lt;code>@misc{secure_local_HPC_speech_transcription,
 author = {Bernabeu, Pablo},
 title = {Secure and scalable speech transcription for local and {HPC}},
-year = {2025},
+year = {2026},
 publisher = {Zenodo},
-version = {1.0.0},
-doi = {10.5281/zenodo.17624830},
-url = {https://doi.org/10.5281/zenodo.17624830}
+version = {2.2.1},
+doi = {10.5281/zenodo.24376789},
+url = {https://doi.org/10.5281/zenodo.24376789}
 }&lt;/code>&lt;/pre>
 &lt;/div>
-&lt;/div>
-&lt;div id="conclusion" class="section level2">
-&lt;h2>Conclusion&lt;/h2>
-&lt;p>This comprehensive transcription workflow represents a mature, production-ready alternative to cloud-based transcription services, specifically designed to meet the demanding requirements of research and development environments. By combining state-of-the-art AI models with robust engineering practices within a monolithic, easily maintainable architecture, the system delivers high-quality transcription capabilities whilst maintaining complete control over data processing, privacy protection and quality assurance.&lt;/p>
-&lt;p>The workflow’s emphasis on reproducibility, scalability and simplicity makes it particularly valuable for research applications where methodological rigour and long-term sustainability are essential. As speech recognition technology continues to evolve, this straightforward architecture ensures that researchers can incorporate new developments whilst maintaining the stability and clarity required for research workflows.&lt;/p>
-&lt;p>For organisations seeking to leverage advanced transcription capabilities without compromising data sovereignty or processing control, this workflow provides a compelling foundation for building sophisticated speech processing pipelines that can grow and adapt with emerging technologies and evolving research requirements.&lt;/p>
+&lt;div id="reference" class="section level2">
+&lt;h2>Reference&lt;/h2>
+&lt;p>Radford, A., Kim, J. W., Xu, T., Brockman, G., McLeavey, C., &amp;amp; Sutskever, I. (2022). &lt;em>Robust speech recognition via large-scale weak supervision&lt;/em>. arXiv. &lt;a href="https://doi.org/10.48550/arXiv.2212.04356" class="uri">https://doi.org/10.48550/arXiv.2212.04356&lt;/a>&lt;/p>
 &lt;div style="text-align: center; margin: 2em 0;">
-&lt;p>&lt;a href="https://github.com/pablobernabeu/secure_local_HPC_speech_transcription" target="_blank" class="github-workflow-button">
+&lt;p>&lt;a href="https://github.com/pablobernabeu/secure_local_HPC_speech_transcription" target="_blank" class="github-workflow-button" rel="noopener">
 &lt;svg style="width: 1.2em; height: 1.2em; vertical-align: middle; margin-right: 0.5em; fill: currentColor;" viewBox="0 0 16 16">
 &lt;path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
 &lt;/svg>
@@ -134,8 +67,8 @@ View Workflow on GitHub
 &lt;/div>
 &lt;/div></description></item><item><title>Secure and scalable speech transcription for local and HPC</title><link>https://pablobernabeu.github.io/software/secure-local-hpc-speech-transcription/</link><pubDate>Wed, 12 Nov 2025 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/secure-local-hpc-speech-transcription/</guid><description>
 &lt;link href="https://pablobernabeu.github.io/software/secure-local-hpc-speech-transcription/index.en_files/xaringanExtra-clipboard/xaringanExtra-clipboard.css" rel="stylesheet" />
-&lt;div id="how-it-works" class="section level2">
-&lt;h2>How It Works&lt;/h2>
+&lt;div id="overview" class="section level2">
+&lt;h2>Overview&lt;/h2>
 &lt;p>The diagram below outlines the workflow, from the audio input to the finished transcript.&lt;/p>
 &lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/secure-local-hpc-speech-transcription/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;/div>
@@ -144,7 +77,7 @@ View Workflow on GitHub
 &lt;p>If you use this workflow in your research, please cite:&lt;/p>
 &lt;blockquote>
 &lt;p class="hanging-indent">
-Bernabeu, P. (2025). &lt;em>Secure and scalable speech transcription for local and HPC&lt;/em> (Version 1.0.0) [Computer software]. Zenodo. &lt;a href="https://doi.org/10.5281/zenodo.17624830" class="uri">https://doi.org/10.5281/zenodo.17624830&lt;/a>
+Bernabeu, P. (2026). &lt;em>Secure and scalable speech transcription for local and HPC&lt;/em> (Version 2.2.1) [Computer software]. Zenodo. &lt;a href="https://doi.org/10.5281/zenodo.24376789" class="uri">https://doi.org/10.5281/zenodo.24376789&lt;/a>
 &lt;/p>
 &lt;/blockquote>
 &lt;/div>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Dutch | Pablo Bernabeu</title><link>https://pablobernabeu.github.io/tags/dutch/</link><atom:link href="https://pablobernabeu.github.io/tags/dutch/index.xml" rel="self" type="application/rss+xml"/><description>Dutch</description><generator>Source Themes Academic (https://sourcethemes.com/academic/)</generator><language>en-GB</language><copyright>Pablo Bernabeu, 2015–2026. Licence: CC BY 4.0. Email: pcbernabeu@gmail.com. Third-party content may use cookies.</copyright><lastBuildDate>Mon, 01 Jan 2018 00:00:00 +0000</lastBuildDate><image><url>https://pablobernabeu.github.io/img/default_preview_image.jpg</url><title>Dutch</title><link>https://pablobernabeu.github.io/tags/dutch/</link></image><item><title>Dutch modality exclusivity norms</title><link>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</link><pubDate>Mon, 01 Jan 2018 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/</guid><description>&lt;p>The complete app (Bernabeu, 2018) runs on Flexdashboard with Shiny, and the reduced dashboard on Flexdashboard alone. The data, the analysis code and the application code are archived on Zenodo (Bernabeu, 2024).&lt;/p>
-&lt;h2 id="how-it-works">How It Works&lt;/h2>
+&lt;h2 id="overview">Overview&lt;/h2>
 &lt;p>The diagram below shows how the data pass from the Flexdashboard front-end through the Shiny back-end to each tab, and how the static version branches off from the front-end.&lt;/p>
 &lt;p>&lt;em>See the diagram on &lt;a href="https://pablobernabeu.github.io/software/bernabeu-2018-modalitynorms/">the original page&lt;/a>.&lt;/em>&lt;/p>
 &lt;p>The notes below describe the main steps and difficulties in developing the app, with excerpts from the code.&lt;/p>
@@ -121,10 +121,8 @@ sprintf(&amp;quot;%.2f&amp;quot;, round(mean(selected_words()$Exclusivity),2))))
 &lt;/code>&lt;/pre>
 &lt;/li>
 &lt;/ul>
-&lt;h2 id="static-version-published-on-rpubs">Static Version Published on RPubs&lt;/h2>
-&lt;p>A reduced,
-&lt;a href="https://pablobernabeu.github.io/dashboards/Dutch-modality-exclusivity-norms/">&lt;em>static&lt;/em> version&lt;/a> makes the content more widely available. Without some of the reactive features, the dashboard can be published as a standard website (e.g., on a personal website or on
-&lt;a href="https://rpubs.com/">RPubs&lt;/a>) with no need for a Shiny server. Although this type of website is called &amp;lsquo;static&amp;rsquo;, it can keep many interactive features through JavaScript-based R packages such as leaflet for maps, DT for tables and plotly for plots.&lt;/p>
+&lt;h2 id="static-version">Static Version&lt;/h2>
+&lt;p>A reduced, &lt;a href="https://pablobernabeu.github.io/dashboards/Dutch-modality-exclusivity-norms/">&lt;em>static&lt;/em> version&lt;/a> makes the content more widely available. Without some of the reactive features, the dashboard can be published as a standard website (e.g., on a personal website or on &lt;a href="https://rpubs.com/">RPubs&lt;/a>) with no need for a Shiny server. Although this type of website is called &amp;lsquo;static&amp;rsquo;, it can keep many interactive features through JavaScript-based R packages such as leaflet for maps, DT for tables and plotly for plots.&lt;/p>
 &lt;p>To create the Flexdashboard-only version from the Flexdashboard-Shiny version, I deleted &lt;code>runtime: shiny&lt;/code> from the YAML header and disabled the Shiny reactive inputs and objects, as shown below.&lt;/p>
 &lt;pre>&lt;code class="language-markdown">```{r}
 # Number of words selected on sidebar

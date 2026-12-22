@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>implicit learning | Pablo Bernabeu</title><link>https://pablobernabeu.github.io/tags/implicit-learning/</link><atom:link href="https://pablobernabeu.github.io/tags/implicit-learning/index.xml" rel="self" type="application/rss+xml"/><description>implicit learning</description><generator>Source Themes Academic (https://sourcethemes.com/academic/)</generator><language>en-GB</language><copyright>Pablo Bernabeu, 2015–2026. Licence: CC BY 4.0. Email: pcbernabeu@gmail.com. Third-party content may use cookies.</copyright><lastBuildDate>Wed, 21 Feb 2024 00:00:00 +0000</lastBuildDate><image><url>https://pablobernabeu.github.io/img/default_preview_image.jpg</url><title>implicit learning</title><link>https://pablobernabeu.github.io/tags/implicit-learning/</link></image><item><title>rscopus_plus: An extension of the rscopus package</title><link>https://pablobernabeu.github.io/2024/rscopus-plus-an-extension-of-the-rscopus-package/</link><pubDate>Wed, 21 Feb 2024 00:00:00 +0000</pubDate><guid>https://pablobernabeu.github.io/2024/rscopus-plus-an-extension-of-the-rscopus-package/</guid><description>
-&lt;p>Sometimes it’s useful to do a bibliometric analysis. To this end, the &lt;a href="https://github.com/pablobernabeu/rscopus_plus">&lt;code>rscopus_plus&lt;/code>&lt;/a> functions (Bernabeu, 2024) extend the R package &lt;a href="https://github.com/muschellij2/rscopus">&lt;code>rscopus&lt;/code>&lt;/a> (Muschelli, 2022) to administer the search quota and enable specific searches and comparisons.&lt;/p>
+&lt;p>Sometimes it’s useful to do a bibliometric analysis. To this end, the &lt;a href="https://github.com/pablobernabeu/rscopus_plus">&lt;code>rscopus_plus&lt;/code>&lt;/a> functions (Bernabeu, 2024) extend the R package &lt;a href="https://github.com/muschellij2/rscopus">&lt;code>rscopus&lt;/code>&lt;/a> (Muschelli, 2019) to administer the search quota and enable specific searches and comparisons.&lt;/p>
 &lt;ul>
 &lt;li>&lt;p>&lt;a href="https://github.com/pablobernabeu/rscopus_plus/blob/main/scopus_search_plus.R">&lt;code>scopus_search_plus&lt;/code>&lt;/a> runs &lt;code>rscopus::scopus_search&lt;/code> as many times as necessary based on the number of results and the search quota.&lt;/p>&lt;/li>
 &lt;li>&lt;p>&lt;a href="https://github.com/pablobernabeu/rscopus_plus/blob/main/scopus_search_DOIs.R">&lt;code>scopus_search_DOIs&lt;/code>&lt;/a> gets DOIs from &lt;code>scopus_search_plus&lt;/code>, which can then be imported into a reference manager, such as Zotero, to create a list of references.&lt;/p>&lt;/li>
@@ -12,7 +12,7 @@
 &lt;/div>
 &lt;div id="example-of-use" class="section level2">
 &lt;h2>Example of use&lt;/h2>
-&lt;p>As an example (also available &lt;a href="https://github.com/pablobernabeu/L2_L3_EF/blob/main/biblio_analysis.R">on GitHub&lt;/a>), we’ll visualise the prevalence of three executive functions in the literatures on second and third language throughout the past two decades.&lt;/p>
+&lt;p>As an example (also available &lt;a href="https://github.com/pablobernabeu/L2_L3_EF/blob/main/biblio_analysis.R">on GitHub&lt;/a>), we’ll visualise the prevalence of three cognitive functions in the literatures on second and third languages from 1990 to 2023.&lt;/p>
 &lt;p>First, we’ll use &lt;a href="https://github.com/pablobernabeu/rscopus_plus/blob/main/scopus_comparison.R">&lt;code>scopus_comparison()&lt;/code>&lt;/a> (fragment shown below).&lt;/p>
 &lt;p>Next, we’ll use &lt;a href="https://github.com/pablobernabeu/rscopus_plus/blob/main/plot_scopus_comparison.R">&lt;code>plot_scopus_comparison()&lt;/code>&lt;/a> (fragment shown below).&lt;/p>
 &lt;pre class="r">&lt;code>library(rscopus)
@@ -29,10 +29,7 @@ source(&amp;#39;https://raw.githubusercontent.com/pablobernabeu/rscopus_plus/mai
 # General parameters
 search_period = 1990:2023
 quota = 20
-# Prevalence of three executive functions in second language studies from 2000 to 2023.
-# In addition to &amp;quot;second language&amp;quot;, the reference query includes the terms
-# &amp;quot;learning&amp;quot; and &amp;quot;cognition&amp;quot; to make the scope of the search more relevant to
-# the topic of interest.
+# Prevalence of three cognitive functions in second language studies from 1990 to 2023.
 reference_query = &amp;#39;&amp;quot;second language&amp;quot;&amp;#39;
 comparison_terms = c( &amp;#39;&amp;quot;working memory&amp;quot;&amp;#39;, &amp;#39;inhibit*&amp;#39;, &amp;#39;&amp;quot;implicit learning&amp;quot;&amp;#39; )
 N_comparison_terms = length(comparison_terms)
@@ -55,10 +52,7 @@ guides(colour = guide_legend(override.aes = list(alpha = 1))) +
 # Prepare layout for the multi-plot combination
 theme(axis.text.x = element_blank(), axis.title.x = element_blank(),
 legend.position = &amp;#39;none&amp;#39;, plot.margin = margin(0, 0, 15, 0))
-# Prevalence of three executive functions in third language studies from 2000 to 2023.
-# In addition to &amp;quot;third language&amp;quot;, the reference query includes the terms &amp;quot;learning&amp;quot;
-# and &amp;quot;cognition&amp;quot; to make the scope of the search more relevant to the topic of
-# interest.
+# Prevalence of three cognitive functions in third language studies from 1990 to 2023.
 reference_query = &amp;#39;&amp;quot;third language&amp;quot;&amp;#39;
 # Other parameters identical to those used in the query above.
 L3_EF =
@@ -91,10 +85,10 @@ legend.text = element_text(size = 11,),
 legend.background = element_rect(color = &amp;#39;grey80&amp;#39;, fill = &amp;#39;grey99&amp;#39;),
 legend.margin = margin(0, 5, 2, 0)) &lt;/code>&lt;/pre>
 &lt;p>&lt;img src="https://pablobernabeu.github.io/2024/rscopus-plus-an-extension-of-the-rscopus-package/index.en_files/figure-html/unnamed-chunk-1-1.png" width="720" alt="Two line charts of yearly publication percentages for working memory, inhibition and implicit learning, relative to second language and third language queries" />&lt;/p>
-&lt;p>The total number of publications over the current period is shown between brackets after each query.&lt;/p>
+&lt;p>The total number of publications over the current period is shown in brackets after each query.&lt;/p>
 &lt;/div>
 &lt;div id="references" class="section level2">
 &lt;h2>References&lt;/h2>
 &lt;p>Bernabeu, P. (2024). &lt;em>rscopus_plus&lt;/em>. OSF. &lt;a href="https://doi.org/10.17605/OSF.IO/BUZQ6" class="uri">https://doi.org/10.17605/OSF.IO/BUZQ6&lt;/a>&lt;/p>
-&lt;p>Muschelli, J. (2022). &lt;em>Package ‘rscopus’&lt;/em>. Comprehensive R Archive Network (CRAN). &lt;a href="https://cran.r-project.org/web/packages/rscopus/rscopus.pdf" class="uri">https://cran.r-project.org/web/packages/rscopus/rscopus.pdf&lt;/a>&lt;/p>
+&lt;p>Muschelli, J. (2019). &lt;em>rscopus: Scopus database ‘API’ interface&lt;/em> (Version 0.6.6) [Computer software]. Comprehensive R Archive Network (CRAN). &lt;a href="https://doi.org/10.32614/CRAN.package.rscopus" class="uri">https://doi.org/10.32614/CRAN.package.rscopus&lt;/a>&lt;/p>
 &lt;/div></description></item></channel></rss>
