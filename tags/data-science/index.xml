@@ -326,7 +326,7 @@ Figure 3: The 20 Largest Emitters in 2024, by Total Emissions (Panel A) and per 
 &lt;p>China alone emitted 29.2% of the world total in 2024, the United States 11.1% and India 8.2%, and the 20 countries together accounted for 76%. Per-capita emissions reorder the list. Saudi Arabia, Australia and Canada, ranked 9th, 14th and 10th by total, emit 22.8, 22.3 and 19.8 t per person, more than the United States at 17.3 t and China at 10.8 t. India and Pakistan sit at 3.0 and 2.4 t. The population-weighted world average is 6.4 t per person, and 13 of the 20 countries lie above it.&lt;/p>
 &lt;/div>
 &lt;div id="what-the-largest-emitters-emit" class="section level3">
-&lt;h3>What the Largest Emitters Emit&lt;/h3>
+&lt;h3>Sector Shares of the Largest Emitters&lt;/h3>
 &lt;p>Figure 4 breaks the 2024 emissions of the eight largest emitters and of the world down by EDGAR sector, summed over the four substances. The composition explains part of the per-capita differences above. Where power generation dominates, emissions follow the fuel mix of the grid, whereas a large agricultural share reflects livestock and rice paddies, which no change of energy source removes.&lt;/p>
 &lt;pre class="r">&lt;code>sector_order &amp;lt;- sectors_2024 %&amp;gt;%
 filter(iso3 == &amp;#39;GLOBAL TOTAL&amp;#39;) %&amp;gt;%
@@ -824,7 +824,7 @@ caption = paste(&amp;#39;The 10 Countries Emitting Most Below the Level Expected
 &lt;h2>Discussion&lt;/h2>
 &lt;p>Read together, the figures give a contextual account of emissions. Total emissions describe the size of each country’s annual contribution to the global total, and per-capita values describe the average emissions of its residents. Sector shares suggest where mitigation could begin, and the HDI residuals show departures from a broad relationship between development and emissions. These are complementary summaries, and their interpretation depends on the boundary choices documented above, especially the exclusion of land use, land-use change and forestry, and the treatment of international transport.&lt;/p>
 &lt;div id="how-the-figures-were-produced" class="section level3">
-&lt;h3>How the Figures Were Produced&lt;/h3>
+&lt;h3>Calculation of the Figures&lt;/h3>
 &lt;p>The EDGAR sheets store years as columns, so each was reshaped to one row per territory and year before the totals and per-capita figures were joined by country code and year. Population-weighted means and population shares were computed from the derived population, and the world population is the sum over the territories that report a per-capita figure. Continents, income groups and the HDI were joined by ISO 3166 alpha-3 code. A few exceptions were handled by hand. Taiwan has no region in the ISO 3166 data set and was assigned to Asia. EDGAR has no row for Kosovo and files Curaçao under the code of the former Netherlands Antilles. The jointly reported territories keep the code under which EDGAR reports them. The model of Figure 5 is an ordinary least-squares regression of log10 per-capita emissions, averaged over 2015 to 2024, on the HDI for 2023, fitted to 183 countries. The document was rendered with R version 4.6.1 (2026-06-24 ucrt) and the packages dplyr 1.2.1, tidyr 1.3.2, ggplot2 4.0.3, patchwork 1.3.2, scales 1.4.0, ggrepel 0.9.8, ggtext 0.1.2, plotly 4.12.1, htmltools 0.5.9, leaflet 2.2.3, sf 1.1.2, rnaturalearth 1.2.0, rnaturalearthdata 1.0.0, RColorBrewer 1.1.3, knitr 1.51 and rmarkdown 2.31.&lt;/p>
 &lt;/div>
 &lt;/div>
