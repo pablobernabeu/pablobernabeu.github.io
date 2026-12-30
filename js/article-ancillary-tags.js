@@ -266,6 +266,8 @@
       // Add heading for main tags
       const mainHeading = document.createElement('h4');
       mainHeading.textContent = 'Topics';
+      // An h4 for its look, and a section of the page for screen readers, like the h2s before it.
+      mainHeading.setAttribute('aria-level', '2');
       mainHeading.style.textAlign = 'center';
       mainHeading.style.marginBottom = '0.25rem';
       mainHeading.style.color = document.body.classList.contains('dark') ? '#a3a3a3' : '#666';
